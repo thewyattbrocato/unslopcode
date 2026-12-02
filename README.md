@@ -209,8 +209,7 @@ What exists:
   reworded or removed, and a second reading of 57 changed pairs found no failures, except that one entry changed
   again after it and nobody has read the new wording. A person did not repeat it, and a different reader may differ.
 - **Checks that can fail.** A rule with a runnable check ships fixture files the check must flag and fixture files it must leave
-  alone. On the recorded run, the fixtures of 49 rules matched their marks with the real tools; 2 rules did not run
-  because knip was not installed.
+  alone. On the recorded run, the fixtures of 58 rules matched their marks with the real tools; 0 rules did not run.
 - **Planted bugs.** The tests are themselves tested by changing the code on purpose. The
   [testing page](docs/TESTING.md) lists the planted changes of its last recorded run, including the ones no test caught;
   every planted change is defined in `scripts/mutants.json`.

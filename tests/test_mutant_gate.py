@@ -90,9 +90,9 @@ class TheControl(unittest.TestCase):
 @unittest.skipUnless(shutil.which("make"), "make is not installed")
 class MakeTargets(unittest.TestCase):
     def dry_run(self, target):
-        done = subprocess.run(["make", "-n", target], cwd=ROOT, capture_output=True, text=True)
+        done = subprocess.run(["make", "--no-print-directory", "-n", target], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
-        return done.stdout.splitlines()
+        return [line for line in done.stdout.splitlines() if not line.startswith("make[")]
 
     def test_check_runs_the_unit_tests_without_the_switch_and_the_slow_target_sets_it(self):
         check = self.dry_run("check")

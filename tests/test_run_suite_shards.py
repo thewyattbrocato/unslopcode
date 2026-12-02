@@ -101,7 +101,8 @@ class Sample(unittest.TestCase):
 
     def masked(self, text, folder):
         text = re.sub(r"(?m)^ +[~^]+\n", "", text.replace(str(folder.resolve()), "<dir>").replace(str(folder), "<dir>"))
-        return re.sub(r"in \d+\.\d{3}s", "in S.SSSs", text)
+        text = re.sub(r"in \d+\.\d{3}s", "in S.SSSs", text)
+        return re.sub(r"\((\w+(?:\.\w+)*?)\.test_\w+\)", r"(\1)", text)  # Python 3.10 prints (module.Class), later versions (module.Class.test)
 
 
 class Totals(Sample):
@@ -138,8 +139,8 @@ class Totals(Sample):
     # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_every_failing_test_is_printed_with_its_traceback_and_its_output(self):
         done = self.run_runner(self.folder(), "--shards", "3")
-        self.assertRegex(done.stderr, r"(?m)^FAIL: test_breaks \(test_delta\.Sample\.test_breaks\)$")
-        self.assertRegex(done.stderr, r"(?m)^ERROR: test_raises \(test_echo\.Sample\.test_raises\)$")
+        self.assertRegex(done.stderr, r"(?m)^FAIL: test_breaks \(test_delta\.Sample(\.test_breaks)?\)$")
+        self.assertRegex(done.stderr, r"(?m)^ERROR: test_raises \(test_echo\.Sample(\.test_raises)?\)$")
         self.assertIn("AssertionError: the sum is wrong", done.stderr)
         self.assertIn("RuntimeError: planted error", done.stderr)
         self.assertIn("NOISE-FROM-THE-FAILING-TEST", done.stderr + done.stdout)
@@ -222,7 +223,7 @@ class Interface(Sample):
         for args, env in (([], {}), (["--shards", "1"], {}), ([], {"SUITE_SHARDS": "1"}), (["--shards", "1"], {"SUITE_SHARDS": "4"})):
             with self.subTest(args=args, env=env):
                 done = self.run_runner(folder, *args, **env)
-                self.assertEqual(self.masked(done.stderr, folder), GOLDEN)
+                self.assertEqual(self.masked(done.stderr, folder), self.masked(GOLDEN, folder))
                 self.assertEqual(done.stdout, "NOISE-FROM-THE-FAILING-TEST\n")
 
 
