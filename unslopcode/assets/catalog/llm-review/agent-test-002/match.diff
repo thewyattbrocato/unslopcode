@@ -1,0 +1,8 @@
+Agent-written fixture. Commit message: Count a partial last page. No test file changes.
+
+--- a/paging.py
++++ b/paging.py
+@@ -1,2 +1,2 @@
+ def page_count(total, size):
+-    return total // size
++    return -(-total // size)  # HIT

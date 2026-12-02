@@ -1,0 +1,27 @@
+id: py-test-001
+language: python
+severity: warning
+message: Test function contains no assertion
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: ^test
+  not:
+    any:
+      - inside:
+          kind: function_definition
+          stopBy: end
+      - inside:
+          kind: decorated_definition
+          has:
+            kind: decorator
+            regex: fixture
+      - has:
+          stopBy: end
+          any:
+            - kind: assert_statement
+            - kind: call
+              has:
+                field: function
+                regex: (^|\.)(assert\w*|check\w*|verify\w*|expect\w*|\w+_test|raises|warns|deprecated_call|fail)$

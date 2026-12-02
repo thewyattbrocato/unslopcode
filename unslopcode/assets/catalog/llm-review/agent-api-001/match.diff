@@ -1,0 +1,16 @@
+Agent-written fixture. pyproject.toml publishes the package datefmt at version 1.4.0.
+
+--- a/datefmt/__init__.py
++++ b/datefmt/__init__.py
+@@ -1,8 +1,7 @@
+ from datetime import date
+ 
+-__all__ = ["parse_date"]
++__all__ = ["parse_iso"]  # HIT
+ 
+ 
+-def parse_date(text):
+-    year, month, day = (int(part) for part in text.split("-"))
+-    return date(year, month, day)
++def parse_iso(text):
++    return date.fromisoformat(text)

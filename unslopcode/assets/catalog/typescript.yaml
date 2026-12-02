@@ -1,0 +1,1020 @@
+- id: ts-err-001
+  title: "Do not leave a catch block empty"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-err-001.yml
+    tests: typescript/fixtures/ts-err-001
+  drop_when:
+    - "A comment in the block or on the `try` says why ignoring the error is safe, such as probing for an optional file or feature."
+  evidence_grade: E3
+  instruction: "Never leave a catch block empty: handle the error, rethrow it with context, or add a comment saying why ignoring it is safe."
+  keep_when:
+    - "A `catch` block is empty or holds only whitespace, with no comment in the block or on the `try` saying why ignoring the error is safe, so the error vanishes."
+    - "The try body can fail in ways other than the one case the author expected, and no comment says why ignoring the error is safe."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "An empty catch turns a failure into silent success, so the bug shows up later and far from its cause. A comment inside the block is the usual way to mark a deliberate ignore, and the check accepts it. One vendor study reports error-handling problems about twice as often in AI-co-authored pull requests; its authorship labels are unverified. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and also reports test files that detect.py counts as excluded, so the command an agent runs would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: tool-rule
+      ref: "ESLint no-empty"
+      url: "https://eslint.org/docs/latest/rules/no-empty"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "Vendor study of 470 pull requests; error handling issues reported about twice as often in AI-co-authored ones; authorship labels unverified."
+      ref: "CodeRabbit, State of AI vs human code generation report"
+      url: "https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-err-002
+  title: "Do not swallow promise rejections with an empty handler"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-err-002.yml
+    tests: typescript/fixtures/ts-err-002
+  drop_when:
+    - "The handler holds a comment that says why ignoring the rejection is safe, such as a best-effort cleanup."
+  evidence_grade: E3
+  instruction: "Never pass an empty function to .catch(); handle or report the rejection, or comment inside the handler why ignoring it is safe."
+  keep_when:
+    - "A `.catch()` call is given an empty function with no comment inside, so a rejection of the promise is swallowed."
+    - "The promise can reject for a reason the caller would want to see, such as a failed request, and the handler holds no comment saying why ignoring it is safe."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "A handler such as .catch(() => {}) swallows the rejection, so any failure of the promise goes unseen, bugs included. Google's TypeScript guide calls doing nothing in response to a caught exception very rarely correct and wants a comment saying why; this applies that to a rejection handler. A comment in the handler marks a deliberate ignore, and the check accepts it. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and also reports test files that detect.py counts as excluded, so the command an agent runs would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: tool-rule
+      note: "The general empty-function rule: it flags every empty function, not only a .catch handler, and accepts one that holds a comment. Nothing on it is about promises."
+      ref: "ESLint no-empty-function"
+      url: "https://eslint.org/docs/latest/rules/no-empty-function"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says it is very rarely correct to do nothing in response to a caught exception, and that a deliberate ignore is explained in a comment. It is about catch blocks; the entry applies it to a rejection handler."
+      ref: "Google TypeScript Style Guide, Empty catch blocks"
+      url: "https://google.github.io/styleguide/tsguide.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Vendor study of 470 pull requests; error handling issues reported about twice as often in AI-co-authored ones; authorship labels unverified. It is about error handling in general, not this pattern."
+      ref: "CodeRabbit, State of AI vs human code generation report"
+      url: "https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report"
+      verified_on: "2026-11-18"
+  tier: instructed
+  version: 3
+- id: ts-type-001
+  title: "Avoid explicit any"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-type-001.yml
+    tests: typescript/fixtures/ts-type-001
+  drop_when:
+    - "The `any` is inside a declaration file or a test the scope was meant to leave out."
+  evidence_grade: E3
+  instruction: "Do not write any as a type; use a real type, a generic, or unknown narrowed by a type guard."
+  keep_when:
+    - "An `any` is written as a type, parameter, return or type argument in source code that is not a declaration file or a test."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "An any switches off type checking for the value and everything derived from it, so type errors pass silently. A preprint on agent pull requests reports far more any from agents than from people, but a two-repo sample did not reproduce that on reviewed code, so treat the AI link as unproven. The rule stands on its own as standard TypeScript practice. Declaration files (.d.ts, .d.mts, .d.cts) and tests are excluded. It is instructed, not enforced: a plain ast-grep run reports the files this scope leaves out, so the command an agent runs would disagree with detect.py."
+  scope:
+    exclude:
+      - "**/*.d.ts"
+      - "**/*.d.mts"
+      - "**/*.d.cts"
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+    languages:
+      - typescript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "typescript-eslint no-explicit-any"
+      url: "https://typescript-eslint.io/rules/no-explicit-any/"
+      verified_on: "2026-11-17"
+    - kind: paper
+      note: "Abstract only; not peer reviewed; a two-repo sample did not reproduce it."
+      ref: "Lee, Ul Hassan, Hindle, agent use of the any type in TypeScript (preprint)"
+      url: "https://arxiv.org/abs/2602.17955"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-type-002
+  title: "Avoid double assertions through unknown"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-type-002.yml
+    tests: typescript/fixtures/ts-type-002
+  drop_when:
+    - "The cast sits in a single helper with a comment saying why it holds and a test that covers it."
+  evidence_grade: E3
+  instruction: "Do not cast with as unknown as T; fix the types, or validate at runtime. Keep one only inside a single helper with a correct signature, a comment saying why it holds, and a test."
+  keep_when:
+    - "A value is cast with `as unknown as T`, and the cast is not confined to one helper with a correct signature, a comment saying why it holds and a test."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "Casting through unknown skips the compiler's check that the two types overlap, so a value of the wrong shape is accepted without complaint. The TypeScript handbook offers it as an escape hatch for when the checker is too strict, not as a default; tests, where mocks need it, are excluded. Double assertions through any are counted by the explicit any rule instead. The check reports every double assertion through unknown, including one a helper confines on purpose, so such a site needs a human look."
+  scope:
+    exclude:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+    languages:
+      - typescript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+  severity: medium
+  sources:
+    - kind: doc
+      ref: "TypeScript Handbook, Everyday Types, section Type Assertions"
+      url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-type-003
+  title: "Avoid non-null assertions"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-type-003.yml
+    tests: typescript/fixtures/ts-type-003
+  drop_when:
+    - "The line checks the value just before, so the `!` repeats a fact the code has proven, and a same-line comment says so."
+  evidence_grade: E3
+  instruction: "Do not use the non-null assertion !; check for null or undefined, or change the type. Keep one only with a same-line comment saying why the value cannot be missing."
+  keep_when:
+    - "A non-null assertion `!` is used on a value that no check in the code proves is present."
+    - "The value comes from a lookup, a map `get` or a property that can really be missing, and no earlier check proves it is there."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "Writing x! tells the compiler a value is present without proving it, so a missing value fails at runtime with a less helpful error. A narrowing check or a stricter type keeps the guarantee in the code. Many reviewed codebases use ! after a lookup they have just checked, so expect a high count and skip the rule if the repo accepts that habit. The check reports every !, including one with a same-line justification, so such a site needs a human look."
+  scope:
+    exclude:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+    languages:
+      - typescript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+  severity: low
+  sources:
+    - kind: tool-rule
+      ref: "typescript-eslint no-non-null-assertion"
+      url: "https://typescript-eslint.io/rules/no-non-null-assertion/"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "Says to use the operator only when you know the value cannot be null or undefined."
+      ref: "TypeScript Handbook, Everyday Types, section Non-null Assertion Operator"
+      url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-type-004
+  title: "Do not silence the type checker with @ts-ignore or @ts-nocheck"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-type-004.yml
+    tests: typescript/fixtures/ts-type-004
+  drop_when:
+    - "The text is inside a string, template literal or documentation example, not a comment the compiler reads."
+    - "The comment sits in a generated or vendored file that the project does not edit."
+  evidence_grade: E3
+  instruction: "Do not add @ts-ignore or @ts-nocheck; fix the type error, or use @ts-expect-error with a reason."
+  keep_when:
+    - "A real `@ts-ignore` or `@ts-nocheck` comment, not text in a string or example, turns off type errors for a line or a whole file in source code the project edits."
+    - "That comment gives no reason, so a later reader cannot tell whether the error is still there, and the file is not generated or vendored."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "A @ts-ignore hides every error on the next line, including ones added later, and @ts-nocheck turns checking off for the whole file. A @ts-expect-error with a reason documents the exception and fails once the error is gone, so stale suppressions do not pile up. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and also reports test files that detect.py counts as excluded, so the command an agent runs would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      note: "Says which directives the rule reports by default (@ts-ignore, @ts-nocheck) and that @ts-expect-error with a description is allowed; it does not describe what each directive does."
+      ref: "typescript-eslint ban-ts-comment"
+      url: "https://typescript-eslint.io/rules/ban-ts-comment/"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says a @ts-ignore comment suppresses all errors that originate on the following line."
+      ref: "TypeScript 2.6 release notes, Suppress errors using @ts-ignore comments"
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says @ts-nocheck at the top of a TypeScript file disables semantic checks."
+      ref: "TypeScript 3.7 release notes, @ts-nocheck in TypeScript files"
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says @ts-expect-error suppresses an error but is itself reported as unused when the line has no error, unlike @ts-ignore."
+      ref: "TypeScript 3.9 release notes, @ts-expect-error comments"
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html"
+      verified_on: "2026-11-18"
+  tier: instructed
+  version: 3
+- id: ts-dead-002
+  title: "Remove statements that can never run"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-dead-002.yml
+    tests: typescript/fixtures/ts-dead-002
+  drop_when:
+    - "The statement is a function declaration after a `return`, which is hoisted and does run."
+    - "The statement belongs to a different block or a `case` the jump does not reach."
+  evidence_grade: E3
+  instruction: "Do not leave statements after return, throw, break or continue in the same block; delete them or move them before the jump."
+  keep_when:
+    - "A statement other than a hoisted function declaration follows `return`, `throw`, `break` or `continue` in the same block and can never run."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "Code after an unconditional jump never runs, yet readers assume it does, and it often marks an edit that was half undone. Function declarations after a return are hoisted and do run, so the check skips them. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and also reports test files that detect.py counts as excluded, so the command an agent runs would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "ESLint no-unreachable"
+      url: "https://eslint.org/docs/latest/rules/no-unreachable"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-dead-001
+  title: "Remove exports that nothing imports"
+  status: proposed
+  detection:
+    method: knip
+    ref: "--include exports"
+    tests: typescript/fixtures/ts-dead-001
+  drop_when:
+    - "The export is reached from an entry file the knip configuration does not declare, so knip's view is incomplete."
+    - "The export is part of the package's public API, a plugin hook or a name loaded by string."
+  evidence_grade: E3
+  instruction: "Do not leave exports that nothing imports; delete them or make them local, unless they are part of the package's public API."
+  keep_when:
+    - "An export is not imported anywhere, every entry file is declared in the knip configuration, and it is not part of the public API, a plugin hook or a name loaded by string."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "An export nobody imports is dead code that still has to be read, compiled and kept consistent; leftover helpers from an earlier attempt are a common source. knip starts from the entry files and, by default, does not report unused exports in them (includeEntryExports turns that on). Repos whose entry points knip cannot infer need a knip config first: a spot check found 4 of 8 hits were exports reached from entries knip missed."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "knip issue type exports"
+      url: "https://knip.dev/reference/issue-types"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "knip configuration, includeEntryExports"
+      url: "https://knip.dev/reference/configuration"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "knip entry files"
+      url: "https://knip.dev/explanations/entry-files"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 2
+- id: ts-dead-003
+  title: "Remove files that nothing imports"
+  status: proposed
+  detection:
+    method: knip
+    ref: "--include files"
+    tests: typescript/fixtures/ts-dead-003
+  drop_when:
+    - "The file is an entry knip does not know: a worker, a script, a config file, a test setup file or a route the framework loads by path."
+    - "The file is reached through a path alias, a glob import or generated code that the knip configuration does not know yet."
+  evidence_grade: E3
+  instruction: "Delete a file that no file imports and no entry point, script or config uses, unless a build, a framework or a plugin loads it by path."
+  keep_when:
+    - "A file is imported by no file knip reaches from its entry files, every entry file is declared or inferred from package.json, and no build step, script, config or string loads it."
+  last_verified: "2026-11-25"
+  origin: built-in
+  rationale: "A file nothing imports is dead code that still has to be read, compiled and kept consistent; leftovers from an earlier attempt are a common source. knip starts from the entry files and reports every file it cannot reach from them. A repository whose entry points knip cannot infer needs a knip config first: a spot check of the sibling export check found 4 of 8 hits were reached from entries knip missed."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "knip issue type files"
+      url: "https://knip.dev/reference/issue-types"
+      verified_on: "2026-11-25"
+    - kind: tool-rule
+      ref: "knip entry files"
+      url: "https://knip.dev/explanations/entry-files"
+      verified_on: "2026-11-25"
+  tier: advisory
+  version: 1
+- id: ts-dep-001
+  title: "Import only declared packages and existing files"
+  status: proposed
+  detection:
+    method: knip
+    ref: "--include unlisted,unresolved"
+    tests: typescript/fixtures/ts-dep-001
+  drop_when:
+    - "The package comes from a workspace, an alias or a path mapping that the knip configuration does not know yet."
+    - "The import is guarded for an optional peer dependency, with a `try` or a dynamic import, and the manifest lists it as optional."
+  evidence_grade: E2
+  instruction: "Import only packages listed in package.json and files that exist; never add an import of a package you have not confirmed is real."
+  keep_when:
+    - "An import names a package missing from `package.json`, or a relative path to a file that does not exist, and no workspace, alias or path mapping provides it."
+    - "The package name looks invented or misspelled, so a clean install would fail or fetch a look-alike; no alias or workspace provides it, and it is not a guarded optional peer dependency."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "Code models sometimes invent package names: a large study found that, on average, at least 5.2% of the packages commercial models recommended, and 21.7% of those open models recommended, did not exist. An import missing from the manifest fails on a clean install, works only by accident through another package, or invites a look-alike from the registry. An unresolved relative import points to a file that does not exist."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: tool-rule
+      ref: "knip issue types unlisted and unresolved"
+      url: "https://knip.dev/reference/issue-types"
+      verified_on: "2026-11-18"
+    - kind: paper
+      note: "16 models, 576,000 samples, Python and JavaScript. The rates are shares of the packages recommended, not of the samples; that unit is defined in the paper's full text, not on this abstract page."
+      ref: "Spracklen et al., package hallucinations by code-generating LLMs, USENIX Security 2025"
+      url: "https://arxiv.org/abs/2406.10279"
+      verified_on: "2026-11-18"
+  tier: enforced
+  version: 2
+- id: ts-dbg-001
+  title: "Remove debugger statements"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-dbg-001.yml
+    tests: typescript/fixtures/ts-dbg-001
+  drop_when:
+    - "The word `debugger` appears only in a string, a comment or a docstring, not as a statement."
+  evidence_grade: E3
+  instruction: "Never commit a debugger statement."
+  keep_when:
+    - "A real `debugger` statement is left in committed code that can run, so the page or process would stop at it."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "A debugger statement stops execution and opens a debugger at that point, so a copy left in production code halts the page as it would in development. It is always a leftover from a debugging session. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and also reports test files that detect.py counts as excluded, so the command an agent runs would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "ESLint no-debugger"
+      url: "https://eslint.org/docs/latest/rules/no-debugger"
+      verified_on: "2026-11-18"
+  tier: instructed
+  version: 3
+- id: ts-dbg-002
+  title: "Do not leave console.log, console.debug or console.trace in source"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-dbg-002.yml
+    tests: typescript/fixtures/ts-dbg-002
+  drop_when:
+    - "The file is a CLI, script, GitHub Action or example whose job is to print, even if its path is outside the excluded folders."
+  evidence_grade: E3
+  instruction: "Do not leave console.log, console.debug or console.trace in library or service code; use the project's logger or remove the call."
+  keep_when:
+    - "A `console.log`, `console.debug` or `console.trace` call sits in library or service code that users or logs would see."
+  last_verified: "2026-11-07"
+  origin: built-in
+  rationale: "Debug output left in source is noise for users and can leak data into logs. CLIs, scripts and GitHub Actions print by design: a spot check of two public repos found 158 such calls, all intended output, most in a GitHub Action. So the rule is advisory, for libraries and services only; warn and error calls are not flagged."
+  scope:
+    exclude:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+      - "**/scripts/**"
+      - "**/bin/**"
+      - "**/examples/**"
+      - "**/benchmark/**"
+      - "**/benchmarks/**"
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: low
+  sources:
+    - kind: tool-rule
+      ref: "ESLint no-console"
+      url: "https://eslint.org/docs/latest/rules/no-console"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 1
+- id: ts-test-001
+  title: "Do not commit focused tests"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-test-001.yml
+    tests: typescript/fixtures/ts-test-001
+  drop_when:
+    - "The line is a sample in documentation that the project does not run."
+  evidence_grade: E3
+  instruction: "Never commit .only on describe, it or test; it makes the runner skip every other test."
+  keep_when:
+    - "A real `describe.only`, `it.only` or `test.only` call sits in committed test code that CI would run, not in a documentation sample."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "A focused test makes the runner skip the rest of the suite, so a green run can hide failing tests. Test runners can be set to fail on .only in CI; this check catches it before commit as well. It is instructed, not enforced: a plain ast-grep run reports every .only in the repository, so the command an agent runs would disagree with detect.py, which counts only test files."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+  severity: high
+  sources:
+    - kind: tool-rule
+      ref: "eslint-plugin-jest no-focused-tests"
+      url: "https://github.com/jest-community/eslint-plugin-jest/blob/main/docs/rules/no-focused-tests.md"
+      verified_on: "2026-11-17"
+    - kind: doc
+      ref: "Vitest configuration, allowOnly"
+      url: "https://vitest.dev/config/allowonly"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-test-002
+  title: "Give every test an assertion"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-test-002.yml
+    tests: typescript/fixtures/ts-test-002
+  drop_when:
+    - "The test asserts through a helper the check cannot see, such as a custom matcher function, and that helper asserts."
+  evidence_grade: E3
+  instruction: "Give every test an explicit assertion on the behaviour it names; a test that only runs code proves only that it does not throw."
+  keep_when:
+    - "A test body calls code and holds no `expect`, `assert`, `should` or `t.*` call, and no helper it calls asserts."
+    - "The test name says it checks a behavior that nothing in the body or in a helper it calls checks."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "A test without an assertion passes as long as nothing throws, so it guards far less than its name suggests. Test-smell research calls this the Unknown Test. The check counts expect, assert, should, t.*, helpers named expectSomething and calls passed t as assertions; tests that assert only through other helpers are false positives, so the rule is a prose instruction, not an enforced check."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+  severity: medium
+  sources:
+    - kind: doc
+      ref: "Test smell catalog, Unknown Test"
+      url: "https://testsmells.org/pages/testsmells.html"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "eslint-plugin-jest expect-expect"
+      url: "https://github.com/jest-community/eslint-plugin-jest/blob/main/docs/rules/expect-expect.md"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 2
+- id: ts-cx-001
+  title: "Review functions above the ESLint complexity default"
+  status: proposed
+  detection:
+    method: eslint
+    ref: complexity
+    tests: typescript/fixtures/ts-cx-001
+  drop_when:
+    - "The function is a parser, state machine or dispatcher whose branches are the specification itself."
+    - "The branches are a flat list of cases, one per arm, that reads straight down."
+  evidence_grade: E2
+  instruction: "Treat cyclomatic complexity above 20, ESLint's default, as a prompt to split long branch chains into named helpers or lookup tables; 20 is a convention, not a measured limit."
+  keep_when:
+    - "A function has cyclomatic complexity above 20, with branches that nest or mix with unrelated steps, and it is not a parser, state machine or dispatcher."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "Every branch adds a path to read and test. A difference-in-differences study of 806 repositories found a code-complexity score (SonarQube cognitive complexity, not the cyclomatic count this rule uses) rose after teams adopted an AI editor; the paper states two different magnitudes, so treat the size as uncertain. The threshold is ESLint's default, a convention with no measured cutoff, and the check counts branches, not defects. Parsers and state machines can be complex for good reason, so this rule only suggests."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: low
+  sources:
+    - kind: tool-rule
+      ref: "ESLint complexity"
+      url: "https://eslint.org/docs/latest/rules/complexity"
+      verified_on: "2026-11-18"
+    - kind: paper
+      note: "806 adopting repos, 1,380 matched controls; preprint. The sample sizes and the cognitive-complexity measure are in the full text, not on the abstract page."
+      ref: "He et al., Cursor adoption and code quality, difference-in-differences study"
+      url: "https://arxiv.org/html/2511.04427v3"
+      verified_on: "2026-11-18"
+  tier: advisory
+  version: 3
+- id: ts-sec-001
+  title: "Pass SQL values as parameters, not by building strings"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-sec-001.yml
+    tests: typescript/fixtures/ts-sec-001
+  drop_when:
+    - "Only a table or column name the application owns is inserted, taken from a fixed list, and values still go through parameters."
+    - "The string is a constant in a migration or test with no outside value in it."
+  evidence_grade: E3
+  instruction: "Never build SQL by interpolating or concatenating values; pass them as query parameters or through the driver's tagged template."
+  keep_when:
+    - "A SQL-looking string passed to a query call is built with interpolation or concatenation of a value that can come from outside and is not a table or column name from a fixed list."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "A query string built from values is open to SQL injection whenever a value can come from a user; parameters keep data apart from the statement. The check flags a call whose first argument is a SQL-looking string with interpolation or concatenation; tagged templates pass. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and also reports test files that detect.py counts as excluded, so the command an agent runs would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: standard
+      ref: "OWASP SQL Injection Prevention Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      verified_on: "2026-11-17"
+    - kind: standard
+      ref: "CWE-89, SQL injection"
+      url: "https://cwe.mitre.org/data/definitions/89.html"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "Background only, not support for the SQL rule: a vendor study of over 100 models across Java, Python, C# and JavaScript reports that 45% of code samples failed its security tests. It gives no SQL-injection figure; OWASP and CWE-89 carry the rule."
+      ref: "Veracode, GenAI code security report"
+      url: "https://www.veracode.com/blog/genai-code-security-report/"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 3
+- id: ts-err-003
+  title: "Throw only Error objects"
+  status: proposed
+  detection:
+    method: eslint
+    ref: "no-throw-literal,prefer-promise-reject-errors"
+    tests: typescript/fixtures/ts-err-003
+  drop_when:
+    - "The code rethrows a caught value unchanged, so the original type is kept."
+  evidence_grade: E3
+  instruction: "Throw and reject only Error instances or subclasses, never strings or plain objects."
+  keep_when:
+    - "A `throw` or `Promise.reject` is given a new string, number or object literal that is not an `Error`."
+    - "The failure would lose its stack trace for the caller, and the value is not a caught value rethrown unchanged."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "Only Error objects carry a stack trace, so a thrown string loses where the failure started; Google's guide extends this to Promise.reject. The core ESLint rules see literals and object literals; a typed check needs typescript-eslint, which is not used here."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "ESLint no-throw-literal"
+      url: "https://eslint.org/docs/latest/rules/no-throw-literal"
+      verified_on: "2026-11-18"
+    - kind: tool-rule
+      ref: "ESLint prefer-promise-reject-errors"
+      url: "https://eslint.org/docs/latest/rules/prefer-promise-reject-errors"
+      verified_on: "2026-11-18"
+    - kind: doc
+      ref: "Google TypeScript Style Guide, Exceptions"
+      url: "https://google.github.io/styleguide/tsguide.html"
+      verified_on: "2026-11-18"
+    - kind: tool-rule
+      ref: "typescript-eslint only-throw-error"
+      url: "https://typescript-eslint.io/rules/only-throw-error/"
+      verified_on: "2026-11-18"
+  tier: enforced
+  version: 2
+- id: ts-sec-002
+  title: "No eval or new Function on computed text"
+  status: proposed
+  detection:
+    method: eslint
+    ref: "no-eval,no-implied-eval,no-new-func"
+    tests: typescript/fixtures/ts-sec-002
+  drop_when:
+    - "The argument is a fixed string literal that no input can change."
+  evidence_grade: E3
+  instruction: "Never pass computed or external text to eval, new Function or a string-form setTimeout or setInterval; parse external data with JSON.parse or dispatch through an explicit table."
+  keep_when:
+    - "Computed or external text, not a fixed string literal, reaches `eval`, `new Function` or a string-form `setTimeout` or `setInterval` in code whose job is not to run code."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "Evaluating text runs whatever it holds with the program's full rights, and a parser or a lookup table nearly always does the job. This is the TypeScript and JavaScript twin of py-sec-002. no-implied-eval sees string-form setTimeout only where setTimeout is a declared global; the fixture declares it with a global comment. Code loaders that evaluate on purpose should be scoped out. It is instructed, not enforced: no spot check on public repositories backs it, the same lack of evidence that made its Python twin py-sec-002 instructed."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: tool-rule
+      ref: "ESLint no-eval"
+      url: "https://eslint.org/docs/latest/rules/no-eval"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "ESLint no-implied-eval"
+      url: "https://eslint.org/docs/latest/rules/no-implied-eval"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "ESLint no-new-func"
+      url: "https://eslint.org/docs/latest/rules/no-new-func"
+      verified_on: "2026-11-17"
+    - kind: doc
+      ref: "Google TypeScript Style Guide, Dynamic code evaluation"
+      url: "https://google.github.io/styleguide/tsguide.html"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 3
+- id: ts-sec-003
+  title: "Run programs with argument lists, not shell strings"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-sec-003.yml
+    tests: typescript/fixtures/ts-sec-003
+  drop_when:
+    - "The command is a fixed literal with no data in it and the shell is needed for a pipe or glob."
+    - "A bare `exec` is a local function or another library's, not the one from `child_process`."
+  evidence_grade: E3
+  instruction: "Run external programs with an argument list and no shell; never build a command string for child_process.exec or execSync, and never pass shell: true to spawn or execFile with data you do not control."
+  keep_when:
+    - "A command string built from data goes to `exec` or `execSync` from `child_process`, so a space, quote or semicolon in a value changes the command."
+    - "The first argument of the `child_process` call is a template literal with a substitution, or a concatenation with a non-literal side."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "A shell parses the string again, so a space, quote or semicolon in the data changes the command. An argument list hands each value over as plain data. The check flags exec or execSync, bare or on child_process, childProcess or cp, whose first argument is a template literal with a substitution or a + concatenation with a non-literal side; a command string in a variable, and spawn or execFile with shell set to true, are missed. It is instructed, not enforced: the repo copy of the rule scans .ts, .mts and .cts only and reports test files, so its command would disagree with detect.py."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: doc
+      ref: "Node.js docs, child_process, exec and execFile"
+      url: "https://nodejs.org/api/child_process.html"
+      verified_on: "2026-11-17"
+    - kind: standard
+      ref: "CWE-78, OS command injection"
+      url: "https://cwe.mitre.org/data/definitions/78.html"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 3
+- id: ts-type-006
+  title: "Bind JSON.parse results as unknown, not any"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-type-006.yml
+    tests: typescript/fixtures/ts-type-006
+  drop_when:
+    - "The binding is annotated `unknown`, or a schema or type guard checks it before any use."
+  evidence_grade: E3
+  instruction: "Annotate the result of JSON.parse as unknown and narrow or validate it before use; an unannotated binding holds any, and everything derived from it goes unchecked."
+  keep_when:
+    - "A `const`, `let` or destructuring declaration binds `JSON.parse(...)` with no type annotation and no schema or type-guard check."
+    - "The parsed value is used without a validation step that narrows it."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "JSON.parse is declared to return any, so an unannotated binding switches off type checking for the value and everything derived from it, without the word any appearing. The check reports a const, let or destructuring declaration of JSON.parse(...) with no type annotation. It misses a returned or passed result, response.json(), a concrete annotation or assertion that claims a shape without validating it, an explicit : any annotation, a value assigned after a bare let declaration, a result wrapped in satisfies, and other any sources. Tests are excluded."
+  scope:
+    exclude:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+    languages:
+      - typescript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+  severity: medium
+  sources:
+    - kind: doc
+      note: "The JSON interface declares parse with return type any."
+      ref: "TypeScript lib.es5.d.ts, interface JSON, parse"
+      url: "https://unpkg.com/typescript@5.9.3/lib/lib.es5.d.ts"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "typescript-eslint no-unsafe-assignment"
+      url: "https://typescript-eslint.io/rules/no-unsafe-assignment/"
+      verified_on: "2026-11-17"
+    - kind: tool-rule
+      ref: "typescript-eslint no-explicit-any"
+      url: "https://typescript-eslint.io/rules/no-explicit-any/"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 1
+- id: ts-type-007
+  title: "Do not assert an empty object literal to a type"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-type-007.yml
+    tests: typescript/fixtures/ts-type-007
+  drop_when:
+    - "The type is `Record<string, V>`, `Partial<T>` or has only optional fields, where an empty object is valid."
+  evidence_grade: E3
+  instruction: "Never write {} as T and fill the object in afterwards; write the object with its fields under a type annotation, or use satisfies, so the compiler checks the required fields."
+  keep_when:
+    - "A `{}` literal is asserted to a type with required fields, not `Record`, `Partial` or all-optional, and filled in afterwards, so a missing field shows up at runtime."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "An assertion on an empty object literal compiles for any type with required fields, so a field nobody fills in surfaces at runtime; an annotation makes the compiler check it. The check reports {} as T and <T>{} without looking at T, so it also reports Record<string, V>, Partial<T>, all-optional types and reduce seeds, which need a human look. Only as const, as any and as unknown are left out (<any>{} is still reported). It misses ({}) as T, a comment-only literal, non-empty literals and other ways to build the object. TypeScript files, not .tsx; tests excluded."
+  scope:
+    exclude:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+    languages:
+      - typescript
+    paths:
+      - "**/*.ts"
+      - "**/*.mts"
+      - "**/*.cts"
+  severity: medium
+  sources:
+    - kind: tool-rule
+      ref: "typescript-eslint consistent-type-assertions, objectLiteralTypeAssertions"
+      url: "https://typescript-eslint.io/rules/consistent-type-assertions/"
+      verified_on: "2026-11-17"
+    - kind: doc
+      ref: "TypeScript Handbook, Everyday Types, section Type Assertions"
+      url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "Says satisfies validates that an expression matches a type without changing the expression's type; it backs satisfies as the checked alternative."
+      ref: "TypeScript 4.9 release notes, The satisfies operator"
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"
+      verified_on: "2026-11-18"
+  tier: instructed
+  version: 2
+- id: ts-async-001
+  title: "No synchronous Node calls inside async functions"
+  status: proposed
+  detection:
+    method: ast-grep
+    ref: typescript/ts-async-001.yml
+    tests: typescript/fixtures/ts-async-001
+  drop_when:
+    - "The call is a method that only shares the name, such as `db.existsSync`, and does not block on I/O."
+  evidence_grade: E3
+  instruction: "Inside an async function do not call synchronous fs, child_process, crypto or zlib APIs such as readFileSync or execSync; use the promise form, or move the work to a worker thread."
+  keep_when:
+    - "A synchronous fs, child_process, crypto or zlib call such as `readFileSync` or `execSync` runs directly inside an `async` function on a request or event path."
+    - "Other work on the event loop would wait while the call runs, and the call does real blocking I/O rather than only sharing the name."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "Node's guide says the synchronous fs, child process, crypto and zlib calls block the event loop far longer than ordinary code, so every other request waits. The check reports a short list of them, such as readFileSync and execSync, when the nearest enclosing function is async. It matches the call name only, so db.existsSync is reported too. It misses renamed imports, sync helpers called from async code, APIs not on the list and async generators. TypeScript and .tsx files, not JavaScript."
+  scope:
+    exclude:
+      - "**/*.test.*"
+      - "**/*.spec.*"
+      - "**/__tests__/**"
+      - "**/test/**"
+      - "**/tests/**"
+    languages:
+      - typescript
+    paths:
+      - "**/*.ts"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.tsx"
+  severity: medium
+  sources:
+    - kind: doc
+      ref: "Node.js guide, Don't Block the Event Loop, section Blocking the Event Loop: Node.js core modules"
+      url: "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "The same hazard for Python's asyncio; py-async-001 is the Python twin."
+      ref: "Python docs, Developing with asyncio, Running Blocking Code"
+      url: "https://docs.python.org/3/library/asyncio-dev.html#running-blocking-code"
+      verified_on: "2026-11-17"
+  tier: instructed
+  version: 1
+- id: ts-merge-001
+  title: "Resolve merge conflicts before committing"
+  status: proposed
+  detection:
+    method: script
+    ref: typescript/ts-merge-001/check.mjs
+    tests: typescript/ts-merge-001
+  drop_when:
+    - "The marker lines sit inside a template literal or a string, such as test data for a merge tool or a documentation snippet, and are not part of the file's own code."
+  evidence_grade: E3
+  instruction: "Never commit merge conflict markers: resolve the conflict, then remove the <<<<<<<, ======= and >>>>>>> lines."
+  keep_when:
+    - "A line starting with seven `<`, a later line of exactly seven `=` and a later line starting with seven `>` are in the file's own code, so the conflict was committed unresolved."
+  last_verified: "2026-11-26"
+  origin: built-in
+  rationale: "A merge that cannot combine two changes to the same lines writes both versions into the file between marker lines, and `git diff --check` warns when a change introduces them, so a complete block in a committed file means the conflict was never resolved. The check reads text, not syntax: it reports each block at its opening line, a block inside a template literal or string too, and misses a lone or indented marker. It is instructed, not enforced: it is a project-written Node script that only detect runs, and no spot check on a public repository has run."
+  scope:
+    languages:
+      - typescript
+      - javascript
+    paths:
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mts"
+      - "**/*.cts"
+      - "**/*.js"
+      - "**/*.jsx"
+      - "**/*.mjs"
+      - "**/*.cjs"
+  severity: high
+  sources:
+    - kind: doc
+      note: "Describes the three marker lines a merge writes where both sides changed the same area, and the part before the divider as typically one's own side. It does not say what to do with a file that still holds them."
+      ref: "Git documentation, git-merge: how conflicts are presented"
+      url: "https://git-scm.com/docs/git-merge"
+      verified_on: "2026-11-26"
+    - kind: tool-rule
+      note: "The --check option warns when a change introduces conflict markers or whitespace errors. It is a tool's warning, not a measure of harm."
+      ref: "Git documentation, git-diff --check"
+      url: "https://git-scm.com/docs/git-diff"
+      verified_on: "2026-11-26"
+  tier: instructed
+  version: 1

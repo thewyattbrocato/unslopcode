@@ -1,0 +1,22 @@
+Agent-written fixture. httpx is added to the manifest in the same change; json is standard library.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -2,4 +2,4 @@
+ name = "feeds"
+ dependencies = [
+-    "requests>=2.31",
++    "httpx>=0.27",
+ ]
+--- a/feeds/client.py
++++ b/feeds/client.py
+@@ -1,5 +1,7 @@
+-import requests
++import json
++
++import httpx
+ 
+ 
+ def fetch(url):
+-    return requests.get(url, timeout=10).json()
++    return json.loads(httpx.get(url, timeout=10).content)

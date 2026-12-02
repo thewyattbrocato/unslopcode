@@ -1,0 +1,42 @@
+# Reviewed fixture paths for scripts/release_scan.py and scripts/release_history.py.
+#
+# One entry per line: `category path-glob`. A category is one of the scanner's built-in ones (home-path, temp-path,
+# email). In a glob `*` does not cross `/`, `**` does, and the whole path must
+# match. An entry lets through only a built-in hit of its own category in that file; a private term, a commit
+# message, an author or committer, a tag or a ref name is never let through. Every entry was read before it was
+# added: list a file here only when what it holds is a made-up fixture, and give each file its own line. The file is one
+# of the public files in the skill's rename script, so a rename rewrites the skill folder's name in it.
+
+# fake email addresses: `@AGENTS.md` and `@pytest.mark.skip` lines inside sample diffs (the site's home page carries the
+# README's sample output, so it carries the same diff line), and made-up addresses
+email README.md
+email site/index.html
+email tests/test_docs_links.py
+email tests/test_export.py
+email tests/transcripts/inventory-sync.md
+email tests/transcripts/invoice-api.md
+email unslopcode/assets/catalog/llm-review/agent-test-001/match.diff
+
+# made-up home folders that the tests plant to check they are not exported
+home-path tests/test_export_counts_privacy.py
+home-path tests/test_testing_page.py
+
+# made-up temporary folders in test data and in recorded sample sessions
+temp-path tests/test_demote_hostile.py
+temp-path tests/test_export_counts_out.py
+temp-path tests/test_packs_format.py
+temp-path tests/test_readme_sample.py
+temp-path tests/test_testing_page.py
+temp-path tests/transcripts/inventory-sync.md
+temp-path tests/transcripts/invoice-api.md
+
+# The one private term the owner has chosen to publish: their own name, in the site's footer link. Each entry below is
+# `approved-line path sha256`: the exact path and the SHA-256 of the exact text of one line (the hash keeps the name out of
+# this file, which the scan reads). It lets through the private-term hits on that line of that file and nothing else; the
+# name on any other line or in any other file, the same line at another path, or a line changed by one character is still
+# reported. The three lines are the generated link in the page, the one place that writes its words (the constant in the
+# generator), and the copyright line of the NOTICE file, whose holder is the same name; a change to the words is a
+# change to these entries.
+approved-line scripts/build_site.py 58064d0097c05aa3f8e68da10e8a164b390824405b810e2bc38629974a2f3186
+approved-line site/index.html 72be3f8d0c29144e23cb68d02a83075a1fc26dee21fa7a3614a43e0762731627
+approved-line NOTICE 0d58ec5511464091dbdad3ab022dfc233c1e96f0b2c8dceeffc85fe1069605de

@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:TABLES|allow)).*query\\(`[^`]*\\$\\{(?![A-Z_]+\\})"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "TABLES",
+      "flagged": true
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "\\$\\{[A-Z_]+\\}",
+      "flagged": true
+    }
+  ]
+}

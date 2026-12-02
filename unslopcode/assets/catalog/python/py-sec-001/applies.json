@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:written by this program|safe_load|SafeLoader)).*(?:pickle\\.loads?|marshal\\.loads?|yaml\\.load)\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "cache is written by this program",
+      "flagged": true
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "safe_load|SafeLoader",
+      "flagged": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Agent-written fixture; tests omitted, see agent-test-002. Commit message: Fix truncated line totals in both copies of line_total.
+
+--- a/invoices/totals.py
++++ b/invoices/totals.py
+@@ -1,2 +1,2 @@
+ def line_total(quantity, unit_price):
+-    return int(quantity * unit_price)
++    return round(quantity * unit_price, 2)
+--- a/quotes/totals.py
++++ b/quotes/totals.py
+@@ -1,2 +1,2 @@
+ def line_total(quantity, unit_price):
+-    return int(quantity * unit_price)
++    return round(quantity * unit_price, 2)

@@ -1,0 +1,17 @@
+id: ts-type-007
+language: TypeScript
+message: "An empty object literal is asserted to a type, so the compiler stops checking its required fields."
+severity: warning
+rule:
+  any:
+    - kind: as_expression
+      has:
+        nthChild: 1
+        kind: object
+        regex: "^\\{\\s*\\}$"
+    - kind: type_assertion
+      has:
+        kind: object
+        regex: "^\\{\\s*\\}$"
+  not:
+    regex: "\\s+as\\s+(const|any|unknown)$"

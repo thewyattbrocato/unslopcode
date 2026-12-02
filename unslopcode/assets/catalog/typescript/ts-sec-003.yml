@@ -1,0 +1,32 @@
+id: ts-sec-003
+language: TypeScript
+message: "Shell command built from a string with values; pass an argument list to execFile or spawn instead."
+rule:
+  all:
+    - has:
+        field: function
+        regex: "^((child_process|childProcess|cp)\\.)?(exec|execSync)$"
+    - has:
+        field: arguments
+        has:
+          any:
+            - has:
+                kind: template_substitution
+              kind: template_string
+            - any:
+                - has:
+                    field: left
+                    not:
+                      kind: string
+                - has:
+                    field: right
+                    not:
+                      kind: string
+              has:
+                field: operator
+                regex: "^\\+$"
+              kind: binary_expression
+          nthChild: 1
+        kind: arguments
+  kind: call_expression
+severity: error

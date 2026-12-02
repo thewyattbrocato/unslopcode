@@ -1,0 +1,18 @@
+id: ts-type-002
+language: TypeScript
+message: "Double assertion through unknown forces an unrelated type."
+rule:
+  has:
+    any:
+      - has:
+          kind: predefined_type
+          regex: "^unknown$"
+        kind: as_expression
+      - has:
+          has:
+            kind: predefined_type
+            regex: "^unknown$"
+          kind: as_expression
+        kind: parenthesized_expression
+  kind: as_expression
+severity: warning

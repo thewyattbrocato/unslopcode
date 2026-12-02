@@ -1,0 +1,9 @@
+id: ts-test-001
+language: TypeScript
+message: "Focused test (.only) skips the rest of the suite."
+rule:
+  has:
+    field: function
+    regex: "^(describe|it|test|context|suite|specify)(\\.\\w+)*\\.only(\\.\\w+)*$"
+  kind: call_expression
+severity: warning

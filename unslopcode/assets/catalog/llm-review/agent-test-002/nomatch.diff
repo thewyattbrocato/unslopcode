@@ -1,0 +1,17 @@
+Agent-written fixture. Commit message: Count a partial last page. The new test fails on the old code (returns 2).
+
+--- a/paging.py
++++ b/paging.py
+@@ -1,2 +1,2 @@
+ def page_count(total, size):
+-    return total // size
++    return -(-total // size)
+--- a/tests/test_paging.py
++++ b/tests/test_paging.py
+@@ -4,2 +4,6 @@
+ def test_exact_pages():
+     assert page_count(20, 10) == 2
++
++
++def test_partial_last_page():
++    assert page_count(21, 10) == 3

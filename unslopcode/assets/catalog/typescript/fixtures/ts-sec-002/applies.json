@@ -1,0 +1,11 @@
+{
+  "keep": [
+    "(?s)\\A.*(?:\\beval|new Function)\\((?!\\s*[\"\\'`])"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "(?:\\beval|new Function)\\(\\s*[\"\\'][^\"\\']*[\"\\']\\)"
+    }
+  ]
+}

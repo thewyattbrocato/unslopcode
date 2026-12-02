@@ -1,0 +1,16 @@
+{
+  "keep": [
+    "(?s)\\A.*requests\\.\\w+\\((?![^\\n]*(?:timeout=\\d|\\*\\*))",
+    "(?s)\\A(?!.*timeout).*requests\\.\\w+\\([^\\n]*\\*\\*"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "\"timeout\":"
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "httpx\\.\\w+\\("
+    }
+  ]
+}

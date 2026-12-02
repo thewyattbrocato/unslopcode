@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?m)^[ ]*(?:breakpoint\\(\\)|(?:import )?pdb\\.set_trace\\(\\))"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "\"\"\"[^\\n]*breakpoint\\(\\)",
+      "flagged": false
+    }
+  ]
+}

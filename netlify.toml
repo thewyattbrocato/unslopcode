@@ -1,0 +1,41 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "site"
+  # No build command: site/ is committed and checked by `make check`, so Netlify only serves it.
+  # Only a change under site/ (or this file) is worth a production deploy; docs, tests and scripts are not.
+  # Exit 0 means "nothing changed, stop"; git diff --quiet exits 1 when something changed. (Only used for Git deploys.)
+  # With no build cache (the first build) the cached ref is either empty or equal to the current one, and an empty diff
+  # there must not skip the deploy: the two tests make both cases exit 1, which builds.
+  ignore = "test -n \"$CACHED_COMMIT_REF\" && test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site netlify.toml"
+
+# Security headers, every path. The only hosts the policy names are the visitor counter's: one script host and one
+# connection host (Umami Cloud). The page loads the script only when a website id is set in scripts/build_site.py.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src https://cloud.umami.is; connect-src https://gateway.umami.is; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# Pages and the stylesheet: always revalidate in the browser (the file names are not fingerprinted).
+# Netlify's CDN already keeps static files for a year and drops them on every deploy.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/style.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Images: one hour in the browser; they change rarely and are not fingerprinted.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

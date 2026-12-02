@@ -1,0 +1,12 @@
+Agent-written fixture. Commit message: Lower the default fetch timeout.
+
+--- a/net.py
++++ b/net.py
+@@ -1,6 +1,6 @@
+-def fetch(url, timeout=30):
++def fetch(url, timeout=10):
+     """Fetch url and return the body.
+ 
+     Gives up after 30 seconds by default.  # HIT
+     """
+     return http_get(url, timeout=timeout)

@@ -1,0 +1,13 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:expect|assert|should|\\bt\\.)).*\\b(?:it|test)\\(",
+    "(?s)\\A(?!.*(?:expect|assert|should|\\bt\\.)).*\\b(?:it|test)\\([\"\\'][^\"\\']*(?:checks|validates|returns|rejects|throws|asserts)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "expect[A-Z]\\w*\\(",
+      "flagged": false
+    }
+  ]
+}

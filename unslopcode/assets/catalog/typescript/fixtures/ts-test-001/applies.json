@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?m)^[ ]*(?:describe|it|test)\\.only\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "//[^\\n]*describe\\.only",
+      "flagged": false
+    }
+  ]
+}

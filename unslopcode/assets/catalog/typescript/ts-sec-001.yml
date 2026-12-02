@@ -1,0 +1,20 @@
+id: ts-sec-001
+language: TypeScript
+message: "SQL built from a string with interpolated values; pass parameters instead."
+rule:
+  has:
+    field: arguments
+    has:
+      any:
+        - has:
+            kind: template_substitution
+          kind: template_string
+        - has:
+            not:
+              kind: string
+          kind: binary_expression
+      nthChild: 1
+      regex: "^[\"'`]\\s*(?i:select|insert|update|delete|with)\\s"
+    kind: arguments
+  kind: call_expression
+severity: error

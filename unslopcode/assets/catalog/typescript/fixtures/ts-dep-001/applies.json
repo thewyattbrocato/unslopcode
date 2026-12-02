@@ -1,0 +1,16 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:paths maps|workspace|alias)).*import [^\\n]*from \"[^\"]+\"",
+    "(?s)\\A(?!.*(?:optional peer|try \\{|paths maps|workspace|alias)).*(?:import [^\\n]*from \"[^\"]+\"|import\\()"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "paths maps|workspace|alias"
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "optional peer"
+    }
+  ]
+}

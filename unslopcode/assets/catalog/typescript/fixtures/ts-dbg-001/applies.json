@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?m)^[ ]*debugger;"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "\"[^\"\\n]*debugger",
+      "flagged": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Agent-written fixture. Commit message: Refactor total() to one expression. Tests unchanged and passing.
+
+--- a/shop/prices.py
++++ b/shop/prices.py
+@@ -1,3 +1,2 @@
+ def total(items, tax_rate=0.1):
+-    subtotal = sum(item.price for item in items)
+-    return round(subtotal * (1 + tax_rate), 2)
++    return round(sum(item.price for item in items) * (1 + tax_rate), 2)

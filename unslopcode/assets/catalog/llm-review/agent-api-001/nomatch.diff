@@ -1,0 +1,21 @@
+Agent-written fixture. pyproject.toml publishes the package datefmt at version 1.4.0.
+
+--- a/datefmt/__init__.py
++++ b/datefmt/__init__.py
+@@ -1,8 +1,13 @@
++import warnings
+ from datetime import date
+ 
+-__all__ = ["parse_date"]
++__all__ = ["parse_date", "parse_iso"]
++
++
++def parse_iso(text):
++    return date.fromisoformat(text)
+ 
+ 
+ def parse_date(text):
+-    year, month, day = (int(part) for part in text.split("-"))
+-    return date(year, month, day)
++    warnings.warn("parse_date is deprecated; use parse_iso", DeprecationWarning, stacklevel=2)
++    return parse_iso(text)

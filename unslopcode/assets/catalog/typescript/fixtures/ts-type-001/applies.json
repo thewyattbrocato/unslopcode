@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:\\.d\\.ts|\\.test\\.|\\.spec\\.)).*:[ ]*any\\b"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "\\.d\\.ts",
+      "flagged": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "keep": [
+    "(?m)^[ ]*(?:const|let)[ ]+\\w+[ ]*=[ ]*JSON\\.parse\\(",
+    "(?s)\\A(?!.*(?:unknown|schema|isValid|guard)).*JSON\\.parse\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": ":[ ]*unknown[ ]*=",
+      "flagged": false
+    }
+  ]
+}

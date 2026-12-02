@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "\\{\\}[ ]+as[ ]+(?!Record<|Partial<|const|any|unknown)\\w+"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "as (?:Record|Partial)<",
+      "flagged": true
+    }
+  ]
+}

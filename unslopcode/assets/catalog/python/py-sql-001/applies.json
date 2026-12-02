@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:allow|ALLOW)).*(?:f\"[^\"\\n]*SELECT[^\"\\n]*\\{(?![A-Z_]+\\})|\"[^\"\\n]*SELECT[^\"\\n]*\"[ ]*[+%])"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "ALLOWED_TABLES",
+      "flagged": true
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "\\{[A-Z_]+\\}",
+      "flagged": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*def \\w*(?:parse|token|dispatch)).*\\n[ ]{8}(?:if|elif|for|while)\\b"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "def (?:parse|tokenize|dispatch)\\w*",
+      "flagged": true
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "(?sm)\\A(?!.*^[ ]{8,}(?:if|elif|for|while)\\b).*^[ ]{4}elif code ==",
+      "flagged": true
+    }
+  ]
+}

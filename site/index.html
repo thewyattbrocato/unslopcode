@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>unslopcode: Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool's own safe fixes in tested batches, with one command to undo them.</title>
+<meta name="description" content="Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool&#x27;s own safe fixes in tested batches, with one command to undo them.">
+<link rel="canonical" href="https://unslopcode.wyattbrocato.site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="unslopcode">
+<meta property="og:title" content="unslopcode: Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool&#x27;s own safe fixes in tested batches, with one command to undo them.">
+<meta property="og:description" content="Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool&#x27;s own safe fixes in tested batches, with one command to undo them.">
+<meta property="og:url" content="https://unslopcode.wyattbrocato.site/">
+<meta property="og:image" content="https://unslopcode.wyattbrocato.site/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="unslopcode: Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool&#x27;s own safe fixes in tested batches, with one command to undo them.">
+<meta name="twitter:description" content="Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool&#x27;s own safe fixes in tested batches, with one command to undo them.">
+<meta name="twitter:image" content="https://unslopcode.wyattbrocato.site/assets/social-preview.png">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/mark.png" type="image/png" sizes="512x512">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="503ba6aa-52bc-4e77-947f-7f7f07ce4ada" data-domains="unslopcode.wyattbrocato.site"></script>
+</head>
+<body>
+<header>
+<h1 class="wordmark"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/wordmark-dark.svg"><img src="/assets/wordmark.svg" alt="unslopcode" width="360" height="80"></picture></h1>
+<p class="tagline">Proposes rules for your AI coding agent one at a time, each with a source and an honest evidence grade, and can apply a tool's own safe fixes in tested batches, with one command to undo them.</p>
+<nav aria-label="Page sections">
+<ul>
+<li><a href="#install">Install</a></li>
+<li><a href="#how-it-works">How it works</a></li>
+<li><a href="#sample-output">Sample output</a></li>
+<li><a href="#what-the-evidence-says">Evidence</a></li>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/REFERENCE.md">Reference</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section aria-labelledby="what-it-does">
+<h2 id="what-it-does">What it does</h2>
+<p>Point your coding agent at a repository and type <code>/unslopcode</code>. From there it:</p>
+<ul>
+<li><strong>Finds what to clean up.</strong> It reads the repository (languages, tests, instruction files) and runs the checkers
+you already have installed. It installs nothing and makes no network call.</li>
+<li><strong>Proposes one rule at a time.</strong> Each card names a public source, an evidence grade (E1 to E5, or RC when a rule
+only reflects your own repository's habits) and the places in your code where the rule applies.</li>
+<li><strong>Leaves every decision to you.</strong> Accept, skip, defer, or keep your own convention and say why. Answers go to a
+ledger in your repository that you own and can review in git. For an accepted rule it can show a read-only plan of
+the sites the tool marks safe to fix and, only on your yes, apply them in batches: tests run before and after, each
+batch is one commit, a failed batch is put back, and one command undoes them. Other sites are fixed one per diff.</li>
+<li><strong>Writes the accepted rules where agents read them.</strong> One managed block in <code>AGENTS.md</code>, shown as a diff first.
+A rule that no tool can check is labelled unchecked and is exported only if you pick it. When your own ruff
+configuration already selects a rule and your automation names a <code>ruff check</code>, the card and the export say so, so you
+can keep the block small; nothing is dropped, and the note claims no harm
+(<a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/REFERENCE.md#redundancy-screen">details</a>).</li>
+</ul>
+</section>
+<section aria-labelledby="install">
+<h2 id="install">Install</h2>
+<p>One command. It needs git and Python 3.10 or newer, and puts the skill in Claude Code's user skills folder,
+<code>~/.claude/skills/unslopcode</code>.</p>
+<pre tabindex="0"><code>(
+  dest="${SKILLS_DIR:-$HOME/.claude/skills}/unslopcode" &amp;&amp;
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/skill-install.XXXXXX") &amp;&amp;
+  git clone --depth 1 https://github.com/thewyattbrocato/unslopcode "$tmp" &amp;&amp;
+  mkdir -p "$(dirname "$dest")" &amp;&amp; rm -rf "$dest.new" &amp;&amp;
+  cp -R "$tmp/unslopcode" "$dest.new" &amp;&amp;
+  rm -rf "$dest" &amp;&amp; mv "$dest.new" "$dest"
+  result=$?
+  rm -rf "$tmp" "$dest.new"
+  exit "$result"
+)</code></pre>
+<p>Then open your repository in Claude Code and run <code>/unslopcode</code>.</p>
+<p><strong>Update:</strong> run the same command again. It replaces the folder with the current copy, so keep no edits inside it.</p>
+<p><strong>Remove:</strong></p>
+<pre tabindex="0"><code>rm -rf "${SKILLS_DIR:-$HOME/.claude/skills}/unslopcode"</code></pre>
+<p>Only Claude Code is named here, because its skills folder is the one this repository documents. For another agent
+that loads Agent Skills from a folder, set <code>SKILLS_DIR</code> to that folder before the command.</p>
+<p><strong>Platforms.</strong> The install command is POSIX shell, and the recorded test runs (see the <a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/TESTING.md">testing page</a>)
+were made on macOS. A Linux CI workflow, <code>.github/workflows/ci.yml</code>, runs the same check on every push and pull request.
+Its runs are not recorded on the testing page, so Linux is expected to work and is not shown there. Nothing here is tested
+on Windows, and Windows is not supported.</p>
+</section>
+<section aria-labelledby="what-it-leaves-in-a-repository">
+<h2 id="what-it-leaves-in-a-repository">What it leaves in a repository</h2>
+<p>Removing the skill folder does not touch the repositories you ran it in. What a run can leave there:</p>
+<ul>
+<li><code>.unslopcode/</code>: your rules ledger <code>rules.yaml</code>, the rule files and check scripts you accepted, an optional
+<code>counts.json</code> if you exported decision counts, and <code>packs/</code> if your organisation put packs there. Commit the ledger
+and the rule files: they are the decisions your team shares. <code>counts.json</code> is for you to read or share by hand, so
+commit it only if you want that; otherwise add <code>.unslopcode/counts.json</code> to <code>.gitignore</code>.</li>
+<li>A block in <code>AGENTS.md</code> between the two <code>unslopcode</code> marker comments, and an <code>@AGENTS.md</code> line in <code>CLAUDE.md</code> if you
+said yes to it. Delete the block, marker lines included, and that line.</li>
+<li><code>.claude/skills/demoted-rules/</code>, only if you moved a rule into a skill.</li>
+<li>Fix commits. A fix to one site is made on a session branch named <code>unslopcode/&lt;date&gt;</code> that you approve first.
+A batched fix is committed on the branch you were on: one commit per batch, plus one that adds a dated note to the
+ledger. <code>git revert &lt;sha&gt;</code> undoes one commit; <code>fixapply.py undo &lt;plan hash&gt;</code> reverts a whole batched run.</li>
+<li><code>.git/unslopcode-fixapply/</code>, inside the git directory and never committed: the state of batched fixes, which undo
+reads. Delete it once you no longer need to undo.</li>
+</ul>
+<p>Deleting these ends everything the skill keeps. To stop one rule only, set it to <code>skipped</code> with <code>ledger.py</code> and export
+again.</p>
+</section>
+<section aria-labelledby="what-checkers-it-uses">
+<h2 id="what-checkers-it-uses">What checkers it uses</h2>
+<p>It runs only what is already installed, and installs nothing:</p>
+<ul>
+<li><strong>ruff</strong> reads Python files for most Python rules.</li>
+<li><strong>ast-grep</strong> reads Python, TypeScript and JavaScript for the rules that match code shapes.</li>
+<li><strong>vulture</strong> reads Python for unreachable code, unused arguments and unused functions, classes and methods. It parses
+files and never runs them. It marks unused functions at 60% confidence and says its values are rough, so those
+findings are advisory leads you check by hand, never an automatic removal.</li>
+<li><strong>eslint</strong> reads TypeScript and JavaScript, only in a repository that has an eslint config (or a <code>package.json</code> <code>eslintConfig</code>) at its root, and only
+after you say yes, because loading that config runs repository code.</li>
+<li>Three Python checks that ship inside the skill need nothing installed.</li>
+<li><strong>knip</strong> reads TypeScript and JavaScript for files and exports that nothing imports and for imports of packages
+that are not declared, only in a repository with a <code>package.json</code> at its root, and only after you say yes (the same
+yes as for eslint), because knip may load the repository's own configuration and plugins. It cannot always see the
+entry files, so those findings are leads you check, never an automatic removal.</li>
+<li><strong>node</strong> runs one TypeScript and JavaScript check that ships inside the skill, for a merge conflict left in a file, only
+after you say yes (the same yes as for eslint), because running a check is running code. It is one file that uses
+Node's built-in modules only and runs under <code>node --permission</code>, so it cannot write a file or start a program, and
+on Node 25 and newer cannot reach the network. It needs Node 22.13 or newer.</li>
+</ul>
+<p>With none of them installed the first session is thin: only those three Python checks run, and git-history practices
+from your own repository and the model-judged rules, which no tool checks, are still offered. A check whose tool is
+missing is listed as skipped with the command that installs it; a check skipped for another reason, such as eslint in
+a repository with no eslint config at its root, is listed with that reason. Install ruff and ast-grep first, then vulture. A Python
+repository needs no manifest for its tests to be found: in a repository with no <code>pyproject.toml</code>, <code>package.json</code>,
+<code>Cargo.toml</code> or <code>go.mod</code>, a <code>pytest.ini</code>, a <code>setup.cfg</code> or <code>tox.ini</code> with a pytest section, or any test file
+(<code>test_*.py</code>, <code>*_test.py</code> or <code>conftest.py</code>) is enough for the skill to propose a test command, which you approve
+before it runs.</p>
+</section>
+<section aria-labelledby="how-it-works">
+<h2 id="how-it-works">How it works</h2>
+<figure><img src="/assets/how-it-works.svg" alt="Flow of a session in six steps. 1 Detect reads the repository with tools already installed, read-only. 2 Propose shows one rule card at a time with its source, evidence grade and the sites in your code. 3 You decide: accept, skip, defer or keep your convention, then back to step 2 for the next rule. 4 Ledger records the answer in your repository. 5 Export writes accepted rules to one managed block in AGENTS.md after you see the diff. 6 Fix plan is optional: a read-only plan, then an apply command that commits each batch after the tests pass and prints one undo command." width="960" height="500"></figure>
+<p>Every write waits for your yes, one write at a time. The scripts are standard-library Python, they never touch the
+network, and the whole workflow is a short <a href="https://github.com/thewyattbrocato/unslopcode/blob/main/unslopcode/SKILL.md"><code>SKILL.md</code></a> your agent follows.</p>
+</section>
+<section aria-labelledby="sample-output">
+<h2 id="sample-output">Sample output</h2>
+<p>This is real output, not a mock-up. From a clone of this repository, these commands record one accepted rule in a
+scratch ledger for the repository's invented sample project, print the rule, and preview what the export would
+write to <code>AGENTS.md</code> and <code>CLAUDE.md</code>. Nothing is written to the sample. A test reruns the commands and compares
+the result with the block below; <code>...</code> marks lines left out here.</p>
+<pre tabindex="0"><code>LEDGER="$(mktemp -d)/rules.yaml"
+python3 -B unslopcode/scripts/ledger.py --file "$LEDGER" set py-err-001 accepted \
+  --from-catalog unslopcode/assets/catalog/python.yaml --tier instructed --date 2026-01-15 \
+  --note "a bare except hides real bugs"
+python3 -B unslopcode/scripts/ledger.py --file "$LEDGER" get py-err-001
+python3 -u -B unslopcode/scripts/export.py --repo tests/sample_repos/inventory-sync --file "$LEDGER" 2&gt;&amp;1</code></pre>
+<pre tabindex="0"><code>recorded py-err-001: accepted
+id: py-err-001
+title: "No bare except clauses"
+status: accepted
+...
+decision:
+  date: "2026-01-15"
+  evidence:
+    - ref: "ruff E722 bare-except"
+      verified_on: "2026-11-17"
+    - ref: "PEP 8, Programming Recommendations"
+      verified_on: "2026-11-17"
+    - ref: "Python docs, Exception hierarchy"
+      verified_on: "2026-11-17"
+  note: "a bare except hides real bugs"
+...
+evidence_grade: E3
+...
+instruction: "Never write a bare `except:`; name the exceptions you can handle."
+...
+sources:
+  - kind: tool-rule
+    ref: "ruff E722 bare-except"
+    url: "https://docs.astral.sh/ruff/rules/bare-except/"
+    verified_on: "2026-11-17"
+  - kind: standard
+    ref: "PEP 8, Programming Recommendations"
+    url: "https://peps.python.org/pep-0008/#programming-recommendations"
+    verified_on: "2026-11-17"
+  - kind: doc
+    ref: "Python docs, Exception hierarchy"
+    url: "https://docs.python.org/3/library/exceptions.html#exception-hierarchy"
+    verified_on: "2026-11-17"
+tier: instructed
+version: 1
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,5 @@
++&lt;!-- unslopcode:begin --&gt;
++Generated from `.unslopcode/rules.yaml`. Edit the ledger and export again; edits inside this block are overwritten.
++
++- Never write a bare `except:`; name the exceptions you can handle. (py-err-001)
++&lt;!-- unslopcode:end --&gt;
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,3 +1,4 @@
+...
++@AGENTS.md
+dry run: nothing written; rerun with --write to apply
+CLAUDE.md import proposed above; apply it with --write --with-claude-md</code></pre>
+<p>The rule arrives with its sources and an evidence grade (E3: a consensus of public sources backs it), and your
+answer is recorded with the date and your words. The export is a dry run: it shows the one block your agent would
+read every session, and the one-line import that lets Claude Code see it.</p>
+</section>
+<section aria-labelledby="what-the-evidence-says">
+<h2 id="what-the-evidence-says">What the evidence says</h2>
+<p>What exists:</p>
+<ul>
+<li><strong>A citation audit.</strong> Every (rule, source) pair in the catalog as it stood at the audit was opened and read once by
+agents: 158 pairs across 60 rules. The catalog has since grown to 181 pairs across 67 rules, so those figures describe
+an earlier catalog; the <a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/TESTING.md">testing page</a> says which pairs were read a second time. Of the 158, 153 back their rule, 4 only in part, 1 not at all. Those five and three unsupported figures were
+reworded or removed, and a second reading of 57 changed pairs found no failures, except that one entry changed
+again after it and nobody has read the new wording. A person did not repeat it, and a different reader may differ.</li>
+<li><strong>Checks that can fail.</strong> A rule with a runnable check ships fixture files the check must flag and fixture files it must leave
+alone. On the recorded run, the fixtures of 49 rules matched their marks with the real tools; 2 rules did not run
+because knip was not installed.</li>
+<li><strong>Planted bugs.</strong> The tests are themselves tested by changing the code on purpose. The
+<a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/TESTING.md">testing page</a> lists the planted changes of its last recorded run, including the ones no test caught;
+every planted change is defined in <code>scripts/mutants.json</code>.</li>
+<li><strong>A detector count.</strong> On two public repositories the detector reported the same number of findings as running
+each tool directly. The reports were not reviewed for false positives
+(<a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/detector-proof.md">details</a>).</li>
+</ul>
+<p>What does not exist:</p>
+<ul>
+<li><strong>No effect is claimed.</strong> No evaluation has measured whether the skill makes an agent's code better, cleaner or
+faster, and none of this page says it does. The comparison that could show it is a separate project and has not
+been run. Scores from dry runs on invented repositories are directional only.</li>
+<li><strong>Grades are labels, not measurements.</strong> E1 to E5 describe the kind of source behind a rule. RC means a practice is
+consistent in your repository, never that it is good.</li>
+<li><strong>Unchecked rules stay unchecked.</strong> A rule judged by a model has no tool behind it, comes with no evidence from
+your code, is advisory, and is shown last and exported only if you ask.</li>
+<li><strong>Narrow coverage.</strong> Python and TypeScript or JavaScript only. The false-positive spot check covers some Python
+rules and no TypeScript rule.</li>
+</ul>
+</section>
+<section aria-labelledby="more">
+<h2 id="more">More</h2>
+<ul>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/REFERENCE.md">Reference</a>: every script, check and file format.</li>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/VISION.md">Vision</a>: what is taken, what is refused, and why.</li>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/TESTING.md">Testing</a>: what is tested, how to reproduce it, and what is not proven.</li>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/IDEAS.md">Ideas</a>: the thinking behind the approach, with public sources.</li>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/docs/BRAND.md">Brand</a>: the mark, palette and type.</li>
+<li><a href="https://github.com/thewyattbrocato/unslopcode/blob/main/CONTRIBUTING.md">Contributing</a>: sign-off, labelling agent-written work, tests that can fail.</li>
+</ul>
+<p>Licensed under the <a href="https://github.com/thewyattbrocato/unslopcode/blob/main/LICENSE">Apache License 2.0</a>. An independent project, not affiliated with any employer or
+company.</p>
+</section>
+</main>
+<footer>
+<p class="privacy">This page counts visits with Umami Cloud, which sets no cookies. Your browser loads one script from cloud.umami.is and sends each page view to gateway.umami.is. A page view carries the page address and title, where you came from, your screen size and browser language, and your browser's identification, from which Umami reads your browser, operating system and device type. Umami also works out an approximate location (country, region and city) from your IP address. Your IP address is used to make an anonymous visitor identifier and is not stored with the visit.</p>
+<p><a href="https://wyattbrocato.site/" rel="noopener">Made by Wyatt Brocato</a></p>
+</footer>
+</body>
+</html>

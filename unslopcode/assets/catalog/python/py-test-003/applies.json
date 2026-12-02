@@ -1,0 +1,13 @@
+{
+  "keep": [
+    "raises\\((?:(?:Base)?Exception|ValueError|OSError)\\)",
+    "raises\\([^\\n]*\\):\\n(?:[ ]+[^\\n]+\\n){2,}"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "raises\\(\\w+, match=",
+      "flagged": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+id: ts-dbg-001
+language: TypeScript
+message: "debugger statement left in code."
+rule:
+  kind: debugger_statement
+severity: warning

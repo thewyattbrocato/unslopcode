@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" role="img" aria-labelledby="t d">
+  <title id="t">unslopcode</title>
+  <desc id="d">The unslopcode mark followed by the name in dark ink, with the word code in teal, on a light background.</desc>
+  <rect width="360" height="80" fill="#FAFAF7"/>
+  <g transform="translate(8 8)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#14212B" stroke="#3A4C59" stroke-width="1.5"/>
+    <rect x="16" y="17" width="32" height="6" rx="3" fill="#FAFAF7"/>
+    <rect x="16" y="29" width="22" height="6" rx="3" fill="#5EEAD4"/>
+    <rect x="16" y="41" width="26" height="6" rx="3" fill="#FAFAF7"/>
+  </g>
+  <text x="88" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.5" fill="#14212B">unslop<tspan fill="#0F766E">code</tspan></text>
+</svg>

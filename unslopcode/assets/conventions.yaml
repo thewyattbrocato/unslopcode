@@ -1,0 +1,137 @@
+practices:
+  - id: py-conv-test-names-001
+    title: "Python test files are named in one pattern"
+    languages:
+      - python
+    over: paths
+    classes:
+      - test
+    subject: basename
+    by: variants
+    variants:
+      - name: "test_<name>.py"
+        match: "^test_.*\\.py$"
+      - name: "<name>_test.py"
+        match: "^.*_test\\.py$"
+    instruction: "Name Python test files {variant}."
+  - id: py-conv-test-placement-001
+    title: "Python test modules live in one place"
+    languages:
+      - python
+    over: paths
+    classes:
+      - test
+    only: "^(?:.*/)?(?:test_[^/]*|[^/]*_test)\\.py$"
+    by: variants
+    variants:
+      - name: "top-level tests directory"
+        match: "^(?:tests?|__tests__)/"
+        phrase: "in the top-level tests directory"
+      - name: "tests directory inside a package"
+        match: "^[^/]+/(?:.*/)?(?:tests?|__tests__)/"
+        phrase: "in a tests directory inside the package they cover"
+      - name: "next to the code"
+        match: "^(?!(?:.*/)?(?:tests?|__tests__)/)"
+        phrase: "next to the module they test"
+    instruction: "Put Python test modules {variant}."
+  - id: py-conv-import-style-001
+    title: "Python from-imports of the project's own modules use one style"
+    languages:
+      - python
+    over: lines
+    by: variants
+    variants:
+      - name: "relative imports"
+        match: "^\\s*from\\s+\\."
+        phrase: "relative imports (from .module import name)"
+      - name: "absolute imports"
+        match: "^\\s*from\\s+(?:{local_modules})(?:\\.\\w+)*\\s+import\\b"
+        phrase: "absolute imports from the package root"
+    instruction: "Import the project's own Python modules with {variant}."
+  - id: py-conv-function-case-001
+    title: "Python function names use one letter case"
+    languages:
+      - python
+    over: lines
+    by: case
+    match: "^\\s*(?:async\\s+)?def\\s+([A-Za-z_]\\w*)"
+    ignore: "^__\\w+__$"
+    instruction: "Write Python function names in {variant}."
+  - id: py-conv-exception-name-001
+    title: "Python code binds a caught exception to one name"
+    languages:
+      - python
+    over: lines
+    by: value
+    match: "^\\s*except\\b[^:#]*\\bas\\s+([A-Za-z_]\\w*)\\s*:"
+    related_checks:
+      - py-err-001
+      - py-err-002
+      - py-err-003
+      - py-err-004
+    instruction: "Bind a caught exception in Python to the name {variant}."
+  - id: ts-conv-test-names-001
+    title: "JavaScript and TypeScript test files use one suffix"
+    languages:
+      - javascript
+      - typescript
+    over: paths
+    classes:
+      - test
+    subject: basename
+    by: variants
+    variants:
+      - name: ".test suffix"
+        match: "\\.test\\.[cm]?[jt]sx?$"
+        phrase: "with the .test suffix (name.test.ts)"
+      - name: ".spec suffix"
+        match: "\\.spec\\.[cm]?[jt]sx?$"
+        phrase: "with the .spec suffix (name.spec.ts)"
+    instruction: "Name JavaScript and TypeScript test files {variant}."
+  - id: ts-conv-import-quotes-001
+    title: "JavaScript and TypeScript import paths use one quote"
+    languages:
+      - javascript
+      - typescript
+    over: lines
+    by: variants
+    variants:
+      - name: "single quotes"
+        match: "(?:^\\s*import\\s+|\\bfrom\\s+)'"
+        phrase: "single quotes"
+      - name: "double quotes"
+        match: "(?:^\\s*import\\s+|\\bfrom\\s+)\""
+        phrase: "double quotes"
+    instruction: "Write JavaScript and TypeScript import paths in {variant}."
+  - id: ts-conv-function-case-001
+    title: "JavaScript and TypeScript function names use one letter case"
+    languages:
+      - javascript
+      - typescript
+    over: lines
+    by: case
+    match: "^\\s*(?:export\\s+)?(?:default\\s+)?(?:async\\s+)?function\\s*\\*?\\s+([A-Za-z_$][\\w$]*)"
+    instruction: "Write JavaScript and TypeScript function names in {variant}."
+  - id: ts-conv-catch-name-001
+    title: "JavaScript and TypeScript code binds a caught error to one name"
+    languages:
+      - javascript
+      - typescript
+    over: lines
+    by: value
+    match: "(?:^|[};\\s])catch\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*(?::[^)]*)?\\)\\s*\\{"
+    related_checks:
+      - ts-err-001
+      - ts-err-002
+      - ts-err-003
+    instruction: "Bind a caught error in JavaScript and TypeScript to the name {variant}."
+  - id: ts-conv-file-names-001
+    title: "JavaScript and TypeScript source files use one letter case in their names"
+    languages:
+      - javascript
+      - typescript
+    over: paths
+    subject: stem
+    by: case
+    match: "^(.+)$"
+    instruction: "Name JavaScript and TypeScript source files in {variant}."

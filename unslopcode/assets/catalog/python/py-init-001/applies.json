@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?s)class (\\w+)[^\\n]*:\\n[ ]+def __init__\\(self[^)]*\\):\\n(?:[ ]+[^\\n]*\\n)*?[ ]+self\\.\\w+ = .*class \\w+\\(\\1\\):\\n[ ]+def __init__(?:(?!super\\(|\\.__init__\\().)*\\Z"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "class (\\w+)[^\\n]*:\\n[ ]+def __init__\\(self\\):\\n[ ]+pass",
+      "flagged": false
+    }
+  ]
+}

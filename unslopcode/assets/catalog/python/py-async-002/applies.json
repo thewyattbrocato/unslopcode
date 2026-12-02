@@ -1,0 +1,18 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:\\.add\\(|\\.append\\(|await task|return task|TaskGroup)).*(?:^|\\n)[ ]*asyncio\\.(?:create_task|ensure_future)\\(",
+    "(?s)\\A(?!.*(?:\\.add\\(|\\.append\\(|await |return |TaskGroup)).*create_task\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "add_done_callback",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "await task|return task",
+      "flagged": false
+    }
+  ]
+}

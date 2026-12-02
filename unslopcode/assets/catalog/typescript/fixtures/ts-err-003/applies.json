@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "throw[ ]+[\"\\'{0-9]|reject\\([\"\\'{0-9]",
+    "(?s)\\A(?!.*throw error;).*throw[ ]+[\"\\'{]"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "throw error;"
+    }
+  ]
+}

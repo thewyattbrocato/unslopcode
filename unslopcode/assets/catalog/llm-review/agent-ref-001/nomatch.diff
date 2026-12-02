@@ -1,0 +1,26 @@
+Agent-written fixture. Summary: searched the repo for export_csv; found reports/cli.py and config/jobs.yaml, both updated.
+
+--- a/reports/export.py
++++ b/reports/export.py
+@@ -1,3 +1,3 @@
+-def export_csv(rows, path):
++def write_csv(rows, path):
+     with open(path, "w", encoding="utf-8") as handle:
+         handle.writelines(",".join(row) + "\n" for row in rows)
+--- a/reports/cli.py
++++ b/reports/cli.py
+@@ -1,5 +1,5 @@
+-from reports.export import export_csv
++from reports.export import write_csv
+ 
+ 
+ def main(rows, path):
+-    export_csv(rows, path)
++    write_csv(rows, path)
+--- a/config/jobs.yaml
++++ b/config/jobs.yaml
+@@ -1,3 +1,3 @@
+ nightly:
+-  handler: reports.export.export_csv
++  handler: reports.export.write_csv
+   schedule: "0 2 * * *"

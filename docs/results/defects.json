@@ -1,0 +1,190 @@
+[
+  {
+    "class": "detection",
+    "id": "S1",
+    "reproduction": "run inventory and detect on this repository: 23 of 27 proposed rules list only fixture files as their sites",
+    "severity": "high",
+    "status": "pending",
+    "title": "The catalog's own Python fixtures are counted as source files, so detection proposes them"
+  },
+  {
+    "class": "detection",
+    "id": "S2",
+    "reproduction": "two Python files that do not parse: ruff reports both, detect reports a clean tool, no skipped entry and no mention of them",
+    "severity": "high",
+    "status": "pending",
+    "title": "Files the installed tool could not parse vanish from the detect report"
+  },
+  {
+    "class": "detection",
+    "id": "S3",
+    "reproduction": "a check list with one selector newer than ruff: all ruff checks are skipped and ruff is reported as failed",
+    "severity": "medium",
+    "status": "pending",
+    "title": "One selector the installed ruff does not know skips every ruff check"
+  },
+  {
+    "class": "workflow",
+    "id": "S4",
+    "reproduction": "a pyproject.toml and a unittest test file give the test command python -m pytest -q, which fails without pytest",
+    "severity": "medium",
+    "status": "pending",
+    "title": "Inventory proposes pytest for a repository whose tests use unittest"
+  },
+  {
+    "class": "gates",
+    "id": "S5",
+    "reproduction": "with no checker on PATH a wrong rule reference still passes while the fixture runs are skipped",
+    "severity": "medium",
+    "status": "pending",
+    "title": "make check is green when the checkers are missing"
+  },
+  {
+    "class": "gates",
+    "id": "S6",
+    "reproduction": "rename a flag in SKILL.md: self-check, validator and tests all stay green",
+    "severity": "medium",
+    "status": "pending",
+    "title": "The flags named in the skill text and references are not checked against the scripts"
+  },
+  {
+    "class": "gates",
+    "id": "S7",
+    "reproduction": "flip a never-spot-checked entry to enforced: every check stays green",
+    "severity": "medium",
+    "status": "pending",
+    "title": "A Python entry without a spot check is supposed to be instructed, and nothing enforces it"
+  },
+  {
+    "class": "command line",
+    "id": "S8",
+    "reproduction": "the rename script ignores its arguments and renames on --help; the other two print a misleading error",
+    "severity": "medium",
+    "status": "pending",
+    "title": "--help is not safe or consistent across the scripts"
+  },
+  {
+    "class": "command line",
+    "id": "S9",
+    "reproduction": "a read-only ledger directory, or AGENTS.md being a directory, ends in a traceback",
+    "severity": "low",
+    "status": "pending",
+    "title": "Filesystem errors print tracebacks instead of a refusal"
+  },
+  {
+    "class": "command line",
+    "id": "S10",
+    "reproduction": "the command prints a failure about the top-level keys of an entry list that has no verifier",
+    "severity": "low",
+    "status": "pending",
+    "title": "catalog verify typescript reads like a corrupt catalog"
+  },
+  {
+    "class": "detection",
+    "id": "S11",
+    "reproduction": "py-test-001 flags tests whose assertions sit in a helper (38 of 40 sites here); py-debug-001 flags command line output",
+    "severity": "low",
+    "status": "pending",
+    "title": "Two catalog rules are wrong on repositories like this one, and the card cannot say so"
+  },
+  {
+    "class": "workflow",
+    "id": "S12",
+    "reproduction": "there is no option to record a catalog rule directly; the ledger guide asks for a rule file",
+    "severity": "low",
+    "status": "pending",
+    "title": "Recording a decision for a rule not yet in the ledger needs hand-made text (an improvement, not a defect)"
+  },
+  {
+    "class": "command line",
+    "id": "S13",
+    "reproduction": "export a check command with a backtick: the AGENTS.md line is malformed",
+    "severity": "low",
+    "status": "pending",
+    "title": "A check command containing a backtick exports a broken line"
+  },
+  {
+    "class": "adoption",
+    "id": "S14",
+    "reproduction": "export into this repository, then run the self-check: it reports the product name in AGENTS.md and the ledger path",
+    "severity": "medium",
+    "status": "pending",
+    "title": "The skill cannot be adopted by its own repository: the self-check rejects the exported block"
+  },
+  {
+    "class": "test gap",
+    "id": "T1",
+    "mutant": "M01",
+    "reproduction": "change the site limit from 3 to 5 in detect.py: every test passes",
+    "severity": "low",
+    "status": "pending",
+    "title": "No test pins the limit of three sites per card"
+  },
+  {
+    "class": "test gap",
+    "id": "T2",
+    "mutant": "M04",
+    "reproduction": "shorten the bidirectional range by one code point in inventory.py: every test passes",
+    "severity": "low",
+    "status": "pending",
+    "title": "No test pins the last hidden-Unicode bidirectional code point"
+  },
+  {
+    "class": "test gap",
+    "id": "T3",
+    "mutant": "M07",
+    "reproduction": "raise the default file limit by one in inventory.py: every test passes",
+    "severity": "low",
+    "status": "pending",
+    "title": "No test pins the default file limit before the scope plan"
+  },
+  {
+    "class": "test gap",
+    "id": "T4",
+    "mutant": "M09",
+    "reproduction": "drop the blank line before an appended block in export.py: every test passes",
+    "severity": "low",
+    "status": "pending",
+    "title": "No test pins the blank line before an appended managed block"
+  },
+  {
+    "class": "test gap",
+    "id": "T5",
+    "mutant": "M15",
+    "reproduction": "allow a rule to be superseded by itself in ledger.py: every test passes",
+    "severity": "low",
+    "status": "pending",
+    "title": "No test refuses a rule that supersedes itself"
+  },
+  {
+    "class": "test gap",
+    "id": "T6",
+    "mutant": "M17",
+    "reproduction": "stop treating off, y and n as ambiguous words in miniyaml.py: every test passes",
+    "severity": "low",
+    "status": "pending",
+    "title": "No test pins which YAML words are ambiguous"
+  },
+  {
+    "change": "a test plants a reported line in the must-not-match fixture and expects the check to fail; the planted change now fails it",
+    "class": "test gap",
+    "commit": "2a67323",
+    "id": "T7",
+    "mutant": "M26",
+    "reproduction": "let a check that reports lines in its must-not-match fixture pass in catalog.py: every test passes",
+    "severity": "medium",
+    "status": "closed",
+    "title": "No test fails a check that reports lines in its must-not-match fixture"
+  },
+  {
+    "change": "a test plants a second reported line in the must-match fixture and expects the check to fail; the planted change now fails it",
+    "class": "test gap",
+    "commit": "2a67323",
+    "id": "T8",
+    "mutant": "M27",
+    "reproduction": "let a check that reports extra lines in its must-match fixture pass in catalog.py: every test passes",
+    "severity": "medium",
+    "status": "closed",
+    "title": "No test fails a check that reports extra lines in its must-match fixture"
+  }
+]

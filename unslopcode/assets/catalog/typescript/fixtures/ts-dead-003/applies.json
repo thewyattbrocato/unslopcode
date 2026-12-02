@@ -1,0 +1,15 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:build entry|path alias|loads it)).*export (?:function|const)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "build entry"
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "path alias"
+    }
+  ]
+}

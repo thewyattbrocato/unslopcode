@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:to_thread|run_in_executor)).*async def \\w+[^\\n]*:\\n(?:[ ]+[^\\n]*\\n)*?[ ]+(?:await )?(?:time\\.sleep|open|requests\\.\\w+|subprocess\\.\\w+)\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "to_thread\\(|run_in_executor\\(",
+      "flagged": false
+    }
+  ]
+}

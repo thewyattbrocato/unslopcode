@@ -1,0 +1,10 @@
+id: ts-err-001
+language: TypeScript
+message: "Empty catch block swallows the error."
+rule:
+  has:
+    field: body
+    kind: statement_block
+    regex: "^\\{\\s*\\}"
+  kind: catch_clause
+severity: warning

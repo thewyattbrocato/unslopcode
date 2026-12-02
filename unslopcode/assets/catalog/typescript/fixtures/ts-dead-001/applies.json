@@ -1,0 +1,15 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:not declared|public API|plugin hook|by string)).*export (?:function|const)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "not declared"
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "public API|plugin hook|by string"
+    }
+  ]
+}

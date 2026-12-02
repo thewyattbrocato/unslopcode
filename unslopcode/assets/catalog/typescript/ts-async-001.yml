@@ -1,0 +1,25 @@
+id: ts-async-001
+language: TypeScript
+message: "Synchronous Node API called inside an async function."
+severity: warning
+rule:
+  kind: call_expression
+  has:
+    field: function
+    regex: "(^|\\.)(readFileSync|writeFileSync|appendFileSync|readdirSync|statSync|lstatSync|existsSync|mkdirSync|rmSync|unlinkSync|copyFileSync|renameSync|execSync|execFileSync|spawnSync|pbkdf2Sync|scryptSync|randomFillSync|inflateSync|deflateSync|gzipSync|gunzipSync)$"
+  inside:
+    any:
+      - kind: function_declaration
+      - kind: function_expression
+      - kind: arrow_function
+      - kind: method_definition
+    regex: "^(?:(?:public|private|protected|static|override)\\s+)*async\\b"
+    stopBy:
+      all:
+        - any:
+            - kind: function_declaration
+            - kind: function_expression
+            - kind: arrow_function
+            - kind: method_definition
+        - not:
+            regex: "^(?:(?:public|private|protected|static|override)\\s+)*async\\b"

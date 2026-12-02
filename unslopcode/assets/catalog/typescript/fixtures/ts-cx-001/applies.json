@@ -1,0 +1,15 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*function (?:parse|tokenize|dispatch|step)).*(?:\\n[ ]{4}if[^\\n]*\\{\\n[ ]{6,}if\\b|\\n[ ]{2}let \\w+ = .*\\n[ ]{2}if\\b)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "function (?:parse|tokenize|dispatch|step)\\w*"
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "(?sm)\\A(?!.*^[ ]{4,}if\\b).*^[ ]{2}if \\("
+    }
+  ]
+}

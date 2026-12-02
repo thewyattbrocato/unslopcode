@@ -1,0 +1,18 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:class \\w+\\(\\w+\\)|#)).*\\b(?:return|raise|break|continue)\\b[^\\n]*\\n[ ]+[a-z_]+\\(",
+    "(?s)\\A(?!.*class \\w+\\().*def \\w+\\([^)]*\\w+, \\w+\\)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "class \\w+\\(\\w+\\):\\n[ ]+def \\w+\\(self, \\w+, \\w+\\)",
+      "flagged": true
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "#[^\\n]*kept on purpose",
+      "flagged": true
+    }
+  ]
+}

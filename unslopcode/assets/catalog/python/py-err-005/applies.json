@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?m:^\\w+[ ]*=[ ]*\\w+[ ]*$)).*(?:class (\\w+)\\((\\w+)\\):.*except \\2\\b.*except \\1\\b|except OSError\\b.*except FileNotFoundError\\b)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "(?m)^(?:Child|Base)[ ]*=[ ]*\\w+",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "(?s)except (\\w+):.*except \\1:",
+      "flagged": false
+    }
+  ]
+}

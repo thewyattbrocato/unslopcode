@@ -1,0 +1,9 @@
+id: ts-dbg-002
+language: TypeScript
+message: "console.log, console.debug or console.trace left in source."
+rule:
+  has:
+    field: function
+    regex: "^console\\.(log|debug|trace)$"
+  kind: call_expression
+severity: warning

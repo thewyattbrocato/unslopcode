@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*__main__).*\\bprint\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "__name__ == \"__main__\"",
+      "flagged": true
+    }
+  ]
+}

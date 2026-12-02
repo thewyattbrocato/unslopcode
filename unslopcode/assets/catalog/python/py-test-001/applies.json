@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:assert|raises|\\.assert_)).*def test_"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "def check_\\w+\\(",
+      "flagged": false
+    }
+  ]
+}

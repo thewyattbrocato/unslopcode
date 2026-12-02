@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:ClassVar|NamedTuple|#)).*class \\w+[^\\n]*:\\n[ ]+\\w+(?::[^=\\n]+)?[ ]*=[ ]*(?:\\[|\\{|list\\(|dict\\(|set\\()",
+    "(?s)\\A(?!.*default_factory).*@dataclass\\n.*[ ]+\\w+: [^=\\n]+=[ ]*(?:\\[|\\{)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "ClassVar",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "class \\w+\\(NamedTuple\\)"
+    }
+  ]
+}

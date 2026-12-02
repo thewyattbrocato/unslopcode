@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Org pack, pack_version 1",
+  "description": "Field structure of an org pack file, checked by _packs.py. A pack names catalog rules and says which are required; it never carries rule text, commands, paths or code, so every unknown key is an error. Rules that span fields (a rule named twice, a blank reason, an id that is not in the catalog) are checked in _packs.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pack_version", "name", "publisher", "rules"],
+  "properties": {
+    "pack_version": {
+      "type": "integer",
+      "enum": [1],
+      "description": "the version of this file format"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[a-z0-9][a-z0-9._/-]*@[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "the pinned id@version the ledger's packs list records, e.g. org/backend@1.4.0"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^\\n]*$",
+      "description": "free text, one line: who publishes the pack"
+    },
+    "rules": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/entry"}
+    }
+  },
+  "$defs": {
+    "rule_id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z][a-z0-9]*)+-[0-9]{3}$",
+      "description": "a catalog rule id written lang-topic-NNN such as py-sql-001"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "required", "reason"],
+      "properties": {
+        "id": {"$ref": "#/$defs/rule_id"},
+        "required": {"type": "boolean"},
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^[^\\n]*$",
+          "description": "one line, shown on the card"
+        }
+      }
+    }
+  }
+}

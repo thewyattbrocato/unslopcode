@@ -1,0 +1,31 @@
+id: ts-test-002
+language: TypeScript
+message: "Test has no assertion, so it can only fail by throwing."
+rule:
+  all:
+    - has:
+        field: function
+        regex: "^(it|test)(\\.(only|concurrent))?$"
+    - has:
+        field: arguments
+        has:
+          any:
+            - kind: arrow_function
+            - kind: function_expression
+        kind: arguments
+    - not:
+        has:
+          any:
+            - has:
+                field: function
+                regex: "^(expect|assert|should)\\b|^expect[A-Z]\\w*$|^(t|tt)(\\.\\w+)+$|\\.should\\b"
+              kind: call_expression
+            - has:
+                field: arguments
+                has:
+                  kind: identifier
+                  regex: "^t$"
+              kind: call_expression
+          stopBy: end
+  kind: call_expression
+severity: warning

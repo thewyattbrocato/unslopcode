@@ -1,0 +1,1333 @@
+entries:
+  - id: py-dead-001
+    title: "Remove unused imports"
+    status: proposed
+    detection:
+      method: ruff
+      ref: F401
+      tests: python/py-dead-001
+    evidence_grade: E3
+    instruction: "Remove imports nothing uses; re-export on purpose through __all__."
+    keep_when:
+      - "The name is imported and never used in the file, is not listed in `__all__`, and is not imported as `import x as x` or `from m import x as x`."
+      - "The import line has no comment saying it is kept for a side effect or as a compatibility shim."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "An unused import is leftover from an earlier draft. It adds import-time cost, risks an import cycle and makes the file harder to read, and it can keep a missing or wrong package looking needed. The check has almost no false positives outside deliberate re-exports."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "ruff F401 unused-import"
+        url: "https://docs.astral.sh/ruff/rules/unused-import/"
+        verified_on: "2026-11-18"
+    tier: enforced
+    version: 2
+  - id: py-dead-002
+    title: "Remove unused local variables"
+    status: proposed
+    detection:
+      method: ruff
+      ref: F841
+      tests: python/py-dead-002
+    evidence_grade: E3
+    instruction: "Do not assign a local variable that is never read; drop it or use the value."
+    keep_when:
+      - "The variable is assigned in a function and no line of that function reads it: not directly, not from a nested function, not by string through `locals()`, `vars()`, `eval` or a template."
+      - "The name does not start with an underscore, and dropping the name, or the whole statement, changes nothing the function returns or does."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A variable written and never read is likely a mistake: a value was computed and then forgotten, or the wrong name was used. The check reports an assigned local that nothing reads; names bound by unpacking, as in x, y = pair, belong to a separate Ruff rule and are not reported."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "ruff F841 unused-variable"
+        url: "https://docs.astral.sh/ruff/rules/unused-variable/"
+        verified_on: "2026-11-18"
+    tier: enforced
+    version: 2
+  - id: py-dead-003
+    title: "Remove unreachable code and unused arguments"
+    status: proposed
+    detection:
+      method: vulture
+      ref: "min-confidence=100"
+      tests: python/py-dead-003
+    drop_when:
+      - "The function overrides a method or implements a signature that a base class, framework or callback fixes, so the argument has to stay even though it is unused."
+      - "The unreachable line is a stub kept on purpose, with a comment that says so, such as a raise NotImplementedError left for a later backend."
+    evidence_grade: E3
+    instruction: "Delete code after a return, raise, break or continue, and arguments a function never reads, unless a caller or an overridden signature needs them."
+    keep_when:
+      - "The statement follows a return, raise, break or continue in the same block, or sits under a condition that can never be true, and no comment says it is kept on purpose."
+      - "The argument is read nowhere in the function, the function overrides no method and implements no callback, hook or interface, and no caller passes it by keyword."
+    last_verified: "2026-11-25"
+    origin: built-in
+    rationale: "Code that can never run, and arguments nobody reads, make a reader trust lines that do nothing. vulture marks both 100%: its README calls that certain within the files it read, the one case it does not call a rough estimate. It cannot see why a signature is fixed, so an overriding method or a callback is reported too."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "vulture, confidence values and false positives (README)"
+        url: "https://github.com/jendrikseipp/vulture"
+        verified_on: "2026-11-25"
+    tier: instructed
+    version: 1
+  - id: py-dead-004
+    title: "Review unused functions, classes and methods"
+    status: proposed
+    detection:
+      method: vulture
+      ref: "min-confidence=60,kind=function,kind=class,kind=method"
+      tests: python/py-dead-004
+    drop_when:
+      - "The name is reached through a variable or string, a registry, a config file or an entry point, so the code is used although vulture cannot see it."
+      - "A framework or a decorator calls it: a route, a command, a signal or event handler, a fixture, an ORM or serialization hook."
+    evidence_grade: E5
+    instruction: "Treat a function, class or method vulture reports unused as a lead to check by hand, not as proof; remove it only after you confirm nothing calls it."
+    keep_when:
+      - "Nothing refers to the name: no call, no import, no variable or string that holds it for getattr, no registry, config or template file, no test."
+      - "No framework, plugin or decorator can reach it: a route, a command, a signal handler, a fixture, an ORM or serialization hook, a visit_ or do_ method."
+      - "vulture marks these at 60% confidence and is wrong when code is called by name, by a framework or by a decorator, so check each one by hand before removing anything."
+    last_verified: "2026-11-25"
+    origin: built-in
+    rationale: "A function nobody calls is dead weight a reader still has to keep consistent. vulture finds candidates from the parse tree but only guesses: it marks every function, class and method 60%, which its README calls a very rough estimate, and its own example shows a method called through getattr reported as unused. Never remove code on this report alone; each finding is a place to look."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "vulture, confidence values and false positives (README)"
+        url: "https://github.com/jendrikseipp/vulture"
+        verified_on: "2026-11-25"
+    tier: advisory
+    version: 1
+  - id: py-err-001
+    title: "No bare except clauses"
+    status: proposed
+    detection:
+      method: ruff
+      ref: E722
+      tests: python/py-err-001
+    evidence_grade: E3
+    instruction: "Never write a bare `except:`; name the exceptions you can handle."
+    keep_when:
+      - "The handler is a bare `except:`, whatever its body does: it swallows the error, returns a default, logs it, cleans up and re-raises, or lets the loop carry on."
+    last_verified: "2026-11-07"
+    origin: built-in
+    rationale: "A bare except also catches KeyboardInterrupt and SystemExit, so Ctrl-C and clean shutdowns get swallowed along with real bugs. Python's own style guide recommends naming the exception instead."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: tool-rule
+        ref: "ruff E722 bare-except"
+        url: "https://docs.astral.sh/ruff/rules/bare-except/"
+        verified_on: "2026-11-17"
+      - kind: standard
+        ref: "PEP 8, Programming Recommendations"
+        url: "https://peps.python.org/pep-0008/#programming-recommendations"
+        verified_on: "2026-11-17"
+      - kind: doc
+        ref: "Python docs, Exception hierarchy"
+        url: "https://docs.python.org/3/library/exceptions.html#exception-hierarchy"
+        verified_on: "2026-11-17"
+    tier: enforced
+    version: 1
+  - id: py-err-002
+    title: "Do not silently swallow broad exceptions"
+    status: proposed
+    detection:
+      method: ruff
+      ref: S110
+      tests: python/py-err-002
+    drop_when:
+      - "The handler is in a cleanup or shutdown path where raising would hide the first error, and a comment says so."
+      - "The try body is one narrow call, such as removing a file that may not exist, and a comment says why ignoring any error is safe."
+    evidence_grade: E3
+    instruction: "Never leave `except Exception: pass`; catch the specific error, or log it with context and say why it is safe."
+    keep_when:
+      - "The handler catches a bare, `Exception` or `BaseException` class, its body is only `pass`, and no comment says why ignoring the error is safe."
+      - "The try body holds more than one call and no comment says why ignoring any error is safe, so the swallowed error could come from an unexpected place."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A broad handler whose body is only pass turns every failure into silent success, so the bug surfaces later and far from its cause. By default the check reports a pass-only handler that is a bare except or names Exception or BaseException, so ignoring one named, expected error is not flagged."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: tool-rule
+        ref: "ruff S110 try-except-pass"
+        url: "https://docs.astral.sh/ruff/rules/try-except-pass/"
+        verified_on: "2026-11-18"
+      - kind: standard
+        ref: "CWE-390: Detection of Error Condition Without Action"
+        url: "https://cwe.mitre.org/data/definitions/390.html"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        note: "Says that by default try-except-pass is disallowed only for Exception and BaseException."
+        ref: "ruff settings, lint.flake8-bandit check-typed-exception"
+        url: "https://docs.astral.sh/ruff/settings/#lint_flake8-bandit_check-typed-exception"
+        verified_on: "2026-11-18"
+    tier: enforced
+    version: 2
+  - id: py-err-003
+    title: "Catch specific exceptions, not Exception"
+    status: proposed
+    detection:
+      method: ruff
+      ref: BLE001
+      tests: python/py-err-003
+    drop_when:
+      - "The handler is at a top-level boundary, such as a request handler, command entry point or worker loop, and logs the traceback."
+      - "The handler converts the error with `raise NewError(...) from err`, so the cause stays on the traceback."
+    evidence_grade: E3
+    instruction: "Catch the narrowest exception you can handle; catch Exception only at a top-level boundary that logs the traceback or re-raises."
+    keep_when:
+      - "The handler catches `Exception` or `BaseException` in business logic and neither logs the traceback, re-raises, nor raises a new error `from err`."
+      - "The try body mixes steps whose failures need different handling, and the handler returns a default or carries on without logging the traceback or raising."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "Catching Exception treats a typo, a bad argument and a network failure the same way and usually hides the first two. Frameworks legitimately catch everything at request or command boundaries, so this ships as a prose rule with the check as a counter."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff BLE001 blind-except"
+        url: "https://docs.astral.sh/ruff/rules/blind-except/"
+        verified_on: "2026-11-18"
+      - kind: standard
+        ref: "PEP 8, Programming Recommendations"
+        url: "https://peps.python.org/pep-0008/#programming-recommendations"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 2
+  - id: py-err-004
+    title: "Chain exceptions raised inside except blocks"
+    status: proposed
+    detection:
+      method: ruff
+      ref: B904
+      tests: python/py-err-004
+    evidence_grade: E3
+    instruction: "When raising a new exception inside an except block, write `raise New(...) from err`, or `from None` to hide the cause on purpose."
+    keep_when:
+      - "A `raise` of a new exception sits inside an `except` block with no `from err` or `from None`."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "Without from, the traceback reports a second error during handling of the first, which reads like a bug in the handler. Explicit chaining states whether the original error is the cause or deliberately hidden. Hits are cheap to fix but rarely harmful, so this is a prose rule by default."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "ruff B904 raise-without-from-inside-except"
+        url: "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except/"
+        verified_on: "2026-11-17"
+      - kind: standard
+        note: "Defines __context__, __cause__ and raise ... from; it does not define from None, which the tutorial page covers."
+        ref: "PEP 3134: Exception Chaining and Embedded Tracebacks"
+        url: "https://peps.python.org/pep-3134/"
+        verified_on: "2026-11-18"
+      - kind: doc
+        ref: "Python tutorial, Exception chaining"
+        url: "https://docs.python.org/3/tutorial/errors.html#exception-chaining"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 2
+  - id: py-err-005
+    title: "Order except handlers from specific to general"
+    status: proposed
+    detection:
+      method: script
+      ref: python/py-err-005/check.py
+      tests: python/py-err-005
+    drop_when:
+      - "The file rebinds one of the exception names before the `try` (an assignment, an import or a second class statement), so a handler names a different class than the one the check followed."
+      - "The two handlers name the same class twice; ruff B025 reports that case and it is not this rule."
+    evidence_grade: E3
+    instruction: "List except handlers from the most specific class to the most general; a handler for a subclass placed after its base class never runs."
+    keep_when:
+      - "A handler for a different, strict subclass follows a handler for one of its base classes in the same `try`; both classes are builtin or top-level in the file, and neither name is rebound first."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A try statement runs the first except clause whose class matches, and a clause matches subclasses too, so a handler for a subclass placed after its base never runs and its recovery code is dead. The check proves this from one file: builtin exception classes and classes defined at the top level of the same file. It cannot see imported or dotted names or except* groups, and leaves an exact repeat to ruff B025. It reported 0 sites in 902 files of the standard library and pip's vendored code, so it is rare there. A repository that already runs Pylint gets E0701 for this."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: doc
+        ref: "Python language reference, the try statement: except clauses are tried in order and match a class or any base of it"
+        url: "https://docs.python.org/3/reference/compound_stmts.html#the-try-statement"
+        verified_on: "2026-11-22"
+      - kind: tool-rule
+        ref: "Pylint E0701 bad-except-order"
+        url: "https://pylint.readthedocs.io/en/stable/user_guide/messages/error/bad-except-order.html"
+        verified_on: "2026-11-22"
+    tier: instructed
+    version: 1
+  - id: py-cplx-001
+    title: "Review functions with complexity above 10"
+    status: proposed
+    detection:
+      method: ruff
+      ref: C901
+      tests: python/py-cplx-001
+    drop_when:
+      - "The function is a parser, tokenizer, state machine or dispatcher whose many branches are the specification itself."
+      - "The branches are flat, one case per arm with no nesting, so the function reads straight down."
+    evidence_grade: E2
+    instruction: "Treat cyclomatic complexity above 10 as a prompt to look for real seams, such as lookup tables or one function per case; 10 is a convention, not a measured limit."
+    keep_when:
+      - "The function's branches nest or mix with unrelated steps, so a reader must hold many paths at once, and it is not a parser, tokenizer, state machine or dispatcher."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "Each branch adds a path that tests must cover and readers must hold in mind. A matched study of open-source projects found that a static-analysis complexity score (SonarQube cognitive complexity, a different measure from the cyclomatic count this check uses) rose markedly after teams adopted an AI editor while the speed gain faded. The threshold of 10 is Ruff's default and a convention with no measured cutoff, the check counts branches and does not measure defects, and parsers or state machines can be legitimately complex, so refactors are suggested, never automatic."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff C901 complex-structure"
+        url: "https://docs.astral.sh/ruff/rules/complex-structure/"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        note: "Gives 10 as the default maximum McCabe complexity before C901 reports."
+        ref: "ruff settings, lint.mccabe max-complexity"
+        url: "https://docs.astral.sh/ruff/settings/#lint_mccabe_max-complexity"
+        verified_on: "2026-11-18"
+      - kind: paper
+        note: "Difference-in-differences over 806 adopting and 1,380 matched repositories; the sample sizes and the SonarQube cognitive-complexity measure are in the full text, not on the abstract page."
+        ref: "He et al., Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects (2025)"
+        url: "https://arxiv.org/html/2511.04427v3"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 3
+  - id: py-cplx-002
+    title: "Flag functions longer than 50 statements"
+    status: proposed
+    contested:
+      chosen: "neutral: report the count and let the user decide per function"
+      positions:
+        - "small-functions: functions should be small; split long ones into well-named steps"
+        - "deep-modules: a long function that does one coherent job is fine; split only along real interfaces"
+    detection:
+      method: ruff
+      ref: PLR0915
+      tests: python/py-cplx-002
+    evidence_grade: E5
+    instruction: "Treat a function over 50 statements as a review prompt, not a defect; split it only where a part has its own name and purpose."
+    keep_when:
+      - "The function is over 50 statements and has a part with its own name and purpose that could be split out."
+      - "A reader has to scroll past setup and cleanup to find the one step the function exists for."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "Long functions are harder to test and review. The cure is argued both ways: one school wants many tiny functions (the position the cited pages take), another warns that splitting for length alone spreads one idea across many shallow pieces (a position no page cited here states, so it rests on the project's own reading). The count is a prompt for a human look, so this stays advisory."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - caveat: "The page says harder to understand and maintain; test and review in the rationale is the entry's own wording."
+        kind: tool-rule
+        ref: "ruff PLR0915 too-many-statements"
+        url: "https://docs.astral.sh/ruff/rules/too-many-statements/"
+        verified_on: "2026-11-22"
+      - kind: doc
+        ref: "Fowler, Function Length"
+        url: "https://martinfowler.com/bliki/FunctionLength.html"
+        verified_on: "2026-11-22"
+    tier: advisory
+    version: 2
+  - id: py-cplx-003
+    title: "Review functions with cognitive complexity above 15"
+    status: proposed
+    detection:
+      method: script
+      ref: python/py-cplx-003/check.py
+      tests: python/py-cplx-003
+    evidence_grade: E2
+    instruction: "Keep each function's cognitive complexity at 15 or below; move nested branches into named helpers before adding more. 15 is a convention, not a measured limit."
+    keep_when:
+      - "The function nests loops and conditions deeply enough that its cognitive complexity passes 15, and a nested block could become a named helper."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "Cognitive complexity counts the breaks in a function's flow and weighs each by its nesting. A meta-analysis of about 24,000 understandability measurements on 427 code snippets found it correlates with how long readers need and how they rate the code, with mixed results for correctness. The limit of 15 is a convention of the SonarSource rule, not a measured cutoff: 917 functions exceed it, in 296 of 902 files of the standard library and pip's vendored code, so a hit is a review prompt, not a gate. It does not score comprehension clauses or recursion. SonarQube S3776 measures the same."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: paper
+        note: "meta-analysis of 10 data sets, about 24,000 evaluations of 427 snippets"
+        ref: "Munoz Baron, Wyrich and Wagner, An Empirical Validation of Cognitive Complexity as a Measure of Source Code Understandability (ESEM 2020)"
+        url: "https://arxiv.org/abs/2007.12520"
+        verified_on: "2026-11-22"
+      - kind: doc
+        ref: "SonarSource, Cognitive Complexity white paper: defines the measure"
+        url: "https://www.sonarsource.com/docs/CognitiveComplexity.pdf"
+        verified_on: "2026-11-22"
+      - caveat: "The page now says the standalone rules site is gone and rules are listed inside SonarQube, so it no longer shows the rule."
+        kind: tool-rule
+        ref: "SonarSource rule S3776, Cognitive Complexity of functions should not be too high"
+        url: "https://rules.sonarsource.com/python/RSPEC-3776/"
+        verified_on: unverified
+    tier: instructed
+    version: 1
+  - id: py-test-001
+    title: "Every test asserts something"
+    status: proposed
+    detection:
+      method: ast-grep
+      ref: python/py-test-001/rule.yml
+      tests: python/py-test-001
+    drop_when:
+      - "The test checks through a helper named check, assert or verify that the detector cannot see into, and that helper asserts."
+    evidence_grade: E3
+    instruction: "Every test must check a result: assert a value, expect an exception, or verify a mock call."
+    keep_when:
+      - "The test calls the code under test, and neither it nor a helper it calls compares a result, expects an exception or verifies a mock call."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A test with no assertion passes whenever the code does not crash, so it cannot catch a wrong answer, and it inflates coverage. Test-smell catalogs call this an unknown test. The check skips fixtures, nested helpers and calls to assert, check or verify helpers. Deliberate does-not-raise tests are still reported, so this is a prose rule by default."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/test_*.py"
+        - "**/*_test.py"
+    severity: medium
+    sources:
+      - kind: doc
+        ref: "Test smell catalog: Unknown Test"
+        url: "https://testsmells.org/pages/testsmells.html"
+        verified_on: "2026-11-17"
+      - kind: doc
+        note: "Documents plain assert statements and pytest.raises; it does not cover checking a mock call."
+        ref: "pytest docs, How to write and report assertions in tests"
+        url: "https://docs.pytest.org/en/stable/how-to/assert.html"
+        verified_on: "2026-11-18"
+      - kind: doc
+        note: "Documents asserting that a mock was called in a particular way, the mock-call check the instruction allows."
+        ref: "Python docs, unittest.mock, assert_called_with"
+        url: "https://docs.python.org/3/library/unittest.mock.html#unittest.mock.Mock.assert_called_with"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 3
+  - id: py-debug-001
+    title: "No print calls in library code"
+    status: proposed
+    detection:
+      method: ruff
+      ref: T201
+      tests: python/py-debug-001
+    drop_when:
+      - "The file is a command-line tool, script or example whose job is to print, even if its name is outside the check's scope."
+    evidence_grade: E3
+    instruction: "Use logging, not print, outside command-line entry points and scripts."
+    keep_when:
+      - "A `print` call sits in library code that other programs import, not in a command-line tool, script or example, and writes a note nobody asked for to their stdout."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "A stray print is usually debugging output left behind; in a library it writes to someone else's stdout and cannot be silenced. Command-line tools print by design, so their entry points, scripts and examples are out of scope. Python's logging guide draws the same line between console output and diagnostics. It is instructed, not enforced: a plain T201 run reports the files this scope leaves out, so the command an agent runs would disagree with detect.py."
+    scope:
+      exclude:
+        - "**/test_*.py"
+        - "**/*_test.py"
+        - "**/conftest.py"
+        - "**/cli.py"
+        - "**/__main__.py"
+        - "**/scripts/**"
+        - "**/examples/**"
+        - "**/docs/**"
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "ruff T201 print"
+        url: "https://docs.astral.sh/ruff/rules/print/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        ref: "Python Logging HOWTO, When to use logging"
+        url: "https://docs.python.org/3/howto/logging.html#when-to-use-logging"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 2
+  - id: py-debug-002
+    title: "No debugger calls left in code"
+    status: proposed
+    detection:
+      method: ruff
+      ref: T100
+      tests: python/py-debug-002
+    drop_when:
+      - "The text is inside a string, a comment or a docstring that only mentions the call, not a call that runs."
+    evidence_grade: E3
+    instruction: "Never commit breakpoint(), pdb.set_trace() or other debugger hooks."
+    keep_when:
+      - "A debugger hook such as `breakpoint()` or `pdb.set_trace()` is a real call in committed code that runs."
+    last_verified: "2026-11-07"
+    origin: built-in
+    rationale: "A leftover breakpoint halts the program waiting for input, which in a server or a test run looks like a hang. There is no legitimate reason to commit one, so the check is close to exact."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff T100 debugger"
+        url: "https://docs.astral.sh/ruff/rules/debugger/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        ref: "Python docs, breakpoint()"
+        url: "https://docs.python.org/3/library/functions.html#breakpoint"
+        verified_on: "2026-11-17"
+    tier: enforced
+    version: 1
+  - id: py-sql-001
+    title: "Pass SQL values as parameters"
+    status: proposed
+    detection:
+      method: ruff
+      ref: S608
+      tests: python/py-sql-001
+    drop_when:
+      - "Only a table or column name the application owns is inserted, taken from a fixed allow-list, and values still go through placeholders."
+      - "The text is a constant or a migration script with no outside value in it."
+    evidence_grade: E3
+    instruction: "Pass values to SQL as driver placeholders, never formatted into the query text; take table and column names from a fixed allow-list of names the application owns."
+    keep_when:
+      - "A value that can come from a user, a file or a request is formatted, concatenated or interpolated into the SQL text instead of passed as a placeholder."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "Formatting a value into SQL text lets input rewrite the query, the classic injection flaw, and also breaks on quotes in ordinary data. Placeholders fix both. The check flags any string-built query, including safe ones that only insert table or column names the application owns, so hits need a human look and the rule ships as prose."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: tool-rule
+        ref: "ruff S608 hardcoded-sql-expression"
+        url: "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression/"
+        verified_on: "2026-11-17"
+      - kind: standard
+        note: "Placeholders cannot carry table or column names; it says to map the user's choice to a fixed allow-list of application-owned values, and that identifier quoting does not limit which tables a query may reach."
+        ref: "OWASP SQL Injection Prevention Cheat Sheet"
+        url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        verified_on: "2026-11-17"
+      - kind: standard
+        ref: "CWE-89: SQL Injection"
+        url: "https://cwe.mitre.org/data/definitions/89.html"
+        verified_on: "2026-11-17"
+      - kind: doc
+        ref: "Python docs, sqlite3 placeholders"
+        url: "https://docs.python.org/3/library/sqlite3.html#sqlite3-placeholders"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 2
+  - id: py-args-001
+    title: "No mutable default arguments"
+    status: proposed
+    detection:
+      method: ruff
+      ref: B006
+      tests: python/py-args-001
+    evidence_grade: E3
+    instruction: "Never use a list, dict or set as a default argument; default to None and create the value inside the function."
+    keep_when:
+      - "A function parameter defaults to a list, dict or set literal or call, so every call shares one object."
+      - "The function changes or returns the default, so a later call sees what an earlier call stored."
+    last_verified: "2026-11-07"
+    origin: built-in
+    rationale: "Python evaluates a default once, when the function is defined, so a mutable default is shared by every call and keeps whatever earlier calls put in it. The Python FAQ documents this trap; the fix is mechanical."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff B006 mutable-argument-default"
+        url: "https://docs.astral.sh/ruff/rules/mutable-argument-default/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        ref: "Python FAQ, Why are default values shared between objects?"
+        url: "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects"
+        verified_on: "2026-11-17"
+    tier: enforced
+    version: 1
+  - id: py-args-002
+    title: "No mutable defaults for class attributes or dataclass fields"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "RUF012,RUF008"
+      tests: python/py-args-002
+    drop_when:
+      - "The class attribute is shared on purpose and is annotated `ClassVar` or says so in a comment."
+      - "The hit is a class-body `__all__` or a `NamedTuple` field that nothing mutates."
+    evidence_grade: E3
+    instruction: "Never default a class attribute or dataclass field to a list, dict or set; use field(default_factory=...) for a dataclass field, or mark a class attribute that is shared on purpose ClassVar."
+    keep_when:
+      - "A class attribute of an ordinary class defaults to a list, dict or set that instances can change, and it is not annotated `ClassVar` or commented as shared on purpose."
+      - "A dataclass field defaults to a list, dict or set without `field(default_factory=...)`, which makes the module fail to import."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A class attribute is created once and shared by every instance, so a list, dict or set there keeps what any instance stored; py-args-001 has the same trap for arguments. RUF012 reports it unless marked ClassVar, so one shared on purpose needs a look; it also reports a class-body __all__ and NamedTuple fields. RUF008 reports a list, dict or set default of a dataclass field. dataclasses raises ValueError for those, so a hit is code that cannot be imported. field(default=[]) is preview only. A name bound earlier (x = SHARED), ClassVar and __slots__ are not reported."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff RUF012 mutable-class-default"
+        url: "https://docs.astral.sh/ruff/rules/mutable-class-default/"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff RUF008 mutable-dataclass-default"
+        url: "https://docs.astral.sh/ruff/rules/mutable-dataclass-default/"
+        verified_on: "2026-11-18"
+      - kind: doc
+        note: "The dataclasses module raises ValueError for an unhashable default; before 3.11 it refused only list, dict and set."
+        ref: "Python docs, dataclasses, Mutable default values"
+        url: "https://docs.python.org/3/library/dataclasses.html#mutable-default-values"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 3
+  - id: py-sec-001
+    title: "Do not unpickle or yaml.load untrusted data"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "S301,S302,S506"
+      tests: python/py-sec-001
+    drop_when:
+      - "The file is a local cache or artifact the same program wrote and no other party can change."
+      - "The loader is already `yaml.safe_load` or a `SafeLoader`, so the call cannot build arbitrary objects."
+    evidence_grade: E3
+    instruction: "Do not use pickle, marshal or yaml.load without a safe loader on data that could come from outside the process; use json or yaml.safe_load plus validation."
+    keep_when:
+      - "The data handed to an unsafe `pickle`, `marshal` or `yaml.load` call can come from outside the process: a request, an upload, a shared file or a cache another party can change."
+    last_verified: "2026-11-08"
+    origin: built-in
+    rationale: "Loading these formats can construct arbitrary objects, so a crafted file runs code before any later check sees it. The pickle and marshal checks flag every call, trusted local caches included, so this ships as a prose rule with the check as a counter. The yaml check sees only yaml.load with an unsafe Loader argument; yaml.unsafe_load, yaml.unsafe_load_all, yaml.load_all and yaml.full_load are missed."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: doc
+        ref: "Python docs, pickle module"
+        url: "https://docs.python.org/3/library/pickle.html"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S301 suspicious-pickle-usage"
+        url: "https://docs.astral.sh/ruff/rules/suspicious-pickle-usage/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S302 suspicious-marshal-usage"
+        url: "https://docs.astral.sh/ruff/rules/suspicious-marshal-usage/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S506 unsafe-yaml-load"
+        url: "https://docs.astral.sh/ruff/rules/unsafe-yaml-load/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-sec-002
+    title: "No eval or exec on computed text"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "S102,S307"
+      tests: python/py-sec-002
+    drop_when:
+      - "The argument is a fixed literal that no input can change."
+    evidence_grade: E3
+    instruction: "Never pass computed or external text to eval or exec. Parse external text with json, use ast.literal_eval only on trusted Python literals, or dispatch through an explicit table."
+    keep_when:
+      - "Computed text, or text from outside the process, reaches `eval` or `exec` in code whose job is not to run code, and a parser or lookup table would do the job."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "Evaluating text runs whatever it holds with the program's full rights, and a parser or a lookup table nearly always does the job. The check covers Python; ts-sec-002 is the TypeScript and JavaScript twin. REPLs and plugin loaders that exec on purpose should be scoped out. The Python docs say ast.literal_eval runs no code but is not recommended on untrusted data, because a small input can exhaust memory or the C stack. It is instructed because no spot check on public repositories has been run for it."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: tool-rule
+        ref: "ruff S307 suspicious-eval-usage"
+        url: "https://docs.astral.sh/ruff/rules/suspicious-eval-usage/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S102 exec-builtin"
+        url: "https://docs.astral.sh/ruff/rules/exec-builtin/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        note: "Says a relatively small input can cause memory or C stack exhaustion, and that calling it on untrusted data is not recommended."
+        ref: "Python docs, ast.literal_eval"
+        url: "https://docs.python.org/3/library/ast.html#ast.literal_eval"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 4
+  - id: py-sec-003
+    title: "Run programs with argument lists, not shell strings"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "S602,S604,S605"
+      tests: python/py-sec-003
+    drop_when:
+      - "The command is one fixed literal, or built only from constants the program owns, with no outside value in it."
+    evidence_grade: E3
+    instruction: "Run external programs with an argument list and no shell; never build a command string for os.system or subprocess with shell=True."
+    keep_when:
+      - "A command string built from a value that can come from outside the program goes to `os.system`, or to `subprocess` with `shell=True`."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A shell parses the string again, so a space, quote or semicolon in the data changes the command. An argument list hands each value over as plain data. The check covers Python; ts-sec-003 is the TypeScript twin. It is instructed because no spot check on public repositories has been run for it."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: high
+    sources:
+      - kind: doc
+        ref: "Python docs, subprocess, Security Considerations"
+        url: "https://docs.python.org/3/library/subprocess.html#security-considerations"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S602 subprocess-popen-with-shell-equals-true"
+        url: "https://docs.astral.sh/ruff/rules/subprocess-popen-with-shell-equals-true/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S604 call-with-shell-equals-true"
+        url: "https://docs.astral.sh/ruff/rules/call-with-shell-equals-true/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S605 start-process-with-a-shell"
+        url: "https://docs.astral.sh/ruff/rules/start-process-with-a-shell/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 4
+  - id: py-supp-001
+    title: "Only narrow, explained suppressions"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "PGH003,PGH004"
+      tests: python/py-supp-001
+    drop_when:
+      - "The suppression names the exact rule code and is a one-line comment that says why."
+      - "The hit is text in a string or docstring that only quotes the comment form."
+    evidence_grade: E3
+    instruction: "Never add a blanket lint or type suppression; a suppression names the exact rule, covers one line, and says why."
+    keep_when:
+      - "A real `noqa` or `type: ignore` comment, not text in a string or docstring, names no rule code, so it hides every problem on its line."
+      - "That comment names no rule code and gives no reason, so a later reader cannot tell whether it is still needed."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A blanket suppression hides every later problem on its line, including ones nobody has looked at; in a probe run a bare noqa hid a return inside finally. The check enforces a named rule code on noqa and type: ignore comments; a coded file-level noqa, mypy's ignore-errors, the one-line limit and the reason are left to review. It is instructed because no spot check on public repositories has been run for it."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff PGH004 blanket-noqa"
+        url: "https://docs.astral.sh/ruff/rules/blanket-noqa/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff PGH003 blanket-type-ignore"
+        url: "https://docs.astral.sh/ruff/rules/blanket-type-ignore/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        note: "A JavaScript guide on Closure compiler warnings, not on Python: it says to suppress at the narrowest reasonable scope and to add a comment that convinces the reader the warning is a false alarm."
+        ref: "Google JavaScript Style Guide, handling warnings"
+        url: "https://google.github.io/styleguide/jsguide.html"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        note: "The JavaScript analogue: it bans a disable comment that names no rule."
+        ref: "eslint-plugin-eslint-comments no-unlimited-disable"
+        url: "https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/no-unlimited-disable.html"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        note: "The JavaScript analogue: it asks for a description on a disable comment."
+        ref: "eslint-plugin-eslint-comments require-description"
+        url: "https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/require-description.html"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 3
+  - id: py-test-002
+    title: "No fixed sleeps in tests"
+    status: proposed
+    detection:
+      method: ast-grep
+      ref: python/py-test-002/rule.yml
+      tests: python/py-test-002
+    evidence_grade: E3
+    instruction: "Do not wait in tests with a fixed sleep; wait for the condition with a timeout, or use a fake clock."
+    keep_when:
+      - "A test waits with `time.sleep` or `asyncio.sleep` for a duration above zero instead of waiting for a condition."
+      - "The sleep waits for something the test could wait on directly, with a timeout or a fake clock."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A fixed sleep is too short on a slow machine and wasted time everywhere else, so the suite becomes flaky and slow, and people learn to rerun failures. The check finds time.sleep and asyncio.sleep called with anything but the literal 0 in files named test_*.py or *_test.py; a sleep imported bare from time or asyncio is missed. Tests of timing itself can be legitimate, so this is a prose rule."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/test_*.py"
+        - "**/*_test.py"
+    severity: medium
+    sources:
+      - kind: doc
+        ref: "Test smell catalog: Sleepy Test"
+        url: "https://testsmells.org/pages/testsmells.html"
+        verified_on: "2026-11-17"
+      - kind: doc
+        ref: "Playwright for Python docs, Page, wait_for_timeout"
+        url: "https://playwright.dev/python/docs/api/class-page"
+        verified_on: "2026-11-17"
+      - kind: doc
+        note: "The JavaScript analogue; it backs only the fake-clock option: real timers need real time to pass, and Jest can swap in fake ones."
+        ref: "Jest docs, Timer Mocks"
+        url: "https://jestjs.io/docs/timer-mocks"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 3
+  - id: py-time-001
+    title: "Use timezone-aware datetimes"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "DTZ001,DTZ003,DTZ004,DTZ005,DTZ006"
+      tests: python/py-time-001
+    drop_when:
+      - "The datetime is built from a fixed date in a test with no clock or zone involved."
+    evidence_grade: E3
+    instruction: "Create datetimes with a timezone, such as datetime.now(timezone.utc); never use now() or fromtimestamp() without tz, or utcnow() or utcfromtimestamp(). Convert to local time only to display."
+    keep_when:
+      - "A datetime is created from the clock or converted without a timezone, or with `utcnow()` or `utcfromtimestamp()`, whatever the value is used for."
+      - "A naive datetime from the clock could be compared with an aware datetime and raise `TypeError`."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A naive datetime does not say whether it is UTC or local time, so values from different machines, zones or daylight-saving periods can silently disagree, and ordering or subtracting a naive and an aware datetime raises TypeError (they are never equal). Python deprecated utcnow() and utcfromtimestamp() in 3.12. The check reports naive calls to datetime(), now(), utcnow(), fromtimestamp() and utcfromtimestamp(); it misses strptime without %z, date.today() and naive values built another way."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: doc
+        ref: "Python docs, datetime, Aware and Naive Objects and the 3.12 deprecations of utcnow and utcfromtimestamp"
+        url: "https://docs.python.org/3/library/datetime.html#aware-and-naive-objects"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff DTZ005 call-datetime-now-without-tzinfo"
+        url: "https://docs.astral.sh/ruff/rules/call-datetime-now-without-tzinfo/"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff DTZ003 call-datetime-utcnow"
+        url: "https://docs.astral.sh/ruff/rules/call-datetime-utcnow/"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff DTZ001 call-datetime-without-tzinfo"
+        url: "https://docs.astral.sh/ruff/rules/call-datetime-without-tzinfo/"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff DTZ006 call-datetime-fromtimestamp"
+        url: "https://docs.astral.sh/ruff/rules/call-datetime-fromtimestamp/"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff DTZ004 call-datetime-utcfromtimestamp"
+        url: "https://docs.astral.sh/ruff/rules/call-datetime-utcfromtimestamp/"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 2
+  - id: py-async-001
+    title: "No blocking calls inside async functions"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "ASYNC210,ASYNC220,ASYNC221,ASYNC222,ASYNC230,ASYNC251"
+      tests: python/py-async-001
+    drop_when:
+      - "The call runs inside a function that is handed to `asyncio.to_thread` or `run_in_executor`, so it does not block the loop."
+    evidence_grade: E3
+    instruction: "Inside an async function do not call blocking I/O: time.sleep, open, requests or urllib, subprocess or os.wait calls; use the async form, or hand the call to a thread with asyncio.to_thread."
+    keep_when:
+      - "A blocking call, such as `time.sleep`, `open`, a `requests` or `urllib` call or `subprocess`, runs directly in the body of an `async def`, not in a function handed to a thread."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "One blocking call stalls the whole event loop, so every other task on that loop waits too, and the code still works in a single-task test. The check reports time.sleep, open, blocking HTTP calls, subprocess creation and waits inside async def. It misses blocking calls in a sync helper that an async function calls, other blocking libraries such as database drivers, and CPU-bound loops, and it does not read await points."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: doc
+        note: "Says blocking (CPU-bound) code called directly delays every concurrent task, and that an executor can run it in another thread or process; its example is CPU-bound code and it names loop.run_in_executor, not asyncio.to_thread."
+        ref: "Python docs, Developing with asyncio, Running Blocking Code"
+        url: "https://docs.python.org/3/library/asyncio-dev.html#running-blocking-code"
+        verified_on: "2026-11-18"
+      - kind: doc
+        note: "Says to_thread runs a function in a separate thread and is meant for I/O-bound functions that would otherwise block the event loop; its example is a time.sleep call."
+        ref: "Python docs, asyncio, asyncio.to_thread"
+        url: "https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread"
+        verified_on: "2026-11-18"
+      - kind: tool-rule
+        ref: "ruff ASYNC210 blocking-http-call-in-async-function"
+        url: "https://docs.astral.sh/ruff/rules/blocking-http-call-in-async-function/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ASYNC230 blocking-open-call-in-async-function"
+        url: "https://docs.astral.sh/ruff/rules/blocking-open-call-in-async-function/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ASYNC221 run-process-in-async-function"
+        url: "https://docs.astral.sh/ruff/rules/run-process-in-async-function/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ASYNC220 create-subprocess-in-async-function"
+        url: "https://docs.astral.sh/ruff/rules/create-subprocess-in-async-function/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ASYNC222 wait-for-process-in-async-function"
+        url: "https://docs.astral.sh/ruff/rules/wait-for-process-in-async-function/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ASYNC251 blocking-sleep-in-async-function"
+        url: "https://docs.astral.sh/ruff/rules/blocking-sleep-in-async-function/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 2
+  - id: py-async-002
+    title: "Keep a reference to every asyncio task you create"
+    status: proposed
+    detection:
+      method: ruff
+      ref: RUF006
+      tests: python/py-async-002
+    drop_when:
+      - "The task is kept in a set or list with a done callback, or runs under an `asyncio.TaskGroup`."
+      - "The task is awaited or returned later in the same function, so a strong reference exists."
+    evidence_grade: E3
+    instruction: "Keep a strong reference to every task from asyncio.create_task or ensure_future, such as a set with a done callback, or run the tasks under asyncio.TaskGroup."
+    keep_when:
+      - "The result of `asyncio.create_task` or `ensure_future` is dropped, or stored in a name nothing keeps or awaits."
+      - "No set, list or `TaskGroup` holds the task and nothing awaits or returns it later, so an exception in it could be lost."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "The event loop keeps only weak references to tasks, so a task nobody holds can be garbage collected before it finishes, and its exception is then lost or logged late. Ruff 0.17.2 reports a discarded create_task or ensure_future result, a task in a variable never used, and loop.create_task on a name bound from get_running_loop() or new_event_loop(). It misses an inline loop call such as get_running_loop().create_task, self.loop.create_task, a loop passed as an argument, a task with only an add_done_callback, run_coroutine_threadsafe, and a task kept in a structure nothing awaits."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: doc
+        ref: "Python docs, asyncio.create_task, note on keeping a reference"
+        url: "https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff RUF006 asyncio-dangling-task"
+        url: "https://docs.astral.sh/ruff/rules/asyncio-dangling-task/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 3
+  - id: py-net-001
+    title: "Give every requests call a timeout"
+    status: proposed
+    detection:
+      method: ruff
+      ref: S113
+      tests: python/py-net-001
+    drop_when:
+      - "The `**kwargs` the call passes always include a `timeout`, set where the arguments are built."
+      - "The call is a `httpx` call with no timeout argument, where the library already applies a default."
+    evidence_grade: E3
+    instruction: "Pass an explicit timeout to every requests call, and never timeout=None; handle the timeout error where the call is made or let it reach a boundary that does."
+    keep_when:
+      - "A `requests` call passes no `timeout` by name and no `**kwargs`, or passes `timeout=None`, so a stuck server can hang the caller."
+      - "A `requests` call that passes `**kwargs` carries no timeout in the kwargs the code builds."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "The requests library waits indefinitely by default, so one stuck server can hang the caller and tie up a worker. The check reports requests calls with no timeout argument, including a call that passes **kwargs, which may carry one, and requests or httpx calls that set timeout to None. It does not report httpx calls with no timeout argument, because httpx applies a default. It misses calls through a session object, other clients such as urllib, and httpx clients, and it does not judge whether the chosen value is sensible."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: doc
+        ref: "Requests docs, Advanced Usage, Timeouts"
+        url: "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff S113 request-without-timeout"
+        url: "https://docs.astral.sh/ruff/rules/request-without-timeout/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-test-003
+    title: "Expect the specific exception in tests"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "B017,PT011,PT012"
+      tests: python/py-test-003
+    drop_when:
+      - "The block holds a single raising call and a `match` pattern already pins the message."
+    evidence_grade: E3
+    instruction: "When a test expects an error, expect the specific exception, never Exception; match the message for generic types such as ValueError, and keep only the raising call inside the block."
+    keep_when:
+      - "A test expects `Exception`, `BaseException`, or a generic `ValueError` or `OSError` with no `match`, so another failure would pass."
+      - "A `pytest.raises` block holds several statements, so an error from a setup line would satisfy it."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A test that accepts any exception also passes when the code fails for an unrelated reason, such as a typo raising NameError, so it does not prove the error path it names; extra statements in the block can hide the same way. The check reports Exception or BaseException, ValueError and OSError without match, and raises blocks with several statements. It misses other broad types and loose match patterns."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/test_*.py"
+        - "**/*_test.py"
+    severity: medium
+    sources:
+      - kind: tool-rule
+        ref: "ruff B017 assert-raises-exception"
+        url: "https://docs.astral.sh/ruff/rules/assert-raises-exception/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff PT011 pytest-raises-too-broad"
+        url: "https://docs.astral.sh/ruff/rules/pytest-raises-too-broad/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff PT012 pytest-raises-with-multiple-statements"
+        url: "https://docs.astral.sh/ruff/rules/pytest-raises-with-multiple-statements/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        note: "pytest.raises accepts subclasses of the expected type, and match is a regular expression searched in the exception text."
+        ref: "pytest docs, How to write and report assertions in tests, assertions about expected exceptions"
+        url: "https://docs.pytest.org/en/stable/how-to/assert.html"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        note: "Lists the exception names that need match= by default: BaseException, Exception, ValueError, OSError, IOError, EnvironmentError and socket.error."
+        ref: "ruff settings, lint.flake8-pytest-style raises-require-match-for"
+        url: "https://docs.astral.sh/ruff/settings/#lint_flake8-pytest-style_raises-require-match-for"
+        verified_on: "2026-11-18"
+    tier: instructed
+    version: 2
+  - id: py-type-001
+    title: "Do not annotate arguments or returns as Any"
+    status: proposed
+    detection:
+      method: ruff
+      ref: ANN401
+      tests: python/py-type-001
+    evidence_grade: E3
+    instruction: "Do not annotate an argument or return value as typing.Any; use object for a value of unknown shape and narrow or validate it, or write the real type."
+    keep_when:
+      - "An argument or return is annotated `Any`, so every caller gets an unchecked value where `object` or a real type would do."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "Any is assignable to and from every type, so a function that returns Any hands every caller an unchecked value, while object forces a narrowing step before use. The check reports Any in argument and return annotations, including *args and **kwargs; it misses Any inside generics such as list[Any], in variable annotations and in aliases, and unannotated functions. Wrappers and decorators can have a good reason, so this is a prose rule."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: doc
+        ref: "Python docs, typing, The Any type"
+        url: "https://docs.python.org/3/library/typing.html#the-any-type"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ANN401 any-type"
+        url: "https://docs.astral.sh/ruff/rules/any-type/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-shadow-001
+    title: "Do not name variables or arguments after builtins"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "A001,A002"
+      tests: python/py-shadow-001
+    evidence_grade: E3
+    instruction: "Do not name a variable, argument or function after a Python builtin such as id, type, list, input, max or format; pick a more specific name."
+    keep_when:
+      - "A variable, argument or function is named after a builtin such as `id`, `type`, `list` or `max`, and the builtin is used in the same scope."
+      - "The builtin call after the shadowing name would fail or read as a call to the wrong object."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "Once max or list is rebound, the next call to the builtin in that scope fails with a TypeError, and readers cannot tell the name from the builtin. Linters differ on scope: ruff reports locals and arguments, while Pylint calls module-level shadowing the harmful case and accepts local ones. The check reports variables, functions and arguments only; it misses attributes and methods. Names like id are common, so this is a prose rule."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "ruff A001 builtin-variable-shadowing"
+        url: "https://docs.astral.sh/ruff/rules/builtin-variable-shadowing/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff A002 builtin-argument-shadowing"
+        url: "https://docs.astral.sh/ruff/rules/builtin-argument-shadowing/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        note: "Treats module-level shadowing as the discouraged case and local redefinitions as acceptable."
+        ref: "Pylint W0622 redefined-builtin"
+        url: "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/redefined-builtin.html"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-zip-001
+    title: "Say what zip does when lengths differ"
+    status: proposed
+    detection:
+      method: ruff
+      ref: B905
+      tests: python/py-zip-001
+    evidence_grade: E3
+    instruction: "Pass strict=True to zip() when the inputs must have the same length, or strict=False to mark deliberate truncation; strict needs Python 3.10 or newer."
+    keep_when:
+      - "A `zip` call with two or more inputs has no `strict` argument, so a length mismatch would drop items without any sign."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "By default zip stops at the shortest input and drops the rest without a sign, so a length mismatch from a refactor or a logic error goes unnoticed. The strict argument turns it into a ValueError. The check reports zip calls with two or more arguments or a starred argument and no strict keyword; ruff reports nothing when the target Python version is below 3.10, and the check cannot tell whether the lengths should match. Its autofix is unsafe."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: doc
+        ref: "Python docs, built-in functions, zip"
+        url: "https://docs.python.org/3/library/functions.html#zip"
+        verified_on: "2026-11-17"
+      - kind: standard
+        ref: "PEP 618, Add Optional Length-Checking To zip"
+        url: "https://peps.python.org/pep-0618/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff B905 zip-without-explicit-strict"
+        url: "https://docs.astral.sh/ruff/rules/zip-without-explicit-strict/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-eq-001
+    title: "Define __hash__ when you define __eq__"
+    status: proposed
+    detection:
+      method: ruff
+      ref: PLW1641
+      tests: python/py-eq-001
+    evidence_grade: E3
+    instruction: "When a class defines __eq__, define __hash__ from the same fields, or set __hash__ = None to make instances unhashable on purpose."
+    keep_when:
+      - "A class defines `__eq__` and neither defines `__hash__` nor sets `__hash__ = None`, so its instances silently lose hashing."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "Python sets __hash__ to None on a class that defines __eq__ and not __hash__, so its instances stop working as dict keys or set members, and the error appears far from the class. The check reports a class that defines __eq__ and no __hash__ in its own body. It also reports a class that inherits a __hash__, because the override resets it. It does not check that a written __hash__ agrees with __eq__."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: doc
+        ref: "Python language reference, Data model, object.__hash__"
+        url: "https://docs.python.org/3/reference/datamodel.html#object.__hash__"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff PLW1641 eq-without-hash"
+        url: "https://docs.astral.sh/ruff/rules/eq-without-hash/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-init-001
+    title: "Call the parent __init__ from a subclass __init__"
+    status: proposed
+    detection:
+      method: script
+      ref: python/py-init-001/check.py
+      tests: python/py-init-001
+    drop_when:
+      - "The parent's `__init__` sets nothing up, or the call is made through a name the check does not follow."
+    evidence_grade: E3
+    instruction: "When a subclass defines __init__, call the parent's __init__ with super().__init__ so the parent's setup still runs."
+    keep_when:
+      - "A subclass defines `__init__` without calling the parent's by any name, the parent is defined at the top level of the same file, and its `__init__` sets up state the subclass needs."
+    last_verified: "2026-11-18"
+    origin: built-in
+    rationale: "A subclass __init__ replaces the parent's, so whatever the parent sets up is missing unless the subclass runs it. The check follows base names only to classes defined at the top level of the same file, skips a parent whose __init__ sets nothing up, and counts any use of an __init__ attribute in the subclass __init__. It cannot see imported parents. It reported 17 sites in 902 files of the standard library and pip's vendored code; none of the 14 read in the standard library looked like a forgotten call, so a hit is a prompt to confirm. Pylint W0231 reports the same."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: doc
+        ref: "Python library reference, super(): delegates method calls to a parent class"
+        url: "https://docs.python.org/3/library/functions.html#super"
+        verified_on: "2026-11-22"
+      - kind: tool-rule
+        ref: "Pylint W0231 super-init-not-called"
+        url: "https://pylint.readthedocs.io/en/stable/user_guide/messages/warning/super-init-not-called.html"
+        verified_on: "2026-11-22"
+    tier: instructed
+    version: 1
+  - id: py-api-001
+    title: "Make boolean options keyword-only"
+    status: proposed
+    detection:
+      method: ruff
+      ref: "FBT001,FBT002,FBT003"
+      tests: python/py-api-001
+    evidence_grade: E4
+    instruction: "Make a boolean option keyword-only, with * before it, and pass it by name; use an enum or separate functions when the flag picks between behaviors."
+    keep_when:
+      - "A function takes a boolean option positionally, or call sites pass a bare `True` or `False`, so the call does not say what it switches."
+      - "The flag picks between two behaviors that an enum or two functions would name."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "A bare True at a call site does not say what it switches, and a boolean allows only two behaviors. Keyword-only parameters make callers write the name. The check reports positional parameters typed bool or defaulting to a bool, and a True or False passed positionally; keyword-only parameters pass. Ruff exempts overrides, setters and some calls, and the check cannot tell when an enum would serve better, so hits need a human look and this ships as prose."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: low
+    sources:
+      - kind: tool-rule
+        ref: "ruff FBT001 boolean-type-hint-positional-argument"
+        url: "https://docs.astral.sh/ruff/rules/boolean-type-hint-positional-argument/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff FBT002 boolean-default-value-positional-argument"
+        url: "https://docs.astral.sh/ruff/rules/boolean-default-value-positional-argument/"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff FBT003 boolean-positional-value-in-call"
+        url: "https://docs.astral.sh/ruff/rules/boolean-positional-value-in-call/"
+        verified_on: "2026-11-17"
+      - kind: standard
+        ref: "PEP 3102, Keyword-Only Arguments"
+        url: "https://peps.python.org/pep-3102/"
+        verified_on: "2026-11-17"
+      - kind: doc
+        note: "A blog post by one author; it argues keyword-only fixes the call site but not the two-behaviors limit."
+        ref: "Adam Johnson, How to Avoid the Boolean Trap (Python type hints)"
+        url: "https://adamj.eu/tech/2021/07/10/python-type-hints-how-to-avoid-the-boolean-trap/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+  - id: py-str-001
+    title: "Do not rely on implicit string concatenation in collections"
+    status: proposed
+    detection:
+      method: ruff
+      ref: ISC004
+      tests: python/py-str-001
+    drop_when:
+      - "The two literals are one long message split over lines on purpose, and a parenthesis or `+` makes the join clear."
+    evidence_grade: E3
+    instruction: "In a list, tuple or set literal, separate strings with commas; if two literals should join, wrap them in parentheses or use +."
+    keep_when:
+      - "Two string literals sit side by side in a list, tuple or set with no comma and no parenthesis or `+` marking the join, so one item is missing."
+      - "The two pieces were meant to be separate items."
+    last_verified: "2026-11-15"
+    origin: built-in
+    rationale: "Python joins adjacent string literals, so a missing comma between two items silently merges them into one and the collection is one item short. The check reports adjacent literals inside a list, tuple or set literal that are not parenthesized. It misses a missing comma in a dict, a call argument list or a variable, and it reports an intended join that was left unparenthesized. Its autofix is unsafe because it changes meaning."
+    scope:
+      languages:
+        - python
+      paths:
+        - "**/*.py"
+    severity: medium
+    sources:
+      - kind: doc
+        ref: "Python language reference, Expressions, String literal concatenation"
+        url: "https://docs.python.org/3/reference/expressions.html"
+        verified_on: "2026-11-17"
+      - kind: tool-rule
+        ref: "ruff ISC004 implicit-string-concatenation-in-collection-literal"
+        url: "https://docs.astral.sh/ruff/rules/implicit-string-concatenation-in-collection-literal/"
+        verified_on: "2026-11-17"
+    tier: instructed
+    version: 1
+language: python
+tested_with:
+  ast-grep: "0.51.0"
+  ruff: "0.17.2"
+  vulture: "2.16"

@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)return[^\\n]*;\\n[ ]*(?=\\S)(?!function\\b|case\\b|default\\b|\\})[^\\n]*;"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "return [^\\n]*;\\n[ ]*function\\b",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "return [^\\n]*;\\n[ ]*case\\b",
+      "flagged": false
+    }
+  ]
+}

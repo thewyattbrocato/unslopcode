@@ -1,0 +1,17 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:raise|exception\\(|exc_info|traceback)).*except (?:Base)?Exception",
+    "(?s)\\A(?!.*(?:raise|exception\\(|exc_info|traceback)).*try:\\n(?:[ ]+[^\\n]*\\n){2,}[ ]*except (?:Base)?Exception[^\\n]*:\\n[ ]+(?:return|continue)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "logging\\.exception\\(|exc_info=True",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "raise \\w+\\([^\\n]*\\) from err"
+    }
+  ]
+}

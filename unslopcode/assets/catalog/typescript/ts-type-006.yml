@@ -1,0 +1,13 @@
+id: ts-type-006
+language: TypeScript
+message: "JSON.parse returns any; bind its result as unknown and narrow it before use."
+severity: warning
+rule:
+  kind: variable_declarator
+  has:
+    field: value
+    pattern: "JSON.parse($$$ARGS)"
+  not:
+    has:
+      field: type
+      kind: type_annotation

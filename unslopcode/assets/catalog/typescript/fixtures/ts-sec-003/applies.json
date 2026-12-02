@@ -1,0 +1,18 @@
+{
+  "keep": [
+    "(?s)\\A.*child_process.*\\bexec(?:Sync)?\\((?:`[^`]*\\$\\{|[^\\n)]*\\+)",
+    "(?s)\\A(?!.*local-runner).*\\bexec(?:Sync)?\\(`[^`]*\\$\\{"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "exec(?:Sync)?\\(\"[^\"$]*\\|[^\"]*\"\\)",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "local-runner",
+      "flagged": true
+    }
+  ]
+}

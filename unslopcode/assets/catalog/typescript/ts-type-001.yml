@@ -1,0 +1,7 @@
+id: ts-type-001
+language: TypeScript
+message: "Explicit any turns off type checking for this value."
+rule:
+  kind: predefined_type
+  regex: "^any$"
+severity: warning

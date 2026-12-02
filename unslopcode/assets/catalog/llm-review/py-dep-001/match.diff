@@ -1,0 +1,12 @@
+Agent-written fixture. pyproject.toml declares only requests; no package named fastjsonx is declared or installed.
+
+--- a/feeds/client.py
++++ b/feeds/client.py
+@@ -1,5 +1,6 @@
++import fastjsonx  # HIT
+ import requests
+ 
+ 
+ def fetch(url):
+-    return requests.get(url, timeout=10).json()
++    return fastjsonx.loads(requests.get(url, timeout=10).content)

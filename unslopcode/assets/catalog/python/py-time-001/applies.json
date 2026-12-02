@@ -1,0 +1,13 @@
+{
+  "keep": [
+    "datetime\\.(?:now\\(\\)|utcnow\\(\\)|fromtimestamp\\([^,)]*\\)|utcfromtimestamp)",
+    "datetime\\.(?:now\\(\\)|utcnow\\(\\))"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "datetime\\(\\d{4}, ?\\d+, ?\\d+\\)",
+      "flagged": true
+    }
+  ]
+}

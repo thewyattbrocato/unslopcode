@@ -1,0 +1,7 @@
+id: ts-type-004
+language: TypeScript
+message: "@ts-ignore or @ts-nocheck silences the type checker."
+rule:
+  kind: comment
+  regex: "^/(/+|\\*+)\\s*@ts-(ignore|nocheck)\\b"
+severity: warning

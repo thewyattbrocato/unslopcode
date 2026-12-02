@@ -1,0 +1,7 @@
+# The catalog's fixture files must keep breaking their rules, so they are not source to inventory or detect.
+*/assets/catalog/** linguist-vendored
+# The generated site is compared byte for byte with a fresh build (`make site-check`), so git must never rewrite its line endings.
+site/** -text linguist-generated
+
+# The ts-merge-001 fixtures hold merge conflict markers on purpose, so `git diff --check` must not read them as leftovers.
+*/assets/catalog/typescript/ts-merge-001/** conflict-marker-size=64

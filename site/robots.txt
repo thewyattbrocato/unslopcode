@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://unslopcode.wyattbrocato.site/sitemap.xml

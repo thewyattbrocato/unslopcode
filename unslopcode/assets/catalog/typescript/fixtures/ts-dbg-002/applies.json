@@ -1,0 +1,12 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:#!/usr/bin|GitHub Action)).*console\\.(?:log|debug|trace)\\("
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "#!/usr/bin/env node",
+      "flagged": true
+    }
+  ]
+}

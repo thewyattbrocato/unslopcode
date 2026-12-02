@@ -1,0 +1,5 @@
+- id: x-proof-eslint-001
+  severity: low
+  detection:
+    method: eslint
+    ref: "no-empty, no-unreachable"

@@ -1,0 +1,15 @@
+id: py-test-002
+language: python
+severity: warning
+message: Fixed sleep in a test; wait for the condition or use a fake clock
+files:
+  - "**/test_*.py"
+  - "**/*_test.py"
+rule:
+  any:
+    - pattern: time.sleep($$$)
+    - pattern: asyncio.sleep($$$)
+  not:
+    any:
+      - pattern: time.sleep(0)
+      - pattern: asyncio.sleep(0)

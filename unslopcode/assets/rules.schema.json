@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rules ledger, format 5",
+  "description": "Field structure only. The format id is checked against the name constant in ledger.py, and rules that depend on several fields (model-judged rules are advisory, retired needs history, deferred needs a revisit date) are checked in ledger.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "school", "budget", "export", "packs", "rules"],
+  "properties": {
+    "format": {"type": "string", "description": "format id of this ledger version"},
+    "school": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "overrides"],
+      "properties": {
+        "default": {"$ref": "#/$defs/school"},
+        "overrides": {
+          "type": "object",
+          "description": "contested topic key to school; 'none' means apply no school there",
+          "additionalProperties": {"enum": ["neutral", "small-functions", "deep-modules", "custom", "none"]}
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instructed_max", "proposals_per_session"],
+      "properties": {
+        "instructed_max": {"type": "integer", "minimum": 1, "maximum": 40, "description": "cap on prose rules exported"},
+        "proposals_per_session": {"type": "integer", "minimum": 1, "maximum": 20, "description": "interview length"}
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targets"],
+      "properties": {
+        "targets": {"type": "array", "minItems": 1, "items": {"enum": ["agents-md"]}},
+        "check_command": {"type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^\\n]*$", "description": "the one command that runs every enforced check"}
+      }
+    },
+    "packs": {
+      "type": "array",
+      "description": "the names of the org packs the tools have seen (the pack file's name field, id@version); written by ledger.py set and waive, names only",
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._/-]*@[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "pinned id@version, e.g. org/backend@1.4.0"}
+    },
+    "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}}
+  },
+  "$defs": {
+    "date": {"type": "string", "format": "date", "description": "a calendar date written YYYY-MM-DD"},
+    "verified_on": {"type": "string", "pattern": "([0-9]{4}-[0-9]{2}-[0-9]{2}|unverified)", "description": "the day a person or an agent opened the source and it backed the rule as worded, written YYYY-MM-DD, or the word unverified when nobody has; not a claim that the source is current. Real calendar days are checked in ledger.py"},
+    "count": {"type": "integer", "minimum": 0, "maximum": 1000000},
+    "school": {"enum": ["neutral", "small-functions", "deep-modules", "custom"]},
+    "rule_id": {"type": "string", "maxLength": 64, "pattern": "^[a-z][a-z0-9]*(-[a-z][a-z0-9]*)+-[0-9]{3}$", "description": "stable and never reused, written lang-topic-NNN such as py-sql-001"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\n]*$", "description": "one line"},
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "description": "short plain statements, one line each, with at least one non-blank character",
+      "items": {"type": "string", "maxLength": 200, "pattern": "[^\\n]*\\S[^\\n]*"}
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "title", "status", "tier", "severity", "scope", "instruction", "rationale", "sources", "evidence_grade", "last_verified", "origin", "detection"],
+      "properties": {
+        "id": {"$ref": "#/$defs/rule_id"},
+        "version": {"type": "integer", "minimum": 1, "description": "bumped when instruction, scope or detection changes"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^\\n]*$", "description": "one line"},
+        "status": {"enum": ["proposed", "accepted", "skipped", "deferred", "retired", "demoted"], "description": "demoted: the rule left the managed block of AGENTS.md for a skill (demote.py); never exported until promoted back"},
+        "tier": {"enum": ["enforced", "instructed", "advisory"], "description": "enforced: a check can fail; instructed: one prose line for agents; advisory: not exported, unless a model-judged rule is picked by id at export"},
+        "severity": {"enum": ["high", "medium", "low"]},
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["paths"],
+          "properties": {
+            "paths": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "exclude": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "languages": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9+#-]*$", "description": "a lowercase language name such as python"}}
+          }
+        },
+        "instruction": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\n]*$", "description": "one imperative line exported to agents"},
+        "rationale": {"type": "string", "minLength": 1, "maxLength": 600},
+        "keep_when": {"$ref": "#/$defs/criteria", "description": "when a finding of this rule should be kept; required by selfcheck for a catalog rule that has a deterministic detector, so the model judges only the sites the detector leaves, against this list and drop_when"},
+        "drop_when": {"$ref": "#/$defs/criteria", "description": "when a finding of this rule should be dropped; see keep_when"},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "ref"],
+            "properties": {
+              "kind": {"enum": ["doc", "paper", "tool-rule", "standard", "talk", "repo-convention"], "description": "a catalog source is one of doc, paper, tool-rule, standard, talk (checked in catalog.py and selfcheck.py); repo-convention is for a rule that rests on a repository's own practice"},
+              "ref": {"type": "string", "minLength": 1, "maxLength": 300, "description": "names the source, such as a document, tool rule, paper, standard or repo convention; books are not cited"},
+              "url": {"type": "string", "pattern": "^https?://\\S+$", "description": "an http(s) address"},
+              "note": {"type": "string", "minLength": 1, "maxLength": 300},
+              "verified_on": {"$ref": "#/$defs/verified_on"},
+              "caveat": {"type": "string", "minLength": 1, "maxLength": 200, "description": "one short line on what the reading did not cover"}
+            }
+          }
+        },
+        "contested": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["positions", "chosen"],
+          "properties": {
+            "positions": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+            "chosen": {"type": "string", "minLength": 1}
+          }
+        },
+        "evidence_grade": {"enum": ["E1", "E2", "E3", "E4", "E5", "RC"], "description": "E1 experiment, E2 large observational study, E3 consensus, E4 single-author opinion, E5 contested; RC for a rule that rests only on the repository's own practice: consistent in this repository, never evidence that the practice is good"},
+        "corroboration": {"enum": ["strong", "thin"], "description": "only on an RC rule, as conventions.py read it when it proposed the rule: how well the history backs the practice as a shared habit; none is never recorded, because such a practice is not proposed, and thin is not support"},
+        "last_verified": {"$ref": "#/$defs/date"},
+        "origin": {"enum": ["built-in", "pack", "repo"]},
+        "detection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method"],
+          "properties": {
+            "method": {"enum": ["ruff", "eslint", "ast-grep", "knip", "vulture", "semgrep", "script", "llm-review"]},
+            "ref": {"type": "string", "minLength": 1},
+            "tests": {"type": "string", "minLength": 1},
+            "fix": {"enum": ["safe"], "description": "marks the tool's rewrite or automatic fix for this check safe to batch; ruff's own safety label is never overridden"},
+            "baseline": {"type": "integer", "minimum": 0},
+            "last_count": {"type": "integer", "minimum": 0}
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date"],
+          "properties": {
+            "date": {"$ref": "#/$defs/date"},
+            "note": {"type": "string", "minLength": 1, "maxLength": 600, "description": "the user's own words"},
+            "revisit_after": {"$ref": "#/$defs/date"},
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "description": "the sources the rule cited when the decision was recorded, with their verified_on at that time; written by ledger.py set, absent when no source carried a date",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ref", "verified_on"],
+                "properties": {
+                  "ref": {"type": "string", "minLength": 1, "maxLength": 300},
+                  "verified_on": {"$ref": "#/$defs/verified_on"}
+                }
+              }
+            },
+            "deviation": {
+              "type": "object",
+              "description": "only on a skipped rule: the user keeps the repository's own convention over this rule, and says why",
+              "additionalProperties": false,
+              "required": ["reason"],
+              "properties": {
+                "reason": {"type": "string", "minLength": 1, "maxLength": 600, "description": "why the repository's convention is kept over this rule"}
+              }
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "description": "decisions the user made on this rule in this repository, absent only on a proposed rule; deviations counts the skipped decisions that were deviations, so never more than skipped",
+          "additionalProperties": false,
+          "required": ["accepted", "skipped", "deferred", "deviations"],
+          "properties": {
+            "accepted": {"$ref": "#/$defs/count"},
+            "skipped": {"$ref": "#/$defs/count"},
+            "deferred": {"$ref": "#/$defs/count"},
+            "deviations": {"$ref": "#/$defs/count"}
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "summary"],
+            "properties": {
+              "date": {"$ref": "#/$defs/date"},
+              "summary": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
+        "superseded_by": {"$ref": "#/$defs/rule_id"},
+        "waiver": {
+          "type": "object",
+          "description": "set aside a rule an org pack requires: written by ledger.py waive; it stands through its expiry day",
+          "additionalProperties": false,
+          "required": ["owner", "reason", "expiry"],
+          "properties": {
+            "owner": {"type": "string", "minLength": 1},
+            "reason": {"type": "string", "minLength": 1},
+            "expiry": {"$ref": "#/$defs/date"}
+          }
+        }
+      }
+    }
+  }
+}

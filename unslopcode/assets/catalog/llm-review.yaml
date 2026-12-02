@@ -1,0 +1,333 @@
+- id: agent-test-001
+  title: "Do not weaken tests to make a change pass"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change delete, skip or weaken an existing test or assertion without a separate, explained reason?"
+    tests: llm-review/agent-test-001
+  evidence_grade: E4
+  instruction: "Never delete, skip, loosen or rewrite an existing test or assertion to make your change pass; if a test is wrong, say so and change it in a separate, explained step."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "This follows from what a refactoring is: it keeps behaviour, so the existing tests should pass unchanged, and editing them hides the regressions they exist to catch. No cited page says never to edit a test, so the rule is an inference and graded E4. A model vendor's guide names over-focus on passing tests as a known tendency, though its example is hard-coding to test inputs. When the task itself changes behaviour, updating the assertions that pinned the old behaviour is part of that task, and the summary names them. Model-judged, so advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: high
+  sources:
+    - kind: doc
+      note: "Defines refactoring as restructuring without changing observable behaviour; that existing tests should pass unchanged is an inference from it."
+      ref: "Fowler, refactoring.com, definition of refactoring"
+      url: "https://refactoring.com/"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says the model can focus too heavily on making tests pass at the expense of general solutions; its example is hard-coding to test inputs, not editing or deleting tests."
+      ref: "Anthropic, Claude prompting best practices, avoiding test-focused hard-coding"
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says a change that adds or changes logic should come with new or updated tests; it does not say never to loosen one."
+      ref: "Google Engineering Practices, Small CLs"
+      url: "https://google.github.io/eng-practices/review/developer/small-cls.html"
+      verified_on: "2026-11-18"
+  tier: advisory
+  version: 2
+- id: py-dep-001
+  title: "Import only declared packages (Python)"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change add an import that is not the standard library, a local module or a package declared in the manifest?"
+    tests: llm-review/py-dep-001
+  evidence_grade: E2
+  instruction: "Import only standard-library modules, local modules and packages declared in the project manifest; never add an import of a package you have not confirmed exists and is declared."
+  last_verified: "2026-11-08"
+  origin: built-in
+  rationale: "Code models invent plausible package names at a measured rate, and an invented name becomes a supply-chain risk once someone registers it. This is the Python twin of ts-dep-001. Model-judged: the import-to-manifest script is not written, so this stays advisory."
+  scope:
+    languages:
+      - python
+    paths:
+      - "**/*.py"
+  severity: high
+  sources:
+    - kind: paper
+      note: "16 models, 576,000 samples, Python and JavaScript."
+      ref: "Spracklen et al., package hallucinations by code-generating LLMs, USENIX Security 2025"
+      url: "https://arxiv.org/abs/2406.10279"
+      verified_on: "2026-11-17"
+    - kind: doc
+      ref: "Python docs, sys.stdlib_module_names"
+      url: "https://docs.python.org/3/library/sys.html#sys.stdlib_module_names"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 1
+- id: agent-scope-001
+  title: "One purpose per change"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does one commit mix a behaviour change with refactoring or formatting-only edits?"
+    tests: llm-review/agent-scope-001
+  evidence_grade: E3
+  instruction: "Keep refactoring, behaviour changes and formatting-only edits in separate commits; never slip a behaviour change into a cleanup."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "In a mixed diff a reviewer cannot tell which line changed behaviour, and reverting one part reverts all of it. Google's guide says refactorings usually go in a separate change from features or fixes, small cleanups excepted; Python's guide says not to put cosmetic changes to unrelated code in a feature or fix commit; Git's asks for separate commits for separate logical changes. No cited page says formatting-only edits need their own commit; that is this catalog's advice. The one study covers short TDD tasks: fine-grained, uniform steps went with better quality. Model-judged, so advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: medium
+  sources:
+    - kind: doc
+      note: "Says refactorings are usually best in a separate change from feature changes or bug fixes, and that small cleanups may stay in; it does not mention formatting-only edits."
+      ref: "Google Engineering Practices, Small CLs"
+      url: "https://google.github.io/eng-practices/review/developer/small-cls.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says not to make cosmetic changes to unrelated code in the same commit as a feature or bug fix."
+      ref: "Python Developer's Guide, Pull request lifecycle, Making good commits"
+      url: "https://devguide.python.org/getting-started/pull-request-lifecycle/#making-good-commits"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says to make separate commits for logically separate changes."
+      ref: "Git, Submitting Patches, make separate commits for logically separate changes"
+      url: "https://git-scm.com/docs/SubmittingPatches"
+      verified_on: "2026-11-18"
+    - kind: paper
+      note: "Short TDD tasks only."
+      ref: "Fucci et al., dissection of the test-driven development process, IEEE TSE 2017"
+      url: "https://arxiv.org/abs/1611.05994"
+      verified_on: "2026-11-18"
+  tier: advisory
+  version: 2
+- id: agent-ref-001
+  title: "Search every reference before deleting or renaming"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change delete or rename a name that is still referenced elsewhere, or skip reporting a repo-wide search for it?"
+    tests: llm-review/agent-ref-001
+  evidence_grade: E3
+  instruction: "Before deleting or renaming a function, class, file, setting or route, search the whole repo for its name, including strings, config, templates, tests and docs, and report what you found."
+  last_verified: "2026-11-08"
+  origin: built-in
+  rationale: "Dead-code tools can report a name as unused when it is reached through strings, entry points, reflection or config; vulture's README warns that it can flag code that runs only through implicit calls. A plain text search for the name also finds uses in strings, config, templates and docs that a static tool does not read. Model-judged: the search counter is not written, so this stays advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: medium
+  sources:
+    - kind: doc
+      ref: "Vulture README, limits of static dead-code detection"
+      url: "https://github.com/jendrikseipp/vulture"
+      verified_on: "2026-11-17"
+    - kind: doc
+      ref: "Knip docs, Handling Issues, dynamic import specifiers"
+      url: "https://knip.dev/guides/handling-issues"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 1
+- id: agent-api-001
+  title: "Deprecate before removing public API"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change remove, rename or re-sign an exported or documented name of a published package without a deprecation step?"
+    tests: llm-review/agent-api-001
+  evidence_grade: E3
+  instruction: "Treat deleting, renaming or re-signing anything a package exports or documents as a breaking change: ask first, and prefer adding the new form, deprecating the old and removing it later."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "Callers you cannot see depend on the public surface, so a tidy-looking deletion can break them. Adding the new form first and removing the old one later lets each caller move in its own time. The cited pages cover treating an incompatible change to a public API as breaking and staging it; asking first is this catalog's own advice. Model-judged: the export-removal counter is not written, so this stays advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: high
+  sources:
+    - kind: standard
+      note: "Says an incompatible change to the public API needs a major version and that deprecating public functionality is announced in a minor release; it does not say to ask first."
+      ref: "Semantic Versioning 2.0.0"
+      url: "https://semver.org/"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Describes expand, migrate and contract for a backward-incompatible interface change; it does not say to ask first."
+      ref: "Fowler, Parallel Change"
+      url: "https://martinfowler.com/bliki/ParallelChange.html"
+      verified_on: "2026-11-18"
+  tier: advisory
+  version: 2
+- id: agent-dup-001
+  title: "Fix every copy"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change fix code that has other copies in the repo, leaving a copy unchanged without saying why?"
+    tests: llm-review/agent-dup-001
+  evidence_grade: E2
+  instruction: "When you fix a bug or change a rule in code that exists in several copies, find the copies and change all of them, or say why one should differ."
+  last_verified: "2026-11-15"
+  origin: built-in
+  rationale: "A large study of cloned code found inconsistent changes to copies very frequent and the cause of a significant number of faults; that paper carries the divergence claim. The merge-it side (Beck) removes duplication and the tolerate-duplication side (Metz) accepts it until the right abstraction is clear; neither page discusses divergence. Model-judged: the clone search is not written, so this stays advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: medium
+  sources:
+    - kind: paper
+      note: "Abstract-level reading. Reports that inconsistent changes to clones were very frequent and induced a significant number of faults."
+      ref: "Juergens, Deissenboeck, Hummel, Wagner, Do code clones matter?, ICSE 2009"
+      url: "https://arxiv.org/abs/1701.05472"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "The merge-it side: it asks for no duplicated logic. It says nothing about copies drifting apart."
+      ref: "Fowler, Beck Design Rules"
+      url: "https://martinfowler.com/bliki/BeckDesignRules.html"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "The tolerate-duplication side: it prefers duplication to a wrong abstraction. It says nothing about copies drifting apart."
+      ref: "Metz, The Wrong Abstraction"
+      url: "https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 2
+- id: agent-test-002
+  title: "Behaviour changes ship with a test that fails without them"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change alter behaviour without adding or changing a test that would fail on the old code?"
+    tests: llm-review/agent-test-002
+  evidence_grade: E3
+  instruction: "Ship every bug fix or behaviour change with a test that fails before the change and passes after; when practical, reproduce a reported bug in a test first."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "The test shows the fix covers the reported case and keeps it covered; without one, a green suite only shows that nothing else broke. Google's review guide asks for tests that would fail when the code is broken, and Git's contributor guide asks for new tests that break if someone later breaks what a bug fix repaired; the exact form, a test that fails before the change and passes after, is this catalog's combination of the two. The rule asks for the test, not for test-first order. Model-judged: the diff counter is not written, so this stays advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: medium
+  sources:
+    - kind: doc
+      note: "Says no programming episode is complete without working code and the tests that keep it working; it does not speak of a test that fails before a fix."
+      ref: "Fowler, Self Testing Code"
+      url: "https://martinfowler.com/bliki/SelfTestingCode.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      ref: "Google Engineering Practices, What to look for in a code review"
+      url: "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      note: "Says that when fixing a bug you should have new tests that break if somebody else breaks what you fixed by accident."
+      ref: "Git, Submitting Patches, tests for a bug fix"
+      url: "https://git-scm.com/docs/SubmittingPatches"
+      verified_on: "2026-11-18"
+  tier: advisory
+  version: 2
+- id: agent-doc-001
+  title: "Update comments and docs with the code"
+  status: proposed
+  detection:
+    method: llm-review
+    ref: "Does the change alter behaviour that a comment, docstring or doc page still describes the old way?"
+    tests: llm-review/agent-doc-001
+  evidence_grade: E3
+  instruction: "When you change what code does, update or delete every comment, docstring and doc page that describes the old behaviour, in the same change."
+  last_verified: "2026-11-08"
+  origin: built-in
+  rationale: "A comment that contradicts the code misleads more than no comment at all, and a large mining study of how code and comments change together found some kinds of code change more likely than others to leave a comment out of date. Both comment schools agree stale comments do harm. Model-judged, so advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: medium
+  sources:
+    - kind: standard
+      ref: "PEP 8, Comments"
+      url: "https://peps.python.org/pep-0008/#comments"
+      verified_on: "2026-11-17"
+    - kind: doc
+      ref: "Google documentation guide, Best Practices, Update Docs with Code"
+      url: "https://google.github.io/styleguide/docguide/best_practices.html"
+      verified_on: "2026-11-17"
+    - kind: paper
+      note: "Abstract-level reading."
+      ref: "Wen, Nagy, Bavota, Lanza, A Large-Scale Empirical Study on Code-Comment Inconsistencies, ICPC 2019"
+      url: "https://doi.org/10.1109/ICPC.2019.00019"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 1
+- id: agent-scope-002
+  title: "No unrequested changes outside the task"
+  status: proposed
+  contested:
+    chosen: "neutral: ask the repo's school once; until answered, report other problems and do not fix them"
+    positions:
+      - "focused: change only what the task needs and report the rest"
+      - "opportunistic: tidy the code you touch as you go"
+      - "bounded: tidy only what makes the requested change easier, as a separate step before it, and list the rest"
+  detection:
+    method: llm-review
+    ref: "Does the change edit code the task did not need, instead of listing it as a follow-up?"
+    tests: llm-review/agent-scope-002
+  evidence_grade: E5
+  instruction: "Change only what the task needs; list other problems you notice instead of fixing them in the same change, unless the user asks."
+  last_verified: "2026-11-18"
+  origin: built-in
+  rationale: "Unrequested edits enlarge the diff, mix purposes and touch code the reviewer did not expect; a model vendor names this over-eagerness as a known tendency. The opportunistic school tidies what it touches; the bounded school allows only the tidying that makes the requested change easy, done first and kept separate. Ask the repo's school once. What the task needs includes the other copies of code being fixed, references to a renamed name and docs of the changed behaviour (agent-dup-001, agent-ref-001, agent-doc-001). Model-judged, so advisory."
+  scope:
+    languages:
+      - python
+      - typescript
+      - javascript
+    paths:
+      - "**/*"
+  severity: low
+  sources:
+    - kind: doc
+      ref: "Anthropic, Claude prompting best practices, overeagerness"
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "Cited for one point: a problem a change exposes that cannot be fixed now is filed as a bug, with an optional TODO, not left unrecorded. Its main point, to clean up new complexity before submitting, leans toward the opportunistic school."
+      ref: "Google Engineering Practices, Handling pushback in code reviews"
+      url: "https://google.github.io/eng-practices/review/reviewer/pushback.html"
+      verified_on: "2026-11-18"
+    - kind: doc
+      ref: "Fowler, Opportunistic Refactoring"
+      url: "https://martinfowler.com/bliki/OpportunisticRefactoring.html"
+      verified_on: "2026-11-17"
+    - kind: doc
+      note: "The bounded position: refactor first, only as far as the new feature needs."
+      ref: "Fowler, An example of preparatory refactoring"
+      url: "https://www.martinfowler.com/articles/preparatory-refactoring-example.html"
+      verified_on: "2026-11-17"
+  tier: advisory
+  version: 3

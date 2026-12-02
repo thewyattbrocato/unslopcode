@@ -1,0 +1,121 @@
+{
+  "audited": "2026-11-17 and 2026-11-18",
+  "catalog_commit": "659c49a",
+  "entries": 60,
+  "instruction_unsourced": [
+    {
+      "entry": "agent-test-001",
+      "what": "never delete, skip, loosen or rewrite an existing test: follows from what a refactoring is, but no cited page says it; the entry's rationale now says it is the catalog's own advice"
+    },
+    {
+      "entry": "agent-api-001",
+      "what": "ask first before removing public API: the cited pages back treating removal as a breaking change done in stages, not asking first; the entry's rationale now says it is the catalog's own advice"
+    },
+    {
+      "entry": "agent-scope-001",
+      "what": "formatting-only edits belong in their own commits: the cited page covers separating refactorings, not formatting, and the rule says never; the entry's rationale now says it is the catalog's own advice"
+    },
+    {
+      "entry": "agent-test-002",
+      "what": "a test that fails before the change and passes after: the cited pages say tests belong with the change, not this formulation; the entry's rationale now says it is the catalog's own advice"
+    }
+  ],
+  "method": "Every (rule, source URL) pair of the four catalog files was fetched and the page text read by an agent, in two halves of 79 pairs each, and judged against the rule's instruction and rationale as worded.",
+  "misses": [
+    {
+      "change": "the entry now says what the page is cited for and that its main point leans the other way; the second reading judged the pair as supporting what it is cited for",
+      "commit": "b2c7f20",
+      "entry": "agent-scope-002",
+      "status": "closed",
+      "verdict": "partial",
+      "what": "the cited review-guidance page is mostly about insisting that new complexity be cleaned up before a change is submitted; the one point on target is to file what cannot be fixed now as a bug, and the rule does not say which claim the page backs"
+    },
+    {
+      "change": "the source that backed only a TypeScript twin rule was removed; the rule's other pairs were not changed",
+      "commit": "b2c7f20",
+      "entry": "py-sec-002",
+      "status": "closed",
+      "verdict": "does not support",
+      "what": "the TypeScript style guide page backs the TypeScript twin rule; the rule's own note says it is not support for the Python rule"
+    },
+    {
+      "change": "the rule now says ordering and subtraction raise TypeError and equality does not; the second reading judged the pair as supporting",
+      "commit": "b2c7f20",
+      "entry": "py-time-001",
+      "status": "closed",
+      "verdict": "partial",
+      "what": "the rule says comparing a naive with an aware datetime raises TypeError; the page says ordering and subtraction raise it and equality returns false without raising"
+    },
+    {
+      "change": "the wording now uses the study's unit, the share of recommended packages that do not exist; the second reading judged the pair as supporting",
+      "commit": "b2c7f20",
+      "entry": "ts-dep-001",
+      "status": "closed",
+      "verdict": "partial",
+      "what": "the study's rate is the share of recommended packages that do not exist, not the share of generated samples as the rule words it"
+    },
+    {
+      "change": "reworded as an analogy from catch blocks, with a second source; the second reading judged the pairs as supporting in the narrow sense the entry states",
+      "commit": "b2c7f20",
+      "entry": "ts-err-002",
+      "status": "closed",
+      "verdict": "partial",
+      "what": "the cited page is the general empty-function rule; nothing on it is about promise rejections or a catch handler, which the reasoning relies on"
+    }
+  ],
+  "pairs": 158,
+  "qualified": [
+    {
+      "definition": "a supporting pair is qualified when the rule also says something the page does not, or is stricter than the page",
+      "half": "A (79 pairs)",
+      "supports": 77,
+      "without_qualifier": 61
+    },
+    {
+      "definition": "a supporting pair is qualified when the page backs only a side fact or an analogue, such as a JavaScript rule cited for a Python rule",
+      "half": "B (79 pairs)",
+      "supports": 76,
+      "without_qualifier": 67
+    }
+  ],
+  "reaudit": {
+    "commit": "b2c7f20",
+    "does_not_support": 0,
+    "entries": 25,
+    "pairs": 57,
+    "partial": 0,
+    "scope": "the pairs the change added or altered, and every pair of a rule whose wording changed; the other pairs were not read again, so the first reading stands for them; one entry, the long-function rule py-cplx-002 (now version 2), was changed again after that reading, when a cited source was removed and its rationale rewritten, and nobody has read that new wording",
+    "supports_own_rule": 45,
+    "supports_side_fact": 12,
+    "unreachable": 0
+  },
+  "unsourced": [
+    {
+      "change": "the sentence was removed and the rationale now follows the cited page",
+      "commit": "b2c7f20",
+      "entry": "py-dead-001",
+      "status": "closed",
+      "what": "says dead code is among the most consistently reported traits of generated code; no cited page reports that"
+    },
+    {
+      "change": "the count was removed",
+      "commit": "b2c7f20",
+      "entry": "py-err-002",
+      "status": "closed",
+      "what": "gives a count of pass-only except clauses in one assistant-written SDK; no cited page has it"
+    },
+    {
+      "change": "both counts were removed",
+      "commit": "b2c7f20",
+      "entry": "py-err-003",
+      "status": "closed",
+      "what": "gives a count of broad handlers in the same SDK; no cited page has it"
+    }
+  ],
+  "verdicts": {
+    "does_not_support": 1,
+    "partial": 4,
+    "supports": 153,
+    "unreachable": 0
+  }
+}

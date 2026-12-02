@@ -1,0 +1,18 @@
+{
+  "keep": [
+    "(?sm)\\A(?!.*(?:@generated|vendored)).*^[ ]*//[ ]*@ts-(?:ignore|nocheck)",
+    "(?sm)\\A(?!.*(?:@generated|vendored)).*^[ ]*//[ ]*@ts-(?:ignore|nocheck)[ ]*$"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.ts",
+      "applies": "\"[^\"\\n]*@ts-ignore",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.ts",
+      "applies": "@generated",
+      "flagged": true
+    }
+  ]
+}

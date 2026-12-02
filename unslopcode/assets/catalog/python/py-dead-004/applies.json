@@ -1,0 +1,19 @@
+{
+  "keep": [
+    "(?s)\\A(?!.*(?:getattr|@|handlers)).*\\bdef \\w+\\(",
+    "(?s)\\A(?!.*(?:@\\w|route|register|signal)).*\\bclass \\w+:",
+    "(?s)\\A(?!.*(?:getattr|@|import handlers)).*\\bdef \\w+\\(\\w+\\)"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "getattr\\(\\w+, \\w+\\)",
+      "flagged": true
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "@app\\.route",
+      "flagged": true
+    }
+  ]
+}

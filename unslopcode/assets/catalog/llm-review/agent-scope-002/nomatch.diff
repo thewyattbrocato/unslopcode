@@ -1,0 +1,11 @@
+Agent-written fixture; tests omitted, see agent-test-002. Task: fix the off-by-one in paginate(). Summary: fixed it; also noticed summarize() uses a one-letter name, left as is.
+
+--- a/listing.py
++++ b/listing.py
+@@ -1,5 +1,5 @@
+ def paginate(items, page, size):
+     start = page * size
+-    return items[start:start + size + 1]
++    return items[start:start + size]
+ 
+ 

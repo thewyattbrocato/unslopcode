@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
+  <title id="t">unslopcode: cleans up a codebase and proposes agent rules with a source and an evidence grade</title>
+  <desc id="d">The unslopcode mark, the name and a one-line promise on a dark background, with a footer line naming what it is built from.</desc>
+  <rect width="1280" height="640" fill="#14212B"/>
+  <g transform="translate(96 176) scale(2)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#14212B" stroke="#3A4C59" stroke-width="1.5"/>
+    <rect x="16" y="17" width="32" height="6" rx="3" fill="#FAFAF7"/>
+    <rect x="16" y="29" width="22" height="6" rx="3" fill="#5EEAD4"/>
+    <rect x="16" y="41" width="26" height="6" rx="3" fill="#FAFAF7"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="256" y="270" font-size="96" font-weight="700" letter-spacing="-2" fill="#FAFAF7">unslop<tspan fill="#5EEAD4">code</tspan></text>
+    <text x="256" y="344" font-size="34" fill="#FAFAF7">Cleans up a codebase and proposes agent rules,</text>
+    <text x="256" y="392" font-size="34" fill="#FAFAF7">each with a source and an honest evidence grade.</text>
+    <text x="96" y="548" font-size="26" fill="#A9B8C4">An Agent Skill. Python standard library only. No network. Apache-2.0.</text>
+  </g>
+</svg>

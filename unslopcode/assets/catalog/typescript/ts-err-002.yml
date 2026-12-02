@@ -1,0 +1,24 @@
+id: ts-err-002
+language: TypeScript
+message: "Promise .catch handler that does nothing swallows the rejection."
+rule:
+  all:
+    - has:
+        field: function
+        has:
+          field: property
+          regex: "^catch$"
+        kind: member_expression
+    - has:
+        field: arguments
+        has:
+          any:
+            - kind: arrow_function
+            - kind: function_expression
+          has:
+            field: body
+            regex: "^(\\{\\s*\\}|undefined|null|void 0)$"
+          nthChild: 1
+        kind: arguments
+  kind: call_expression
+severity: warning

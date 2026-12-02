@@ -1,0 +1,6 @@
+id: ts-type-003
+language: TypeScript
+message: "Non-null assertion hides a possible null or undefined."
+rule:
+  kind: non_null_expression
+severity: warning

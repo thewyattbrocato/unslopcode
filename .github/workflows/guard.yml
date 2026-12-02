@@ -1,0 +1,67 @@
+# Two checks on every pull request, from a fork or not. Both read the repository and nothing else: the token is read-only
+# and no secret is used.
+#
+#   scan      scripts/scan_pull_request.py runs the built-in patterns of scripts/release_scan.py over the paths of the files
+#             the pull request changes and the lines it adds in them (a new file whole), its commit messages, its title and
+#             its body: private home and temporary folders, and email addresses. Of the reviewed fixture list on the base
+#             branch only the entries bound to one line by its hash are honoured; an entry by path hides nothing. It is a
+#             first filter and nothing more. It does NOT catch private terms, names or the naming shapes of
+#             internal tooling: those live in a patterns file that is never in this repository and cannot be on a runner, so
+#             this job never looks for them, and a green scan check is not a clearance. The project owner's scan with the
+#             private patterns file is mandatory before every merge.
+#   sign-off  scripts/check_signoff.py fails, and names the commit, for any commit that has no Signed-off-by line matching
+#             its author. The project owner's own commits are exempt, by the author address: the private address GitHub
+#             gives the account that owns this repository (the login comes from the workflow's own context, so no address is
+#             written in this file).
+#
+# Both jobs run from the pull request's own checkout, so they cannot stand alone: a pull request that changes scripts/,
+# release/, .github/ or a workflow file is reviewed by the owner as a change to the guard before it is merged, whatever
+# the checks say.
+#
+# The owner makes both jobs required checks, and squash the only way to merge, in the repository settings.
+name: guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.10"
+      - name: Scan the pull request
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          OWNER_LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/scan_pull_request.py --base "$BASE_SHA" --head "$HEAD_SHA" --owner-login "$OWNER_LOGIN"
+  sign-off:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.10"
+      - name: Check the sign-offs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          OWNER_LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/check_signoff.py --base "$BASE_SHA" --head "$HEAD_SHA" --owner-login "$OWNER_LOGIN"

@@ -1,0 +1,2843 @@
+{
+  "catalog": {
+    "entries": 67,
+    "source_pairs": 181
+  },
+  "fixtures": [
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            9
+          ],
+          "name": "match.py",
+          "reported": [
+            1,
+            9
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-api-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            6,
+            11
+          ],
+          "name": "match.py",
+          "reported": [
+            1,
+            6,
+            11
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-args-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            6,
+            7,
+            8,
+            9,
+            14,
+            15,
+            16
+          ],
+          "name": "match.py",
+          "reported": [
+            6,
+            7,
+            8,
+            9,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-args-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "name": "match.py",
+          "reported": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-async-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            9,
+            10,
+            11,
+            16
+          ],
+          "name": "match.py",
+          "reported": [
+            9,
+            10,
+            11,
+            16
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-async-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1
+          ],
+          "name": "match.py",
+          "reported": [
+            1
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-cplx-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1
+          ],
+          "name": "match.py",
+          "reported": [
+            1
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-cplx-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            39,
+            55
+          ],
+          "name": "match.py",
+          "reported": [
+            4,
+            39,
+            55
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-cplx-003",
+      "language": "python",
+      "status": "run",
+      "tool": "script"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            2
+          ],
+          "name": "match.py",
+          "reported": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-dead-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            11
+          ],
+          "name": "match.py",
+          "reported": [
+            3,
+            11
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-dead-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            8
+          ],
+          "name": "match.py",
+          "reported": [
+            1,
+            8
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-dead-003",
+      "language": "python",
+      "status": "run",
+      "tool": "vulture"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            5,
+            13,
+            17
+          ],
+          "name": "match.py",
+          "reported": [
+            5,
+            13,
+            17
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-dead-004",
+      "language": "python",
+      "status": "run",
+      "tool": "vulture"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            4
+          ],
+          "name": "match.py",
+          "reported": [
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-debug-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            5,
+            7
+          ],
+          "name": "match.py",
+          "reported": [
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-debug-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1
+          ],
+          "name": "match.py",
+          "reported": [
+            1
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-eq-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            5
+          ],
+          "name": "match.py",
+          "reported": [
+            5
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-err-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            11
+          ],
+          "name": "match.py",
+          "reported": [
+            4,
+            11
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-err-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            9,
+            18
+          ],
+          "name": "match.py",
+          "reported": [
+            9,
+            18
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-err-003",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            9
+          ],
+          "name": "match.py",
+          "reported": [
+            9
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-err-004",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            22,
+            31,
+            40,
+            42,
+            51,
+            60,
+            69,
+            80
+          ],
+          "name": "match.py",
+          "reported": [
+            22,
+            31,
+            40,
+            42,
+            51,
+            60,
+            69,
+            80
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-err-005",
+      "language": "python",
+      "status": "run",
+      "tool": "script"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            12,
+            17,
+            27,
+            40,
+            51,
+            60,
+            76
+          ],
+          "name": "match.py",
+          "reported": [
+            12,
+            17,
+            27,
+            40,
+            51,
+            60,
+            76
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-init-001",
+      "language": "python",
+      "status": "run",
+      "tool": "script"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "name": "match.py",
+          "reported": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-net-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            10,
+            14,
+            18,
+            22
+          ],
+          "name": "match.py",
+          "reported": [
+            10,
+            14,
+            18,
+            22
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-sec-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            7
+          ],
+          "name": "match.py",
+          "reported": [
+            3,
+            7
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-sec-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            7,
+            11,
+            15
+          ],
+          "name": "match.py",
+          "reported": [
+            7,
+            11,
+            15
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-sec-003",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            12
+          ],
+          "name": "match.py",
+          "reported": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            12
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-shadow-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            6,
+            11
+          ],
+          "name": "match.py",
+          "reported": [
+            2,
+            6,
+            11
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-sql-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            6,
+            7
+          ],
+          "name": "match.py",
+          "reported": [
+            2,
+            6,
+            7
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-str-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            4
+          ],
+          "name": "match.py",
+          "reported": [
+            2,
+            4
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-supp-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            8,
+            13,
+            21
+          ],
+          "name": "match.py",
+          "reported": [
+            4,
+            8,
+            13,
+            21
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-test-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            8,
+            14,
+            20
+          ],
+          "name": "match.sleep_test.py",
+          "reported": [
+            8,
+            14,
+            20
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.sleep_test.py",
+          "reported": []
+        }
+      ],
+      "id": "py-test-002",
+      "language": "python",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            11,
+            13,
+            18,
+            20,
+            25,
+            32,
+            33
+          ],
+          "name": "match.py",
+          "reported": [
+            11,
+            13,
+            18,
+            20,
+            25,
+            32,
+            33
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-test-003",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "name": "match.py",
+          "reported": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-time-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            8,
+            12,
+            16,
+            21
+          ],
+          "name": "match.py",
+          "reported": [
+            4,
+            8,
+            12,
+            16,
+            21
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-type-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            3,
+            4
+          ],
+          "name": "match.py",
+          "reported": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.py",
+          "reported": []
+        }
+      ],
+      "id": "py-zip-001",
+      "language": "python",
+      "status": "run",
+      "tool": "ruff"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            6,
+            7,
+            12,
+            17,
+            18,
+            23
+          ],
+          "name": "match.ts",
+          "reported": [
+            6,
+            7,
+            12,
+            17,
+            18,
+            23
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-async-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1
+          ],
+          "name": "match.js",
+          "reported": [
+            1
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.js",
+          "reported": []
+        }
+      ],
+      "id": "ts-cx-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "eslint"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2
+          ],
+          "name": "match.js",
+          "reported": [
+            2
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            2
+          ],
+          "name": "match.ts",
+          "reported": [
+            2
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            2
+          ],
+          "name": "match.tsx",
+          "reported": [
+            2
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.tsx",
+          "reported": []
+        }
+      ],
+      "id": "ts-dbg-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2
+          ],
+          "name": "match.js",
+          "reported": [
+            2
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            4,
+            5
+          ],
+          "name": "match.ts",
+          "reported": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-dbg-002",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            "src/format.ts:1",
+            "src/format.ts:7"
+          ],
+          "name": "match",
+          "reported": [
+            "src/format.ts:1",
+            "src/format.ts:7"
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch",
+          "reported": []
+        }
+      ],
+      "id": "ts-dead-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "knip"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3
+          ],
+          "name": "match.js",
+          "reported": [
+            3
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            5,
+            8,
+            13,
+            16
+          ],
+          "name": "match.ts",
+          "reported": [
+            5,
+            8,
+            13,
+            16
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-dead-002",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            "src/legacy.ts:1"
+          ],
+          "name": "match",
+          "reported": [
+            "src/legacy.ts:1"
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch",
+          "reported": []
+        }
+      ],
+      "id": "ts-dead-003",
+      "language": "typescript",
+      "status": "run",
+      "tool": "knip"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            "src/index.ts:2",
+            "src/index.ts:3"
+          ],
+          "name": "match",
+          "reported": [
+            "src/index.ts:2",
+            "src/index.ts:3"
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch",
+          "reported": []
+        }
+      ],
+      "id": "ts-dep-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "knip"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4
+          ],
+          "name": "match.js",
+          "reported": [
+            4
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            7
+          ],
+          "name": "match.ts",
+          "reported": [
+            4,
+            7
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-err-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2
+          ],
+          "name": "match.js",
+          "reported": [
+            2
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "name": "match.ts",
+          "reported": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-err-002",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            5,
+            11,
+            15
+          ],
+          "name": "match.js",
+          "reported": [
+            4,
+            5,
+            11,
+            15
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.js",
+          "reported": []
+        }
+      ],
+      "id": "ts-err-003",
+      "language": "typescript",
+      "status": "run",
+      "tool": "eslint"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            13
+          ],
+          "name": "match.ts",
+          "reported": [
+            3,
+            13
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-merge-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "script"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            4,
+            5
+          ],
+          "name": "match.ts",
+          "reported": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-sec-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            4,
+            8,
+            12
+          ],
+          "name": "match.js",
+          "reported": [
+            4,
+            8,
+            12
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.js",
+          "reported": []
+        }
+      ],
+      "id": "ts-sec-002",
+      "language": "typescript",
+      "status": "run",
+      "tool": "eslint"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            6,
+            10,
+            14
+          ],
+          "name": "match.ts",
+          "reported": [
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-sec-003",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1
+          ],
+          "name": "match.js",
+          "reported": [
+            1
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            3,
+            6
+          ],
+          "name": "match.ts",
+          "reported": [
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-test-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            6,
+            9
+          ],
+          "name": "match.test.ts",
+          "reported": [
+            3,
+            6,
+            9
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.test.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-test-002",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            2,
+            3
+          ],
+          "name": "match.ts",
+          "reported": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-type-001",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            4
+          ],
+          "name": "match.ts",
+          "reported": [
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-type-002",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            2,
+            3
+          ],
+          "name": "match.ts",
+          "reported": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-type-003",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1
+          ],
+          "name": "match.js",
+          "reported": [
+            1
+          ]
+        },
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            3,
+            6
+          ],
+          "name": "match.ts",
+          "reported": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-type-004",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "name": "match.ts",
+          "reported": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-type-006",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    },
+    {
+      "files": [
+        {
+          "kind": "match",
+          "marked": [
+            3,
+            4,
+            5,
+            7,
+            9,
+            10
+          ],
+          "name": "match.ts",
+          "reported": [
+            3,
+            4,
+            5,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "kind": "nomatch",
+          "marked": [],
+          "name": "nomatch.ts",
+          "reported": []
+        }
+      ],
+      "id": "ts-type-007",
+      "language": "typescript",
+      "status": "run",
+      "tool": "ast-grep"
+    }
+  ],
+  "floor": {
+    "reason": "no Python 3.10 interpreter was available (python3 is 3.9.6)",
+    "status": "not run"
+  },
+  "make_check": {
+    "with_tools": {
+      "command": "make check REQUIRE_TOOLS=1",
+      "exit_code": 0,
+      "label": "analysis tools on PATH",
+      "seconds": 475.7,
+      "selfcheck": "ok",
+      "shards": 10,
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "ran": 2659,
+        "skipped": 49
+      }
+    },
+    "without_tools": {
+      "command": "make check",
+      "exit_code": 0,
+      "label": "no analysis tool on PATH",
+      "seconds": 452.8,
+      "selfcheck": "ok",
+      "shards": 10,
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "ran": 2659,
+        "skipped": 193
+      }
+    }
+  },
+  "mutation": {
+    "baseline_ok": true,
+    "full_suite_on_survivors": true,
+    "mutants": [
+      {
+        "description": "a card lists up to five sites instead of three",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M01",
+        "killed_by": "test_detect",
+        "outcome": "killed"
+      },
+      {
+        "description": "the severity order is reversed, so low-severity checks rank first",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M02",
+        "killed_by": "test_detect",
+        "outcome": "killed"
+      },
+      {
+        "description": "checks with fewer hits rank first within a severity",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M03",
+        "killed_by": "test_detect",
+        "outcome": "killed"
+      },
+      {
+        "description": "the hidden-Unicode scan loses the last bidirectional isolate code point",
+        "file": "<skill>/scripts/inventory.py",
+        "id": "M04",
+        "killed_by": "test_inventory",
+        "outcome": "killed"
+      },
+      {
+        "description": "files under fixture directories are no longer classed as fixtures",
+        "file": "<skill>/scripts/inventory.py",
+        "id": "M05",
+        "killed_by": "test_inventory",
+        "outcome": "killed"
+      },
+      {
+        "description": "files in sensitive directories are no longer classed as sensitive",
+        "file": "<skill>/scripts/inventory.py",
+        "id": "M06",
+        "killed_by": "test_inventory",
+        "outcome": "killed"
+      },
+      {
+        "description": "the default file limit before the scope plan is one higher",
+        "file": "<skill>/scripts/inventory.py",
+        "id": "M07",
+        "killed_by": "test_inventory",
+        "outcome": "killed"
+      },
+      {
+        "description": "the long-file warning for AGENTS.md starts at 250 lines",
+        "file": "<skill>/scripts/export.py",
+        "id": "M08",
+        "killed_by": "test_export",
+        "outcome": "killed"
+      },
+      {
+        "description": "no blank line is left before an appended managed block",
+        "file": "<skill>/scripts/export.py",
+        "id": "M09",
+        "killed_by": "test_export",
+        "outcome": "killed"
+      },
+      {
+        "description": "the instructed-rule budget refuses at the limit instead of above it",
+        "file": "<skill>/scripts/export.py",
+        "id": "M10",
+        "killed_by": "test_export",
+        "outcome": "killed"
+      },
+      {
+        "description": "the begin and end markers may appear in the wrong order",
+        "file": "<skill>/scripts/export.py",
+        "id": "M11",
+        "killed_by": "test_export",
+        "outcome": "killed"
+      },
+      {
+        "description": "a deferred rule no longer needs a revisit date",
+        "file": "<skill>/scripts/ledger.py",
+        "id": "M12",
+        "killed_by": "test_ledger",
+        "outcome": "killed"
+      },
+      {
+        "description": "a retired rule with an empty history is accepted",
+        "file": "<skill>/scripts/ledger.py",
+        "id": "M13",
+        "killed_by": "test_ledger",
+        "outcome": "killed"
+      },
+      {
+        "description": "a deviation may sit on a rule that is not skipped",
+        "file": "<skill>/scripts/ledger.py",
+        "id": "M14",
+        "killed_by": "test_ledger_decisions",
+        "outcome": "killed"
+      },
+      {
+        "description": "a rule may be superseded by itself",
+        "file": "<skill>/scripts/ledger.py",
+        "id": "M15",
+        "killed_by": "test_ledger",
+        "outcome": "killed"
+      },
+      {
+        "description": "a model-judged rule may be instructed, not only advisory",
+        "file": "<skill>/scripts/ledger.py",
+        "id": "M16",
+        "killed_by": "test_ledger",
+        "outcome": "killed"
+      },
+      {
+        "description": "the words off, y and n are no longer treated as ambiguous in the YAML subset",
+        "file": "<skill>/scripts/miniyaml.py",
+        "id": "M17",
+        "killed_by": "test_miniyaml",
+        "outcome": "killed"
+      },
+      {
+        "description": "an empty string and a string of exactly the minimum length are both refused",
+        "file": "<skill>/scripts/schemalite.py",
+        "id": "M18",
+        "killed_by": "test_schemalite",
+        "outcome": "killed"
+      },
+      {
+        "description": "a pattern only has to match the start of a string",
+        "file": "<skill>/scripts/schemalite.py",
+        "id": "M19",
+        "killed_by": "test_schemalite",
+        "outcome": "killed"
+      },
+      {
+        "description": "a skill name of 65 characters is accepted",
+        "file": "<skill>/scripts/validate_skill.py",
+        "id": "M20",
+        "killed_by": "test_validate_skill",
+        "outcome": "killed"
+      },
+      {
+        "description": "two hyphens in a row in the skill name are accepted",
+        "file": "<skill>/scripts/validate_skill.py",
+        "id": "M21",
+        "killed_by": "test_validate_skill",
+        "outcome": "killed"
+      },
+      {
+        "description": "a quoted span of 13 words passes the book-text guard",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M22",
+        "killed_by": "test_selfcheck",
+        "outcome": "killed"
+      },
+      {
+        "description": "a code file of 1001 lines passes",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M23",
+        "killed_by": "test_selfcheck",
+        "outcome": "killed"
+      },
+      {
+        "description": "SKILL.md may be one estimated token longer",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M24",
+        "killed_by": "test_selfcheck",
+        "outcome": "killed"
+      },
+      {
+        "description": "the token estimate rounds down instead of up",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M25",
+        "killed_by": "test_selfcheck",
+        "outcome": "killed"
+      },
+      {
+        "description": "a check that reports lines in its must-not-match fixture still passes",
+        "file": "<skill>/scripts/catalog.py",
+        "id": "M26",
+        "killed_by": "test_catalog",
+        "outcome": "killed"
+      },
+      {
+        "description": "a check that reports extra lines in its must-match fixture still passes",
+        "file": "<skill>/scripts/catalog.py",
+        "id": "M27",
+        "killed_by": "test_catalog",
+        "outcome": "killed"
+      },
+      {
+        "description": "a failed run is shown as passed",
+        "file": "scripts/gen_testing.py",
+        "id": "M28",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a citation miss may be left out of the audit list",
+        "file": "scripts/gen_testing.py",
+        "id": "M29",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the share of supporting pairs is computed from the partial count",
+        "file": "scripts/gen_testing.py",
+        "id": "M30",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "an absolute path under the home-folder prefix is accepted in the recorded data",
+        "file": "scripts/gen_testing.py",
+        "id": "M31",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "check mode passes when the page is stale and fails when it is current",
+        "file": "scripts/gen_testing.py",
+        "id": "M32",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page never counts a fixture file that did not match",
+        "file": "scripts/gen_testing.py",
+        "id": "M33",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "audit verdicts that add up to fewer than the pairs are accepted",
+        "file": "scripts/gen_testing.py",
+        "id": "M34",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a closed row may leave out the plain description of the change",
+        "file": "scripts/gen_testing.py",
+        "id": "M35",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutant that could not be applied is left out of the summary line",
+        "file": "scripts/gen_testing.py",
+        "id": "M36",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "absolute paths are no longer refused",
+        "file": "scripts/gen_testing.py",
+        "id": "M37",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a fixture file whose reported lines differ is shown as ok",
+        "file": "scripts/gen_testing.py",
+        "id": "M38",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a status other than pending or closed is accepted",
+        "file": "scripts/gen_testing.py",
+        "id": "M39",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a plain http link is accepted",
+        "file": "scripts/check_links.py",
+        "id": "M40",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a host outside the public allow list is accepted",
+        "file": "scripts/check_links.py",
+        "id": "M41",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "credentials in a link are accepted",
+        "file": "scripts/check_links.py",
+        "id": "M42",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a port in a link is accepted",
+        "file": "scripts/check_links.py",
+        "id": "M43",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "links inside fenced examples are checked too",
+        "file": "scripts/check_links.py",
+        "id": "M44",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a link with no text is accepted",
+        "file": "scripts/check_links.py",
+        "id": "M45",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a relative link to a missing file is accepted",
+        "file": "scripts/check_links.py",
+        "id": "M46",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "the checker exits zero even when it found problems",
+        "file": "scripts/check_links.py",
+        "id": "M47",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a make check run that was not recorded is rendered as if it had counts",
+        "file": "scripts/gen_testing.py",
+        "id": "M48",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "an empty fixture record is shown as a run with no rule in it",
+        "file": "scripts/gen_testing.py",
+        "id": "M49",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutation run that was not recorded is rendered as if it had mutants",
+        "file": "scripts/gen_testing.py",
+        "id": "M50",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a link with a title is no longer read as a link",
+        "file": "scripts/check_links.py",
+        "id": "M51",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a URL right after an opening angle bracket is not checked",
+        "file": "scripts/check_links.py",
+        "id": "M52",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a shop host is added to the allow list",
+        "file": "scripts/check_links.py",
+        "id": "M53",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "the run without tools keeps the directories that hold a tool",
+        "file": "scripts/record_testing.py",
+        "id": "M54",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the copy of a tool directory keeps the tools",
+        "file": "scripts/record_testing.py",
+        "id": "M55",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the tools directory is put at the end of PATH instead of the front",
+        "file": "scripts/record_testing.py",
+        "id": "M56",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a kill is accepted without the confirming second run",
+        "file": "scripts/record_testing.py",
+        "id": "M57",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the unittest summary reports failures as errors and errors as failures",
+        "file": "scripts/record_testing.py",
+        "id": "M58",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a tree with uncommitted changes is recorded under the last commit's name",
+        "file": "scripts/record_testing.py",
+        "id": "M59",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a directory that is not a git checkout is recorded",
+        "file": "scripts/record_testing.py",
+        "id": "M60",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the catalog count treats every rule as one source pair",
+        "file": "scripts/record_testing.py",
+        "id": "M61",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutant target that is not text crashes the run",
+        "file": "scripts/record_testing.py",
+        "id": "M62",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "run-tests on a missing root crashes instead of refusing",
+        "file": "scripts/record_testing.py",
+        "id": "M63",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutant that asks for the page to be regenerated is not regenerated",
+        "file": "scripts/record_testing.py",
+        "id": "M64",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the absolute-path guard no longer knows the system library prefix",
+        "file": "scripts/gen_testing.py",
+        "id": "M65",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a surviving mutant needs no test-gap row",
+        "file": "scripts/gen_testing.py",
+        "id": "M66",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "one pair that does not support its claim is described in the plural",
+        "file": "scripts/gen_testing.py",
+        "id": "M67",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page is written in place, so a reader can see half of it",
+        "file": "scripts/gen_testing.py",
+        "id": "M68",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "mutants in the repository's own scripts are not counted",
+        "file": "scripts/gen_testing.py",
+        "id": "M69",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "an audit of no pairs is accepted",
+        "file": "scripts/gen_testing.py",
+        "id": "M70",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "re-audit counts that do not add up are accepted",
+        "file": "scripts/gen_testing.py",
+        "id": "M71",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the development measurement is no longer said not to be a finding",
+        "file": "scripts/gen_testing.py",
+        "id": "M72",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page says a person repeated the audit",
+        "file": "scripts/gen_testing.py",
+        "id": "M73",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the two halves of the audit are said to be counted the same",
+        "file": "scripts/gen_testing.py",
+        "id": "M74",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the mutation run is said to cover every change",
+        "file": "scripts/gen_testing.py",
+        "id": "M75",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a skipped test is said to be a pass",
+        "file": "scripts/gen_testing.py",
+        "id": "M76",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the non-claim about other machines, systems and Pythons is dropped",
+        "file": "scripts/gen_testing.py",
+        "id": "M77",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page says the numbers show that the skill works",
+        "file": "scripts/gen_testing.py",
+        "id": "M78",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page says one command reproduces everything",
+        "file": "scripts/gen_testing.py",
+        "id": "M79",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a book-lending site is added to the allow list",
+        "file": "scripts/check_links.py",
+        "id": "M80",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a fence is closed by a fence line of the other character",
+        "file": "scripts/check_links.py",
+        "id": "M81",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a fence is closed by a shorter run of the same character",
+        "file": "scripts/check_links.py",
+        "id": "M82",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a line with text after the fence marks closes the fence",
+        "file": "scripts/check_links.py",
+        "id": "M83",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a line of backticks with more backticks after it opens a fence",
+        "file": "scripts/check_links.py",
+        "id": "M84",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a line indented four spaces or more opens a fence",
+        "file": "scripts/check_links.py",
+        "id": "M85",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a URL right after an opening parenthesis is not checked",
+        "file": "scripts/check_links.py",
+        "id": "M86",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a parenthesised link title is not read, so the link is read differently",
+        "file": "scripts/check_links.py",
+        "id": "M87",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a bare URL with an upper-case scheme is not checked",
+        "file": "scripts/check_links.py",
+        "id": "M88",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a link with an upper-case HTTPS scheme is called not https",
+        "file": "scripts/check_links.py",
+        "id": "M89",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a host is compared without folding its case",
+        "file": "scripts/check_links.py",
+        "id": "M90",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a bare URL keeps a trailing semicolon or colon",
+        "file": "scripts/check_links.py",
+        "id": "M91",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a bare URL keeps a trailing full stop or comma",
+        "file": "scripts/check_links.py",
+        "id": "M92",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a bare URL inside an inline link is counted and checked a second time",
+        "file": "scripts/check_links.py",
+        "id": "M93",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "link text may hold an opening bracket, so unclosed brackets match in quadratic time",
+        "file": "scripts/check_links.py",
+        "id": "M94",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "--hosts is accepted together with files",
+        "file": "scripts/check_links.py",
+        "id": "M95",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a fence of tildes is not recognised",
+        "file": "scripts/check_links.py",
+        "id": "M96",
+        "killed_by": "test_docs_links",
+        "outcome": "killed"
+      },
+      {
+        "description": "a failed self-check is always shown as ok",
+        "file": "scripts/gen_testing.py",
+        "id": "M97",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "every Python 3.10 floor run is shown as passed",
+        "file": "scripts/gen_testing.py",
+        "id": "M98",
+        "killed_by": null,
+        "outcome": "not-applied"
+      },
+      {
+        "description": "the tree row shows the date",
+        "file": "scripts/gen_testing.py",
+        "id": "M99",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a surviving mutant shows None where a test is named",
+        "file": "scripts/gen_testing.py",
+        "id": "M100",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a page that could not be opened needs no row among the misses",
+        "file": "scripts/gen_testing.py",
+        "id": "M101",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a results file of any schema version is accepted",
+        "file": "scripts/gen_testing.py",
+        "id": "M102",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a fixture file with no marked line shows a dash, not none",
+        "file": "scripts/gen_testing.py",
+        "id": "M103",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a recorded file of the wrong shape ends in a traceback, not a refusal",
+        "file": "scripts/gen_testing.py",
+        "id": "M104",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "check mode ends in a traceback on a page that is not text",
+        "file": "scripts/gen_testing.py",
+        "id": "M105",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "every writer uses the same scratch file name",
+        "file": "scripts/gen_testing.py",
+        "id": "M106",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the absolute-path guard no longer knows process, device and build-machine folders",
+        "file": "scripts/gen_testing.py",
+        "id": "M107",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "an absolute path with no file name after the folder is accepted",
+        "file": "scripts/gen_testing.py",
+        "id": "M108",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a file URL is accepted in the recorded data",
+        "file": "scripts/gen_testing.py",
+        "id": "M109",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a word that only starts like a system folder name is refused as a path",
+        "file": "scripts/gen_testing.py",
+        "id": "M110",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the audit no longer says a different reader may differ",
+        "file": "scripts/gen_testing.py",
+        "id": "M111",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the audit is called a sample",
+        "file": "scripts/gen_testing.py",
+        "id": "M112",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page no longer says the repository-script mutants say less",
+        "file": "scripts/gen_testing.py",
+        "id": "M113",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page says the tested commit holds the results",
+        "file": "scripts/gen_testing.py",
+        "id": "M114",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the page says the effectiveness evaluation is under way",
+        "file": "scripts/gen_testing.py",
+        "id": "M115",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the fixture section says it shows that a model judges the model-judged rules correctly",
+        "file": "scripts/gen_testing.py",
+        "id": "M116",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a kill no longer needs the test to pass on the unchanged copy",
+        "file": "scripts/gen_testing.py",
+        "id": "M117",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a Python 3.10 floor that was not run is called confirmed",
+        "file": "scripts/gen_testing.py",
+        "id": "M118",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the evidence grades are called independent ratings",
+        "file": "scripts/gen_testing.py",
+        "id": "M119",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the false-positive spot check is said to cover every rule",
+        "file": "scripts/gen_testing.py",
+        "id": "M120",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "every test is said to run a script as a command",
+        "file": "scripts/gen_testing.py",
+        "id": "M121",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the rule about tests that read source text names no file",
+        "file": "scripts/gen_testing.py",
+        "id": "M122",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "the re-read is not said to be by an agent",
+        "file": "scripts/gen_testing.py",
+        "id": "M123",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutant that changes nothing is accepted",
+        "file": "scripts/record_testing.py",
+        "id": "M124",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a tool list in the caller's environment reaches the recorded runs",
+        "file": "scripts/record_testing.py",
+        "id": "M125",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a tool version is the first word of what the tool prints",
+        "file": "scripts/record_testing.py",
+        "id": "M126",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a tool version keeps the leading v of what the tool prints",
+        "file": "scripts/record_testing.py",
+        "id": "M127",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the floor runs are listed in another order",
+        "file": "scripts/record_testing.py",
+        "id": "M128",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutant id that is not text is accepted",
+        "file": "scripts/record_testing.py",
+        "id": "M129",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a mutant that names no test module is accepted",
+        "file": "scripts/record_testing.py",
+        "id": "M130",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "zero jobs are accepted",
+        "file": "scripts/record_testing.py",
+        "id": "M131",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a dangling link in the tree stops the mutation run",
+        "file": "scripts/record_testing.py",
+        "id": "M132",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "a catalog file that is not text ends in a traceback",
+        "file": "scripts/record_testing.py",
+        "id": "M133",
+        "killed_by": "test_testing_record",
+        "outcome": "killed"
+      },
+      {
+        "description": "the exit status of findings and of an inconclusive run are swapped",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M134",
+        "killed_by": "test_detect_status",
+        "outcome": "killed"
+      },
+      {
+        "description": "an inconclusive run is reported and counted as clean",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M135",
+        "killed_by": "test_detect_status",
+        "outcome": "killed"
+      },
+      {
+        "description": "the reason for files no check read is dropped, so the run looks clean",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M136",
+        "killed_by": "test_detect_status",
+        "outcome": "killed"
+      },
+      {
+        "description": "a timeout is reported as an ordinary tool failure",
+        "file": "<skill>/scripts/_toolrun.py",
+        "id": "M137",
+        "killed_by": "test_detect_status",
+        "outcome": "killed"
+      },
+      {
+        "description": "files the detector settled as not source are put in front of the model",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M138",
+        "killed_by": "test_detect_lists",
+        "outcome": "killed"
+      },
+      {
+        "description": "sites outside the check's scope are put in front of the model",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M139",
+        "killed_by": "test_detect_lists",
+        "outcome": "killed"
+      },
+      {
+        "description": "a check no longer carries its keep and drop lists to the card",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M140",
+        "killed_by": "test_detect_lists",
+        "outcome": "killed"
+      },
+      {
+        "description": "a checks file detect cannot load exits 1, which means findings",
+        "file": "<skill>/scripts/detect.py",
+        "id": "M141",
+        "killed_by": "test_detect_status",
+        "outcome": "killed"
+      },
+      {
+        "description": "a detector-backed rule with no keep_when or drop_when is accepted",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M142",
+        "killed_by": "test_rule_lists",
+        "outcome": "killed"
+      },
+      {
+        "description": "an empty keep_when or drop_when list is accepted",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M143",
+        "killed_by": "test_rule_lists",
+        "outcome": "killed"
+      },
+      {
+        "description": "one statement may stand in both keep_when and drop_when",
+        "file": "<skill>/scripts/selfcheck.py",
+        "id": "M144",
+        "killed_by": "test_rule_lists",
+        "outcome": "killed"
+      },
+      {
+        "description": "verify accepts a check script that exits 2, inconclusive, as a pass",
+        "file": "<skill>/scripts/catalog.py",
+        "id": "M145",
+        "killed_by": "test_callers_inconclusive",
+        "outcome": "killed"
+      },
+      {
+        "description": "a hit count from an inconclusive detect run is shown as a plain count",
+        "file": "<skill>/scripts/conventions.py",
+        "id": "M146",
+        "killed_by": "test_callers_inconclusive",
+        "outcome": "killed"
+      },
+      {
+        "description": "a keep_when predicate is widened to cover a drop_when example, so the keep statement would swallow the drop",
+        "file": "<skill>/assets/catalog/python/py-err-002/applies.json",
+        "id": "M147",
+        "killed_by": "test_list_examples",
+        "outcome": "killed"
+      },
+      {
+        "description": "the second keep_when predicate of an entry is widened to cover a drop_when example, so that keep statement would swallow the drop",
+        "file": "<skill>/assets/catalog/typescript/fixtures/ts-type-004/applies.json",
+        "id": "M148",
+        "killed_by": "test_list_examples",
+        "outcome": "killed"
+      }
+    ],
+    "rerun": [
+      {
+        "id": "M98",
+        "killed_by": "test_testing_page",
+        "outcome": "killed"
+      }
+    ]
+  },
+  "recorded": {
+    "commit": "69a6293",
+    "date": "2026-12-02",
+    "interpreter": "3.14.8",
+    "system": "Darwin arm64"
+  },
+  "schema": 1,
+  "tools": {
+    "ast-grep": "0.51.0",
+    "eslint": "10.13.0",
+    "knip": "6.44.2",
+    "ruff": "0.17.2",
+    "vulture": "2.16"
+  }
+}

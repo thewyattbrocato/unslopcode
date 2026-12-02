@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "M01",
+    "file": "{skill}/scripts/detect.py",
+    "old": "SITE_LIMIT = 3",
+    "new": "SITE_LIMIT = 5",
+    "description": "a card lists up to five sites instead of three",
+    "tests": [
+      "test_detect"
+    ]
+  },
+  {
+    "id": "M02",
+    "file": "{skill}/scripts/detect.py",
+    "old": "SEVERITIES = {\"high\": 0, \"medium\": 1, \"low\": 2}",
+    "new": "SEVERITIES = {\"high\": 2, \"medium\": 1, \"low\": 0}",
+    "description": "the severity order is reversed, so low-severity checks rank first",
+    "tests": [
+      "test_detect"
+    ]
+  },
+  {
+    "id": "M03",
+    "file": "{skill}/scripts/detect.py",
+    "old": "return SEVERITIES[check[\"severity\"]], -check[\"hits\"]",
+    "new": "return SEVERITIES[check[\"severity\"]], check[\"hits\"]",
+    "description": "checks with fewer hits rank first within a severity",
+    "tests": [
+      "test_detect"
+    ]
+  },
+  {
+    "id": "M04",
+    "file": "{skill}/scripts/inventory.py",
+    "old": "(0x2066, 0x2069)",
+    "new": "(0x2066, 0x2068)",
+    "description": "the hidden-Unicode scan loses the last bidirectional isolate code point",
+    "tests": [
+      "test_inventory"
+    ]
+  },
+  {
+    "id": "M05",
+    "file": "{skill}/scripts/inventory.py",
+    "old": "    if directories & FIXTURE_DIRS:\n        return \"fixture\"",
+    "new": "    if False:\n        return \"fixture\"",
+    "description": "files under fixture directories are no longer classed as fixtures",
+    "tests": [
+      "test_inventory"
+    ]
+  },
+  {
+    "id": "M06",
+    "file": "{skill}/scripts/inventory.py",
+    "old": "if SENSITIVE_NAME.match(name) or directories & SENSITIVE_DIRS:",
+    "new": "if SENSITIVE_NAME.match(name):",
+    "description": "files in sensitive directories are no longer classed as sensitive",
+    "tests": [
+      "test_inventory"
+    ]
+  },
+  {
+    "id": "M07",
+    "file": "{skill}/scripts/inventory.py",
+    "old": "max_files: int = 4000",
+    "new": "max_files: int = 4001",
+    "description": "the default file limit before the scope plan is one higher",
+    "tests": [
+      "test_inventory"
+    ]
+  },
+  {
+    "id": "M08",
+    "file": "{skill}/scripts/export.py",
+    "old": "LINE_WARNING = 200",
+    "new": "LINE_WARNING = 250",
+    "description": "the long-file warning for AGENTS.md starts at 250 lines",
+    "tests": [
+      "test_export"
+    ]
+  },
+  {
+    "id": "M09",
+    "file": "{skill}/scripts/export.py",
+    "old": "else newline if text.endswith(newline) else newline * 2",
+    "new": "else newline",
+    "description": "no blank line is left before an appended managed block",
+    "tests": [
+      "test_export"
+    ]
+  },
+  {
+    "id": "M10",
+    "file": "{skill}/scripts/export.py",
+    "old": "if len(instructed) + required_judged > limit and not skip_budget:",
+    "new": "if len(instructed) + required_judged >= limit and not skip_budget:",
+    "description": "the instructed-rule budget refuses at the limit instead of above it",
+    "tests": [
+      "test_export"
+    ]
+  },
+  {
+    "id": "M11",
+    "file": "{skill}/scripts/export.py",
+    "old": "text.index(begin) > text.index(end)",
+    "new": "text.index(begin) < text.index(end)",
+    "description": "the begin and end markers may appear in the wrong order",
+    "tests": [
+      "test_export"
+    ]
+  },
+  {
+    "id": "M12",
+    "file": "{skill}/scripts/ledger.py",
+    "old": "if status == \"deferred\" and \"revisit_after\" not in",
+    "new": "if status == \"deferred_\" and \"revisit_after\" not in",
+    "description": "a deferred rule no longer needs a revisit date",
+    "tests": [
+      "test_ledger"
+    ]
+  },
+  {
+    "id": "M13",
+    "file": "{skill}/scripts/ledger.py",
+    "old": "if status == \"retired\" and not rule.get(\"history\"):",
+    "new": "if status == \"retired\" and rule.get(\"history\") is None:",
+    "description": "a retired rule with an empty history is accepted",
+    "tests": [
+      "test_ledger"
+    ]
+  },
+  {
+    "id": "M14",
+    "file": "{skill}/scripts/ledger.py",
+    "old": "if deviation is not None and status != \"skipped\":\n            errors.append(f\"{label}.decision.deviation: only",
+    "new": "if deviation is not None and status != \"retired\":\n            errors.append(f\"{label}.decision.deviation: only",
+    "description": "a deviation may sit on a rule that is not skipped",
+    "tests": [
+      "test_ledger",
+      "test_ledger_decisions"
+    ]
+  },
+  {
+    "id": "M15",
+    "file": "{skill}/scripts/ledger.py",
+    "old": "if target is not None and (target not in ids or target == rule[\"id\"]):",
+    "new": "if target is not None and (target not in ids):",
+    "description": "a rule may be superseded by itself",
+    "tests": [
+      "test_ledger"
+    ]
+  },
+  {
+    "id": "M16",
+    "file": "{skill}/scripts/ledger.py",
+    "old": "rule[\"tier\"] != \"advisory\"",
+    "new": "rule[\"tier\"] == \"enforced\"",
+    "description": "a model-judged rule may be instructed, not only advisory",
+    "tests": [
+      "test_ledger",
+      "test_catalog_review"
+    ]
+  },
+  {
+    "id": "M17",
+    "file": "{skill}/scripts/miniyaml.py",
+    "old": "AMBIGUOUS = frozenset({\"true\", \"false\", \"null\", \"yes\", \"no\", \"on\", \"off\", \"y\", \"n\"})",
+    "new": "AMBIGUOUS = frozenset({\"true\", \"false\", \"null\", \"yes\", \"no\", \"on\"})",
+    "description": "the words off, y and n are no longer treated as ambiguous in the YAML subset",
+    "tests": [
+      "test_miniyaml"
+    ]
+  },
+  {
+    "id": "M18",
+    "file": "{skill}/scripts/schemalite.py",
+    "old": "if len(value) < schema.get(\"minLength\", 0):",
+    "new": "if len(value) <= schema.get(\"minLength\", 0):",
+    "description": "an empty string and a string of exactly the minimum length are both refused",
+    "tests": [
+      "test_schemalite",
+      "test_ledger"
+    ]
+  },
+  {
+    "id": "M19",
+    "file": "{skill}/scripts/schemalite.py",
+    "old": "not re.fullmatch(schema[\"pattern\"], value)",
+    "new": "not re.match(schema[\"pattern\"], value)",
+    "description": "a pattern only has to match the start of a string",
+    "tests": [
+      "test_schemalite",
+      "test_ledger"
+    ]
+  },
+  {
+    "id": "M20",
+    "file": "{skill}/scripts/validate_skill.py",
+    "old": "MAX_NAME_LENGTH = 64",
+    "new": "MAX_NAME_LENGTH = 65",
+    "description": "a skill name of 65 characters is accepted",
+    "tests": [
+      "test_validate_skill"
+    ]
+  },
+  {
+    "id": "M21",
+    "file": "{skill}/scripts/validate_skill.py",
+    "old": "if \"--\" in name:",
+    "new": "if \"---\" in name:",
+    "description": "two hyphens in a row in the skill name are accepted",
+    "tests": [
+      "test_validate_skill"
+    ]
+  },
+  {
+    "id": "M22",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "QUOTE_MAX_WORDS = 12",
+    "new": "QUOTE_MAX_WORDS = 13",
+    "description": "a quoted span of 13 words passes the book-text guard",
+    "tests": [
+      "test_selfcheck",
+      "test_docs_hygiene"
+    ]
+  },
+  {
+    "id": "M23",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "LINE_LIMIT = 1000",
+    "new": "LINE_LIMIT = 1001",
+    "description": "a code file of 1001 lines passes",
+    "tests": [
+      "test_selfcheck"
+    ]
+  },
+  {
+    "id": "M24",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "SKILL_MAX_TOKENS = 2000",
+    "new": "SKILL_MAX_TOKENS = 2001",
+    "description": "SKILL.md may be one estimated token longer",
+    "tests": [
+      "test_selfcheck"
+    ]
+  },
+  {
+    "id": "M25",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "return -(-len(text) // 4)",
+    "new": "return len(text) // 4",
+    "description": "the token estimate rounds down instead of up",
+    "tests": [
+      "test_selfcheck"
+    ]
+  },
+  {
+    "id": "M26",
+    "file": "{skill}/scripts/catalog.py",
+    "old": "    if stray:\n",
+    "new": "    if False:\n",
+    "description": "a check that reports lines in its must-not-match fixture still passes",
+    "tests": [
+      "test_catalog"
+    ]
+  },
+  {
+    "id": "M27",
+    "file": "{skill}/scripts/catalog.py",
+    "old": "if reported != expected:",
+    "new": "if not expected <= reported:",
+    "description": "a check that reports extra lines in its must-match fixture still passes",
+    "tests": [
+      "test_catalog"
+    ]
+  },
+  {
+    "id": "M28",
+    "file": "scripts/gen_testing.py",
+    "old": "return \"passed\" if run[\"exit_code\"] == 0 else",
+    "new": "return \"passed\" if run[\"exit_code\"] != 0 else",
+    "description": "a failed run is shown as passed",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M29",
+    "file": "scripts/gen_testing.py",
+    "old": "need(len(audit[\"misses\"]) == wrong,",
+    "new": "need(len(audit[\"misses\"]) >= wrong,",
+    "description": "a citation miss may be left out of the audit list",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M30",
+    "file": "scripts/gen_testing.py",
+    "old": "100 * verdicts['supports'] / pairs",
+    "new": "100 * verdicts['partial'] / pairs",
+    "description": "the share of supporting pairs is computed from the partial count",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M31",
+    "file": "scripts/gen_testing.py",
+    "old": "(?:Users|home|private|tmp|var|root|mnt|Volumes|",
+    "new": "(?:Users|private|tmp|var|root|mnt|Volumes|",
+    "description": "an absolute path under the home-folder prefix is accepted in the recorded data",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M32",
+    "file": "scripts/gen_testing.py",
+    "old": "        if current == page:\n            return 0",
+    "new": "        if current != page:\n            return 0",
+    "description": "check mode passes when the page is stale and fails when it is current",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M33",
+    "file": "scripts/gen_testing.py",
+    "old": "mismatched += 0 if same else 1",
+    "new": "mismatched += 0",
+    "description": "the page never counts a fixture file that did not match",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M34",
+    "file": "scripts/gen_testing.py",
+    "old": "need(sum(verdicts.values()) == audit[\"pairs\"]",
+    "new": "need(sum(verdicts.values()) <= audit[\"pairs\"]",
+    "description": "audit verdicts that add up to fewer than the pairs are accepted",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M35",
+    "file": "scripts/gen_testing.py",
+    "old": "for field in (\"commit\", \"change\"):",
+    "new": "for field in (\"commit\",):",
+    "description": "a closed row may leave out the plain description of the change",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M36",
+    "file": "scripts/gen_testing.py",
+    "old": "return text + (f\", {count['not-applied']} not applied\" if count[\"not-applied\"] else \"\") + \".\"",
+    "new": "return text + \".\"",
+    "description": "a mutant that could not be applied is left out of the summary line",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M37",
+    "file": "scripts/gen_testing.py",
+    "old": "    refuse_paths(results, audit, defects)\n",
+    "new": "    pass\n",
+    "description": "absolute paths are no longer refused",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M38",
+    "file": "scripts/gen_testing.py",
+    "old": "\"ok\" if same else \"MISMATCH\"",
+    "new": "\"ok\"",
+    "description": "a fixture file whose reported lines differ is shown as ok",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M39",
+    "file": "scripts/gen_testing.py",
+    "old": "need(row.get(\"status\") == \"pending\", f\"{where}: status must be pending or closed\")",
+    "new": "need(True, f\"{where}: status must be pending or closed\")",
+    "description": "a status other than pending or closed is accepted",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M40",
+    "file": "scripts/check_links.py",
+    "old": "if not target.lower().startswith(\"https://\"):",
+    "new": "if not target.lower().startswith(\"http\"):",
+    "description": "a plain http link is accepted",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M41",
+    "file": "scripts/check_links.py",
+    "old": "    elif host not in hosts:",
+    "new": "    elif False:",
+    "description": "a host outside the public allow list is accepted",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M42",
+    "file": "scripts/check_links.py",
+    "old": "if \"@\" in authority:",
+    "new": "if False:",
+    "description": "credentials in a link are accepted",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M43",
+    "file": "scripts/check_links.py",
+    "old": "    if port:\n",
+    "new": "    if False:\n",
+    "description": "a port in a link is accepted",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M44",
+    "file": "scripts/check_links.py",
+    "old": "        if was_open or fence is not None:",
+    "new": "        if False:",
+    "description": "links inside fenced examples are checked too",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M45",
+    "file": "scripts/check_links.py",
+    "old": "if not match.group(1).strip():",
+    "new": "if False:",
+    "description": "a link with no text is accepted",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M46",
+    "file": "scripts/check_links.py",
+    "old": "        return [f\"relative link names a file that does not exist: {local}\"] if missing else []",
+    "new": "        return []",
+    "description": "a relative link to a missing file is accepted",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M47",
+    "file": "scripts/check_links.py",
+    "old": "    return 1 if errors else 0",
+    "new": "    return 0",
+    "description": "the checker exits zero even when it found problems",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M48",
+    "file": "scripts/gen_testing.py",
+    "old": "        if run.get(\"status\") == \"not run\":",
+    "new": "        if False:",
+    "description": "a make check run that was not recorded is rendered as if it had counts",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M49",
+    "file": "scripts/gen_testing.py",
+    "old": "    if not results[\"fixtures\"]:",
+    "new": "    if False:",
+    "description": "an empty fixture record is shown as a run with no rule in it",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M50",
+    "file": "scripts/gen_testing.py",
+    "old": "if results[\"mutation\"].get(\"status\") == \"not run\":",
+    "new": "if False:",
+    "description": "a mutation run that was not recorded is rendered as if it had mutants",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M51",
+    "file": "scripts/check_links.py",
+    "old": "(?:\\s+(?:\"[^\"]*\"|'[^']*'|\\([^)]*\\)))?",
+    "new": "",
+    "description": "a link with a title is no longer read as a link",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M52",
+    "file": "scripts/check_links.py",
+    "old": "(?<![\\w/])https?://",
+    "new": "(?<![<\\w/])https?://",
+    "description": "a URL right after an opening angle bracket is not checked",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M53",
+    "file": "scripts/check_links.py",
+    "old": "\"google.github.io\",",
+    "new": "\"google.github.io\", \"www.amazon.com\",",
+    "description": "a shop host is added to the allow list",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M54",
+    "file": "scripts/record_testing.py",
+    "old": "holds_tool = any(os.access(os.path.join(directory, name), os.X_OK) for name in TOOL_NAMES)",
+    "new": "holds_tool = False",
+    "description": "the run without tools keeps the directories that hold a tool",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M55",
+    "file": "scripts/record_testing.py",
+    "old": "            if name not in TOOL_NAMES:\n",
+    "new": "            if True:\n",
+    "description": "the copy of a tool directory keeps the tools",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M56",
+    "file": "scripts/record_testing.py",
+    "old": "([extra] if extra else []) + kept",
+    "new": "kept + ([extra] if extra else [])",
+    "description": "the tools directory is put at the end of PATH instead of the front",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M57",
+    "file": "scripts/record_testing.py",
+    "old": "            if named and run_unittest(work, sys.executable, env, f\"{named}.py\")[\"exit_code\"] != 0:",
+    "new": "            if named:",
+    "description": "a kill is accepted without the confirming second run",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M58",
+    "file": "scripts/record_testing.py",
+    "old": "\"failures\": fields.get(\"failures\", 0), \"errors\": fields.get(\"errors\", 0)}",
+    "new": "\"failures\": fields.get(\"errors\", 0), \"errors\": fields.get(\"failures\", 0)}",
+    "description": "the unittest summary reports failures as errors and errors as failures",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M59",
+    "file": "scripts/record_testing.py",
+    "old": "    if status.stdout.strip():\n",
+    "new": "    if False:\n",
+    "description": "a tree with uncommitted changes is recorded under the last commit's name",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M60",
+    "file": "scripts/record_testing.py",
+    "old": "    if status.returncode != 0:\n",
+    "new": "    if False:\n",
+    "description": "a directory that is not a git checkout is recorded",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M61",
+    "file": "scripts/record_testing.py",
+    "old": "pairs += sum(1 for source in entry[\"sources\"] if \"url\" in source)",
+    "new": "pairs += 1",
+    "description": "the catalog count treats every rule as one source pair",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M62",
+    "file": "scripts/record_testing.py",
+    "old": "        except (OSError, UnicodeDecodeError):\n            return \"not-applied\", None",
+    "new": "        except OSError:\n            return \"not-applied\", None",
+    "description": "a mutant target that is not text crashes the run",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M63",
+    "file": "scripts/record_testing.py",
+    "old": "            if not root.is_dir():\n                raise Refuse(f\"the root {root} is not a directory\")\n            if shutil.which",
+    "new": "            if shutil.which",
+    "description": "run-tests on a missing root crashes instead of refusing",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M64",
+    "file": "scripts/record_testing.py",
+    "old": "        if mutant.get(\"regenerate\"):",
+    "new": "        if False:",
+    "description": "a mutant that asks for the page to be regenerated is not regenerated",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M65",
+    "file": "scripts/gen_testing.py",
+    "old": "|Library|opt|",
+    "new": "|opt|",
+    "description": "the absolute-path guard no longer knows the system library prefix",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M66",
+    "file": "scripts/gen_testing.py",
+    "old": "need(mutant[\"outcome\"] != \"survived\" or mutant[\"id\"] in named,",
+    "new": "need(True or mutant[\"id\"] in named,",
+    "description": "a surviving mutant needs no test-gap row",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M67",
+    "file": "scripts/gen_testing.py",
+    "old": "return one if count == 1 else many",
+    "new": "return many",
+    "description": "one pair that does not support its claim is described in the plural",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M68",
+    "file": "scripts/gen_testing.py",
+    "old": "        os.replace(name, target)  # a reader sees the old page or the new one, never half of one",
+    "new": "        target.write_text(page, encoding=\"utf-8\")",
+    "description": "the page is written in place, so a reader can see half of it",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M69",
+    "file": "scripts/gen_testing.py",
+    "old": "repository = [m for m in mutants if not m[\"file\"].startswith(\"<skill>/\")]",
+    "new": "repository = []",
+    "description": "mutants in the repository's own scripts are not counted",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M70",
+    "file": "scripts/gen_testing.py",
+    "old": "need(audit[\"pairs\"] > 0,",
+    "new": "need(True,",
+    "description": "an audit of no pairs is accepted",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M71",
+    "file": "scripts/gen_testing.py",
+    "old": "need(total == again[\"pairs\"],",
+    "new": "need(True,",
+    "description": "re-audit counts that do not add up are accepted",
+    "tests": [
+      "test_testing_page"
+    ]
+  },
+  {
+    "id": "M72",
+    "file": "scripts/gen_testing.py",
+    "old": "DEVELOPMENT_MEASUREMENT = \"A detector-only development measurement exists and is not a finding.\"",
+    "new": "DEVELOPMENT_MEASUREMENT = \"A detector-only development measurement exists.\"",
+    "description": "the development measurement is no longer said not to be a finding",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M73",
+    "file": "scripts/gen_testing.py",
+    "old": "\"A person did not repeat it. It needs",
+    "new": "\"A person repeated it. It needs",
+    "description": "the page says a person repeated the audit",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M74",
+    "file": "scripts/gen_testing.py",
+    "old": "so no combined figure is given:",
+    "new": "so the figures are counted the same:",
+    "description": "the two halves of the audit are said to be counted the same",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M75",
+    "file": "scripts/gen_testing.py",
+    "old": "thought of, not every change.",
+    "new": "thought of, and they cover every change.",
+    "description": "the mutation run is said to cover every change",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M76",
+    "file": "scripts/gen_testing.py",
+    "old": "A skipped test is not a pass: tests",
+    "new": "A skipped test is a pass: tests",
+    "description": "a skipped test is said to be a pass",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M77",
+    "file": "scripts/gen_testing.py",
+    "old": "\"- That the skill runs on any other machine, system or Python than the ones recorded above.\",",
+    "new": "\"- Nothing else.\",",
+    "description": "the non-claim about other machines, systems and Pythons is dropped",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M78",
+    "file": "scripts/gen_testing.py",
+    "old": "They are evidence that those commands passed there, nothing more.",
+    "new": "They show that the skill works.",
+    "description": "the page says the numbers show that the skill works",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M79",
+    "file": "scripts/gen_testing.py",
+    "old": "Reproduce the test, fixture, mutation and Python 3.10 results with one command",
+    "new": "Reproduce everything with one command",
+    "description": "the page says one command reproduces everything",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M80",
+    "file": "scripts/check_links.py",
+    "old": "\"google.github.io\",",
+    "new": "\"google.github.io\", \"openlibrary.org\",",
+    "description": "a book-lending site is added to the allow list",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M81",
+    "file": "scripts/check_links.py",
+    "old": "found.group(1)[0] == fence[0] and len(found.group(1)) >= fence[1]",
+    "new": "len(found.group(1)) >= fence[1]",
+    "description": "a fence is closed by a fence line of the other character",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M82",
+    "file": "scripts/check_links.py",
+    "old": " and len(found.group(1)) >= fence[1] and not",
+    "new": " and not",
+    "description": "a fence is closed by a shorter run of the same character",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M83",
+    "file": "scripts/check_links.py",
+    "old": " and not found.group(2).strip()",
+    "new": "",
+    "description": "a line with text after the fence marks closes the fence",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M84",
+    "file": "scripts/check_links.py",
+    "old": "if found and not (found.group(1)[0] == \"`\" and \"`\" in found.group(2)):",
+    "new": "if found:",
+    "description": "a line of backticks with more backticks after it opens a fence",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M85",
+    "file": "scripts/check_links.py",
+    "old": "FENCE = re.compile(r\"^ {0,3}(",
+    "new": "FENCE = re.compile(r\"^\\s*(",
+    "description": "a line indented four spaces or more opens a fence",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M86",
+    "file": "scripts/check_links.py",
+    "old": "(?<![\\w/])https?://",
+    "new": "(?<![(\\w/])https?://",
+    "description": "a URL right after an opening parenthesis is not checked",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M87",
+    "file": "scripts/check_links.py",
+    "old": "|'[^']*'|\\([^)]*\\)))?",
+    "new": "|'[^']*'))?",
+    "description": "a parenthesised link title is not read, so the link is read differently",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M88",
+    "file": "scripts/check_links.py",
+    "old": "[^\\s<>)\\]]+\", re.IGNORECASE)",
+    "new": "[^\\s<>)\\]]+\")",
+    "description": "a bare URL with an upper-case scheme is not checked",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M89",
+    "file": "scripts/check_links.py",
+    "old": "if not target.lower().startswith(\"https://\"):",
+    "new": "if not target.startswith(\"https://\"):",
+    "description": "a link with an upper-case HTTPS scheme is called not https",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M90",
+    "file": "scripts/check_links.py",
+    "old": "    host = host.lower()",
+    "new": "    host = host",
+    "description": "a host is compared without folding its case",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M91",
+    "file": "scripts/check_links.py",
+    "old": ".rstrip(\".,;:\")",
+    "new": ".rstrip(\".,\")",
+    "description": "a bare URL keeps a trailing semicolon or colon",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M92",
+    "file": "scripts/check_links.py",
+    "old": ".rstrip(\".,;:\")",
+    "new": ".rstrip(\";:\")",
+    "description": "a bare URL keeps a trailing full stop or comma",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M93",
+    "file": "scripts/check_links.py",
+    "old": "            if any(start <= match.start() < end for start, end in spans):\n                continue\n",
+    "new": "            if False:\n                continue\n",
+    "description": "a bare URL inside an inline link is counted and checked a second time",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M94",
+    "file": "scripts/check_links.py",
+    "old": "\\[([^\\[\\]]*)\\]\\(",
+    "new": "\\[([^\\]]*)\\]\\(",
+    "description": "link text may hold an opening bracket, so unclosed brackets match in quadratic time",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M95",
+    "file": "scripts/check_links.py",
+    "old": "if argv == [\"--hosts\"]:",
+    "new": "if argv[:1] == [\"--hosts\"]:",
+    "description": "--hosts is accepted together with files",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M96",
+    "file": "scripts/check_links.py",
+    "old": "(`{3,}|~{3,})(.*)$",
+    "new": "(`{3,})(.*)$",
+    "description": "a fence of tildes is not recognised",
+    "tests": [
+      "test_docs_links"
+    ]
+  },
+  {
+    "id": "M97",
+    "file": "scripts/gen_testing.py",
+    "old": "run.get(\"selfcheck\", \"-\")",
+    "new": "\"ok\"",
+    "description": "a failed self-check is always shown as ok",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M98",
+    "file": "scripts/gen_testing.py",
+    "old": "shards_text(run), *(count_text(run[\"tests\"]) if \"tests\" in run",
+    "new": "\"passed\", *(count_text(run[\"tests\"]) if \"tests\" in run",
+    "description": "every Python 3.10 floor run is shown as passed",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M99",
+    "file": "scripts/gen_testing.py",
+    "old": "[\"Tree\", \"a tree with no uncommitted change (the recorder refuses any other)\"],",
+    "new": "[\"Tree\", results[\"recorded\"][\"date\"]],",
+    "description": "the tree row shows the date",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M100",
+    "file": "scripts/gen_testing.py",
+    "old": "m[\"killed_by\"] or \"-\"",
+    "new": "m[\"killed_by\"]",
+    "description": "a surviving mutant shows None where a test is named",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M101",
+    "file": "scripts/gen_testing.py",
+    "old": " + verdicts[\"unreachable\"]\n    need(len",
+    "new": "\n    need(len",
+    "description": "a page that could not be opened needs no row among the misses",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M102",
+    "file": "scripts/gen_testing.py",
+    "old": "need(results.get(\"schema\") == 1, \"results.json: schema must be 1\")",
+    "new": "need(True, \"results.json: schema must be 1\")",
+    "description": "a results file of any schema version is accepted",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M103",
+    "file": "scripts/gen_testing.py",
+    "old": "or \"none\"",
+    "new": "or \"-\"",
+    "description": "a fixture file with no marked line shows a dash, not none",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M104",
+    "file": "scripts/gen_testing.py",
+    "old": "    except (KeyError, TypeError, AttributeError, ValueError, IndexError) as error:",
+    "new": "    except (KeyError, TypeError) as error:",
+    "description": "a recorded file of the wrong shape ends in a traceback, not a refusal",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M105",
+    "file": "scripts/gen_testing.py",
+    "old": "        except (OSError, UnicodeDecodeError):\n            current = \"\"",
+    "new": "        except OSError:\n            current = \"\"",
+    "description": "check mode ends in a traceback on a page that is not text",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M106",
+    "file": "scripts/gen_testing.py",
+    "old": "handle, name = tempfile.mkstemp(prefix=f\".{target.name}.\", suffix=\".part\", dir=target.parent)  # one name per writer",
+    "new": "name = str(target.with_name(f\".{target.name}.part\")); handle = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_TRUNC)",
+    "description": "every writer uses the same scratch file name",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M107",
+    "file": "scripts/gen_testing.py",
+    "old": "|proc|dev|run|media|Network|builds|workspace|github|app|data)",
+    "new": ")",
+    "description": "the absolute-path guard no longer knows process, device and build-machine folders",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M108",
+    "file": "scripts/gen_testing.py",
+    "old": "\\b(?:/\\S*)?\"",
+    "new": "/\\S+\"",
+    "description": "an absolute path with no file name after the folder is accepted",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M109",
+    "file": "scripts/gen_testing.py",
+    "old": "|file:///|",
+    "new": "|",
+    "description": "a file URL is accepted in the recorded data",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M110",
+    "file": "scripts/gen_testing.py",
+    "old": "|data)\\b(?:/\\S*)?\"",
+    "new": "|data)(?:/\\S*)?\"",
+    "description": "a word that only starts like a system folder name is refused as a path",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M111",
+    "file": "scripts/gen_testing.py",
+    "old": "of every pair, so a different reader may differ.",
+    "new": "of every pair.",
+    "description": "the audit no longer says a different reader may differ",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M112",
+    "file": "scripts/gen_testing.py",
+    "old": "rules were read, not a sample.",
+    "new": "rules were read as a sample.",
+    "description": "the audit is called a sample",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M113",
+    "file": "scripts/gen_testing.py",
+    "old": "were written with the tests that kill them, which says less.",
+    "new": "were written with the tests that kill them.",
+    "description": "the page no longer says the repository-script mutants say less",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M114",
+    "file": "scripts/gen_testing.py",
+    "old": "so the results describe a tree that matched a commit; the page names no commit",
+    "new": "so the commit that was tested includes these results; the page names no commit",
+    "description": "the page says the tested commit holds the results",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M115",
+    "file": "scripts/gen_testing.py",
+    "old": "\"evaluation that could show it is a separate project and has not been run, and no pilot result exists yet to link here.\",",
+    "new": "\"evaluation that could show it is a separate project and is under way, and a pilot result will be linked here.\",",
+    "description": "the page says the effectiveness evaluation is under way",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M116",
+    "file": "scripts/gen_testing.py",
+    "old": "\"The model-judged entries have no tool to run, so nothing in this section shows that a model judges them\",",
+    "new": "\"The model-judged entries have no tool to run, so this section shows that a model judges them\",",
+    "description": "the fixture section says it shows that a model judges the model-judged rules correctly",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M117",
+    "file": "scripts/gen_testing.py",
+    "old": "It is killed when a test that passes on the unchanged copy fails on the changed one.",
+    "new": "It is killed when a test fails on the changed one.",
+    "description": "a kill no longer needs the test to pass on the unchanged copy",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M118",
+    "file": "scripts/gen_testing.py",
+    "old": "Until this section shows a run, that is a claim without a run behind it.",
+    "new": "That is confirmed.",
+    "description": "a Python 3.10 floor that was not run is called confirmed",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M119",
+    "file": "scripts/gen_testing.py",
+    "old": "The evidence grades are the project's own labels.",
+    "new": "The evidence grades are independent ratings.",
+    "description": "the evidence grades are called independent ratings",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M120",
+    "file": "scripts/gen_testing.py",
+    "old": "covers only some Python rules and no TypeScript rule.",
+    "new": "covers every rule.",
+    "description": "the false-positive spot check is said to cover every rule",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M121",
+    "file": "scripts/gen_testing.py",
+    "old": "Most tests run a script as a command,",
+    "new": "The tests run the scripts as commands,",
+    "description": "every test is said to run a script as a command",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M122",
+    "file": "scripts/gen_testing.py",
+    "old": "\"The rule in [CONTRIBUTING.md](../CONTRIBUTING.md#write-tests-that-can-fail) is that a test which only reads\",",
+    "new": "\"The project's rule is that a test which only reads\",",
+    "description": "the rule about tests that read source text names no file",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M123",
+    "file": "scripts/gen_testing.py",
+    "old": "were read \"\n            f\"again, by an agent and not by a person: ",
+    "new": "were read \"\n            f\"again: ",
+    "description": "the re-read is not said to be by an agent",
+    "tests": [
+      "test_testing_page"
+    ],
+    "regenerate": true
+  },
+  {
+    "id": "M124",
+    "file": "scripts/record_testing.py",
+    "old": "        if mutant[\"old\"] == mutant[\"new\"]:",
+    "new": "        if False:",
+    "description": "a mutant that changes nothing is accepted",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M125",
+    "file": "scripts/record_testing.py",
+    "old": "    env.pop(\"CATALOG_TOOLS\", None)\n",
+    "new": "    pass\n",
+    "description": "a tool list in the caller's environment reaches the recorded runs",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M126",
+    "file": "scripts/record_testing.py",
+    "old": "words[-1].lstrip(\"v\")",
+    "new": "words[0].lstrip(\"v\")",
+    "description": "a tool version is the first word of what the tool prints",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M127",
+    "file": "scripts/record_testing.py",
+    "old": "words[-1].lstrip(\"v\")",
+    "new": "words[-1]",
+    "description": "a tool version keeps the leading v of what the tool prints",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M128",
+    "file": "scripts/record_testing.py",
+    "old": "    runs.insert(1, {\"label\": \"unit tests\"",
+    "new": "    runs.append({\"label\": \"unit tests\"",
+    "description": "the floor runs are listed in another order",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M129",
+    "file": "scripts/record_testing.py",
+    "old": "        if not isinstance(mutant[\"id\"], str):",
+    "new": "        if False:",
+    "description": "a mutant id that is not text is accepted",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M130",
+    "file": "scripts/record_testing.py",
+    "old": "        if not mutant[\"tests\"]:",
+    "new": "        if False:",
+    "description": "a mutant that names no test module is accepted",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M131",
+    "file": "scripts/record_testing.py",
+    "old": "    if args.jobs < 1:",
+    "new": "    if False:",
+    "description": "zero jobs are accepted",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M132",
+    "file": "scripts/record_testing.py",
+    "old": "ignore_dangling_symlinks=True",
+    "new": "ignore_dangling_symlinks=False",
+    "description": "a dangling link in the tree stops the mutation run",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M133",
+    "file": "scripts/record_testing.py",
+    "old": "        except (OSError, UnicodeDecodeError) as error:\n            raise Refuse(f\"cannot read the catalog file",
+    "new": "        except OSError as error:\n            raise Refuse(f\"cannot read the catalog file",
+    "description": "a catalog file that is not text ends in a traceback",
+    "tests": [
+      "test_testing_record"
+    ]
+  },
+  {
+    "id": "M134",
+    "file": "{skill}/scripts/detect.py",
+    "old": "STATUS_EXIT = {\"clean\": 0, \"findings\": 1, \"inconclusive\": 2}",
+    "new": "STATUS_EXIT = {\"clean\": 0, \"findings\": 2, \"inconclusive\": 1}",
+    "description": "the exit status of findings and of an inconclusive run are swapped",
+    "tests": [
+      "test_detect_status"
+    ]
+  },
+  {
+    "id": "M135",
+    "file": "{skill}/scripts/detect.py",
+    "old": "status = \"inconclusive\" if reasons else \"findings\" if any(entry[\"hits\"] for entry in ran) else \"clean\"",
+    "new": "status = \"findings\" if any(entry[\"hits\"] for entry in ran) else \"clean\"",
+    "description": "an inconclusive run is reported and counted as clean",
+    "tests": [
+      "test_detect_status"
+    ]
+  },
+  {
+    "id": "M136",
+    "file": "{skill}/scripts/detect.py",
+    "old": "reasons = group_reasons(causes)",
+    "new": "reasons = group_reasons([cause for cause in causes if cause[\"kind\"] != \"unparsed\"])",
+    "description": "the reason for files no check read is dropped, so the run looks clean",
+    "tests": [
+      "test_detect_status"
+    ]
+  },
+  {
+    "id": "M137",
+    "file": "{skill}/scripts/_toolrun.py",
+    "old": "kind=\"timeout\") from None",
+    "new": "kind=\"tool-failed\") from None",
+    "description": "a timeout is reported as an ordinary tool failure",
+    "tests": [
+      "test_detect_status"
+    ]
+  },
+  {
+    "id": "M138",
+    "file": "{skill}/scripts/detect.py",
+    "old": "            if classes[path] in evidence:\n                sites.add((path, line))",
+    "new": "            if True:\n                sites.add((path, line))",
+    "description": "files the detector settled as not source are put in front of the model",
+    "tests": [
+      "test_detect_lists"
+    ]
+  },
+  {
+    "id": "M139",
+    "file": "{skill}/scripts/detect.py",
+    "old": "for d in found.get(check[\"id\"], []) if in_scope(check[\"scope\"], d[0])]",
+    "new": "for d in found.get(check[\"id\"], [])]",
+    "description": "sites outside the check's scope are put in front of the model",
+    "tests": [
+      "test_detect_lists"
+    ]
+  },
+  {
+    "id": "M140",
+    "file": "{skill}/scripts/detect.py",
+    "old": "            **{key: check[key] for key in (\"keep_when\", \"drop_when\") if key in check},\n",
+    "new": "",
+    "description": "a check no longer carries its keep and drop lists to the card",
+    "tests": [
+      "test_detect_lists"
+    ]
+  },
+  {
+    "id": "M141",
+    "file": "{skill}/scripts/detect.py",
+    "old": "            return STATUS_EXIT[\"inconclusive\"]\n        raise",
+    "new": "            return STATUS_EXIT[\"findings\"]\n        raise",
+    "description": "a checks file detect cannot load exits 1, which means findings",
+    "tests": [
+      "test_detect_status"
+    ]
+  },
+  {
+    "id": "M142",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "    if method != \"llm-review\":\n        gaps += _criteria_gaps(entry)",
+    "new": "    if False:\n        gaps += _criteria_gaps(entry)",
+    "description": "a detector-backed rule with no keep_when or drop_when is accepted",
+    "tests": [
+      "test_rule_lists"
+    ]
+  },
+  {
+    "id": "M143",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "        if not isinstance(statements, list) or not statements:",
+    "new": "        if not isinstance(statements, list):",
+    "description": "an empty keep_when or drop_when list is accepted",
+    "tests": [
+      "test_rule_lists"
+    ]
+  },
+  {
+    "id": "M144",
+    "file": "{skill}/scripts/selfcheck.py",
+    "old": "set(map(str, keep)) & set(map(str, drop))",
+    "new": "False",
+    "description": "one statement may stand in both keep_when and drop_when",
+    "tests": [
+      "test_rule_lists"
+    ]
+  },
+  {
+    "id": "M145",
+    "file": "{skill}/scripts/catalog.py",
+    "old": "if done.returncode not in (0, 1):  # 0 clean",
+    "new": "if done.returncode not in (0, 1, 2):  # 0 clean",
+    "description": "verify accepts a check script that exits 2, inconclusive, as a pass",
+    "tests": [
+      "test_callers_inconclusive"
+    ]
+  },
+  {
+    "id": "M146",
+    "file": "{skill}/scripts/conventions.py",
+    "old": "**({\"inconclusive\": True} if check_id in unsure else {})",
+    "new": "**{}",
+    "description": "a hit count from an inconclusive detect run is shown as a plain count",
+    "tests": [
+      "test_callers_inconclusive"
+    ]
+  },
+  {
+    "id": "M147",
+    "file": "{skill}/assets/catalog/python/py-err-002/applies.json",
+    "old": "\"(?s)\\\\A(?!.*#).*except(?: (?:Base)?Exception)?:[ ]*\\\\n[ ]*pass\"",
+    "new": "\"(?s).\"",
+    "description": "a keep_when predicate is widened to cover a drop_when example, so the keep statement would swallow the drop",
+    "tests": [
+      "test_list_examples"
+    ]
+  },
+  {
+    "id": "M148",
+    "file": "{skill}/assets/catalog/typescript/fixtures/ts-type-004/applies.json",
+    "old": "\"(?sm)\\\\A(?!.*(?:@generated|vendored)).*^[ ]*//[ ]*@ts-(?:ignore|nocheck)[ ]*$\"",
+    "new": "\"(?s).\"",
+    "description": "the second keep_when predicate of an entry is widened to cover a drop_when example, so that keep statement would swallow the drop",
+    "tests": [
+      "test_list_examples"
+    ]
+  }
+]

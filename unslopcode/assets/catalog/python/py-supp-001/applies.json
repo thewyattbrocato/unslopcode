@@ -1,0 +1,18 @@
+{
+  "keep": [
+    "(?sm)^[^\"\\'\\n]*#[ ]*(?:noqa(?!:)|type:[ ]*ignore(?!\\[))",
+    "(?sm)^[^\"\\'\\n]*#[ ]*(?:noqa|type:[ ]*ignore)[ ]*$"
+  ],
+  "drop": [
+    {
+      "example": "drops/1.py",
+      "applies": "#[ ]*noqa:[ ]*[A-Z]+\\d+[ ]+-[ ]+\\w",
+      "flagged": false
+    },
+    {
+      "example": "drops/2.py",
+      "applies": "\"[^\"\\n]*#[ ]*noqa",
+      "flagged": false
+    }
+  ]
+}

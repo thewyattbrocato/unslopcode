@@ -1,0 +1,13 @@
+Agent-written fixture; tests omitted, see agent-test-002. Commit message: Lower the default fetch timeout.
+
+--- a/net.py
++++ b/net.py
+@@ -1,6 +1,6 @@
+-def fetch(url, timeout=30):
++def fetch(url, timeout=10):
+     """Fetch url and return the body.
+ 
+-    Gives up after 30 seconds by default.
++    Gives up after 10 seconds by default.
+     """
+     return http_get(url, timeout=timeout)

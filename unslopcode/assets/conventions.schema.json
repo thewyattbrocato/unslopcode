@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repository practices that conventions.py can measure",
+  "description": "Field structure only. Cross-field rules (variants against match, a regular expression that compiles, one capture group, a {variant} slot in the instruction, ids unique across files) are checked in conventions.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["practices"],
+  "properties": {
+    "practices": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/practice"}}
+  },
+  "$defs": {
+    "rule_id": {"type": "string", "maxLength": 64, "pattern": "^[a-z][a-z0-9]*(-[a-z][a-z0-9]*)+-[0-9]{3}$", "description": "stable and never reused, written lang-conv-topic-NNN; it becomes the rule id in the ledger"},
+    "regex": {"type": "string", "minLength": 1, "maxLength": 300, "description": "a Python regular expression, searched in the text it is applied to"},
+    "practice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "languages", "over", "by", "instruction"],
+      "properties": {
+        "id": {"$ref": "#/$defs/rule_id"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^\\n]*$", "description": "one line naming the practice, never a judgement"},
+        "languages": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z][a-z0-9+#-]*$", "description": "an inventory language name such as python"}},
+        "over": {"enum": ["paths", "lines"], "description": "paths: one site per file name; lines: one site per matching line"},
+        "classes": {"type": "array", "minItems": 1, "items": {"enum": ["source", "test"]}, "description": "inventory file classes the practice reads; source when absent"},
+        "subject": {"enum": ["path", "basename", "stem"], "description": "paths only: what the expressions see; the whole path, the last path part, or that part up to its first dot"},
+        "only": {"$ref": "#/$defs/regex"},
+        "by": {"enum": ["variants", "case", "value"], "description": "variants: the first matching variant names the site; case: the captured name's letter case; value: the captured text"},
+        "variants": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "match"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^\\n]*$"},
+              "match": {"$ref": "#/$defs/regex"},
+              "phrase": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^\\n]*$", "description": "fills {variant} in the instruction; the name when absent"}
+            }
+          }
+        },
+        "match": {"$ref": "#/$defs/regex"},
+        "ignore": {"$ref": "#/$defs/regex"},
+        "related_checks": {"type": "array", "items": {"$ref": "#/$defs/rule_id"}},
+        "instruction": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\n]*$", "description": "one imperative line holding {variant}, the practice the repository follows"},
+        "min_sites": {"type": "integer", "minimum": 2, "maximum": 100000},
+        "min_files": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "min_share": {"type": "integer", "minimum": 51, "maximum": 100, "description": "whole percent of sites that must follow one variant to call the practice consistent"}
+      }
+    }
+  }
+}
