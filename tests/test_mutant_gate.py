@@ -106,8 +106,8 @@ class MakeTargets(unittest.TestCase):
         self.assertEqual(full[-1:], self.dry_run("mutants"))
 
     def test_a_bare_make_still_runs_the_default_check(self):
-        done = subprocess.run(["make", "-n"], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(done.stdout.splitlines(), self.dry_run("check"))
+        done = subprocess.run(["make", "--no-print-directory", "-n"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual([line for line in done.stdout.splitlines() if not line.startswith("make[")], self.dry_run("check"))
 
     def test_the_help_names_the_three_targets_and_what_each_runs(self):
         done = subprocess.run(["make", "help"], cwd=ROOT, capture_output=True, text=True)
