@@ -66,14 +66,15 @@ def run_one(rid: str, condition: str, task: str, conds: Path, work: Path) -> dic
     env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CODE_SESSION_ID", "CLAUDE_CODE_CHILD_NOTES_DIR", "CLAUDE_PID")}
     env.update(PATH=f"{work.parent}/venv/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
                PYTHONDONTWRITEBYTECODE="1")
-    command = ["claude", "-p", prompt_for(task), "--model", MODEL, "--effort", EFFORT, "--output-format", "stream-json", "--verbose",
+    command = ["claude", "-p", "--model", MODEL, "--effort", EFFORT, "--output-format", "stream-json", "--verbose",
                "--no-session-persistence", "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands",
                "--permission-mode", "bypassPermissions", "--max-budget-usd", BUDGET_USD]
     started = time.time()
     status = "finished"
     with open(run_dir / "transcript.jsonl", "w", encoding="utf-8") as transcript, open(run_dir / "stderr.txt", "w") as errors:
         try:
-            done = subprocess.run(command, cwd=str(repo), env=env, stdout=transcript, stderr=errors, timeout=TIMEOUT_SECONDS)
+            # The prompt goes in on stdin, so the process list shows no test command line for another lane's `pkill -f` to match.
+            done = subprocess.run(command, input=prompt_for(task), text=True, cwd=str(repo), env=env, stdout=transcript, stderr=errors, timeout=TIMEOUT_SECONDS)
             code = done.returncode
         except subprocess.TimeoutExpired:
             code, status = 124, "timeout"
