@@ -201,6 +201,9 @@ read every session, and the one-line import that lets Claude Code see it.
 
 ## What the evidence says
 
+Every number below comes from the recorded run on the [testing page](docs/TESTING.md). To produce a run of your own, use
+`python3 scripts/record_testing.py`; it needs `make`, `git` and Python 3.10 or newer, and takes an hour or more.
+
 What exists:
 
 - **A citation audit.** Every (rule, source) pair in the catalog as it stood at the audit was opened and read once by
