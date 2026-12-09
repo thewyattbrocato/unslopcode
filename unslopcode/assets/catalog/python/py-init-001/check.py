@@ -148,7 +148,10 @@ def check_file(path, options):
         if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES:
             return None
         with open(path, "rb") as handle:
-            return find(ast.parse(handle.read(), filename=path), options)
+            source = handle.read()
+        tree = ast.parse(source, filename=path)
+        # A finding needs an `__init__` method. Non-ASCII source is not skipped: an identifier is normalised (NFKC).
+        return [] if source.isascii() and b"__init__" not in source else find(tree, options)
     except (OSError, SyntaxError, ValueError, RecursionError, MemoryError):
         return None
 

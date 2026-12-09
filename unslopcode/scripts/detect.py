@@ -176,6 +176,7 @@ import re
 import shutil
 import sys
 from collections import Counter
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -638,6 +639,20 @@ def script_run(exe: str, root: str, checks: List[dict], scope: Optional[str], ti
     return found
 
 
+def start_scripts(exe: str, root: str, batches: List[List[dict]], scope: Optional[str], timeout: int) -> Dict[int, Future]:
+    """Start every script check in `batches` at once; the Future of each, by id(batch), gives (found, unchecked)
+    or raises the ToolFailure a sequential script_run would have raised."""
+    pool = ThreadPoolExecutor(max_workers=min(len(batches), os.cpu_count() or 1) or 1)
+
+    def one(batch: List[dict]) -> Tuple[Dict[str, List[Diagnostic]], Dict[str, List[str]]]:
+        missed: Dict[str, List[str]] = {}
+        return script_run(exe, root, batch, scope, timeout, missed), missed
+
+    futures = {id(batch): pool.submit(one, batch) for batch in batches}
+    pool.shutdown(wait=False)
+    return futures
+
+
 def node_run(exe: str, root: str, checks: List[dict], scope: Optional[str], timeout: int,
              unchecked: Optional[Dict[str, List[str]]] = None) -> Dict[str, List[Diagnostic]]:
     return script_run(exe, root, checks, scope, timeout, unchecked, node=True)
@@ -689,11 +704,19 @@ def detect(root: str, checks: List[dict], scope: Optional[str] = None, timeout: 
     for tool, exe in executables.items():
         group = [check for check in checks if check["tool"] == tool]
         queue = [[check] for check in group] if tool in ("ast-grep", "script", "node") else [group]
+        # Script checks read the tree and nothing else, and each runs in its own process, so they run side by side;
+        # their results are taken in check order, so the report is the one a sequential run makes.
+        ahead = start_scripts(exe, root, queue, scope, timeout) if tool == "script" else {}
         while queue:
             batch = queue.pop(0)
             try:
                 extra = ({"unchecked": unchecked} if tool in ("script", "node") else
                          {"unparsed": unparsed_raw, "tracked": tracked} if tool == "vulture" else {"unparsed": unparsed_raw})
+                if id(batch) in ahead:
+                    done, missed = ahead[id(batch)].result()
+                    found.update(done)
+                    unchecked.update(missed)
+                    continue
                 found.update(RUNNERS[tool](exe, root, batch, scope, timeout, **extra))
             except ToolFailure as error:
                 if tool == "ruff" and len(batch) > 1 and error.code is not None:
