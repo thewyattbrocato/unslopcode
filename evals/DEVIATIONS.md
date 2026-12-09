@@ -24,3 +24,11 @@
    run id, and the failed attempts were kept out of scoring. Two task-1 replicates ended with exit 143 and are scored as they stood.
 7. **`evals/` is a public-file path for the name-literal lint** (`rename.PUBLIC_FILES`), so the tasks and pre-registration may say
    what the project is called.
+
+## Known limitations of the harness as run
+
+- The blinding scrub replaced the substrings `work` and `snapshot` with a placeholder in the patch and commit message shown to the
+  judge. That also alters words such as `network`, and the hash pattern can over-match. This adds noise to the judge scores (40 of
+  100 points) and was not corrected after the runs, so the recorded scorecard still matches the code that produced it.
+- The leak audit counts a file as opened when its name appears in a reader-style shell command, so the "opened" counts are an
+  upper bound.

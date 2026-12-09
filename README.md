@@ -215,7 +215,7 @@ What exists:
   every planted change is defined in `scripts/mutants.json`.
 - **A detector count.** On two public repositories the detector reported the same number of findings as running
   each tool directly. The reports were not reviewed for false positives
-  (the counting command is `tests/proof_detector.py`).
+  No recorded counts are kept; run `tests/proof_detector.py` to reproduce.
 
 What does not exist:
 
