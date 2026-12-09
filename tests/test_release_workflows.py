@@ -83,6 +83,7 @@ ALLOWED_COMMANDS: List[List[str]] = [
     ["gh", "release", "create"],           # the release, from the archive and the checksum
     ["python3", "scripts/scan_pull_request.py"],  # the guard's scan job
     ["python3", "scripts/check_signoff.py"],      # the guard's sign-off job
+    ["python3", "scripts/check_trailers.py"],     # the guard's agent-label step
 ]
 
 

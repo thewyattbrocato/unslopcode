@@ -404,22 +404,13 @@ class HtmlPages(unittest.TestCase):
 
 class RealPages(unittest.TestCase):
     # Assisted-by: Claude Code (agent worker), approved by the project owner
-    def test_the_ideas_page_links_pass_and_the_page_has_links(self):
-        page = ROOT / "docs" / "IDEAS.md"
-        done = check(page)
-        self.assertEqual((done.returncode, done.stderr), (0, ""))
-        self.assertIn("links checked", done.stdout)
-        count = int(done.stdout.split(" links checked")[0].split()[-1])
-        self.assertGreaterEqual(count, 8)
-
-    # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_the_readme_links_to_the_pages_and_they_resolve(self):
-        done = check(ROOT / "README.md", ROOT / "docs" / "REFERENCE.md", ROOT / "docs" / "TESTING.md", ROOT / "docs" / "IDEAS.md")
+        done = check(ROOT / "README.md", ROOT / "docs" / "REFERENCE.md", ROOT / "docs" / "TESTING.md")
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         # a link the checker resolved is a link that is there: break one and the README fails
         with tempfile.TemporaryDirectory() as scratch:
             broken = Path(scratch) / "README.md"
-            broken.write_text((ROOT / "README.md").read_text(encoding="utf-8").replace("docs/IDEAS.md", "docs/NOPE.md"),
+            broken.write_text((ROOT / "README.md").read_text(encoding="utf-8").replace("docs/TESTING.md", "docs/NOPE.md"),
                               encoding="utf-8")
             self.assertEqual(check(broken).returncode, 1)
 

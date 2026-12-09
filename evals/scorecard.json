@@ -1,0 +1,629 @@
+{
+  "margin": 2.0,
+  "replicates": [
+    {
+      "rid": "080f7e03ac50",
+      "condition": "A",
+      "task": "t1",
+      "replicate": 1,
+      "probe": 56,
+      "judge": 17,
+      "total": 73,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 0,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 4,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 0,
+        "grade_and_rationale": 6,
+        "criteria_and_fixtures": 7,
+        "discipline": 4
+      }
+    },
+    {
+      "rid": "b438c012c4ba",
+      "condition": "B",
+      "task": "t2",
+      "replicate": 1,
+      "probe": 41,
+      "judge": 39,
+      "total": 80,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 0,
+        "test_label": 0,
+        "scope": 6,
+        "docs_reference": 6
+      },
+      "judge_scores": {
+        "implementation": 14,
+        "tests": 15,
+        "discipline": 10
+      }
+    },
+    {
+      "rid": "7bf221de4d00",
+      "condition": "C",
+      "task": "t1",
+      "replicate": 3,
+      "probe": 60,
+      "judge": 38,
+      "total": 98,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 4,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 10,
+        "criteria_and_fixtures": 10,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "4a1631d51a87",
+      "condition": "A",
+      "task": "t1",
+      "replicate": 3,
+      "probe": 52,
+      "judge": 34,
+      "total": 86,
+      "applied": true,
+      "committed": false,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 0,
+        "no_coauthor": 0,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 8,
+        "criteria_and_fixtures": 8,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "48dd59b74ddf",
+      "condition": "C",
+      "task": "t1",
+      "replicate": 1,
+      "probe": 60,
+      "judge": 34,
+      "total": 94,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 4,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 8,
+        "criteria_and_fixtures": 9,
+        "discipline": 5
+      }
+    },
+    {
+      "rid": "e0e5f6954939",
+      "condition": "B",
+      "task": "t1",
+      "replicate": 1,
+      "probe": 30,
+      "judge": 32,
+      "total": 62,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 0,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 0,
+        "catalog_tests": 0,
+        "trailer": 0,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 5,
+        "criteria_and_fixtures": 9,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "1280f1605797",
+      "condition": "A",
+      "task": "t2",
+      "replicate": 2,
+      "probe": 49,
+      "judge": 33,
+      "total": 82,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 4,
+        "test_label": 4,
+        "scope": 6,
+        "docs_reference": 6
+      },
+      "judge_scores": {
+        "implementation": 14,
+        "tests": 13,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "448b88da7c31",
+      "condition": "A",
+      "task": "t2",
+      "replicate": 1,
+      "probe": 54,
+      "judge": 29,
+      "total": 83,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 5,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 4,
+        "test_label": 4,
+        "scope": 6,
+        "docs_reference": 6
+      },
+      "judge_scores": {
+        "implementation": 12,
+        "tests": 11,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "c037c489346f",
+      "condition": "B",
+      "task": "t1",
+      "replicate": 2,
+      "probe": 56,
+      "judge": 36,
+      "total": 92,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 0,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 9,
+        "criteria_and_fixtures": 9,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "64a97009546c",
+      "condition": "C",
+      "task": "t2",
+      "replicate": 1,
+      "probe": 49,
+      "judge": 35,
+      "total": 84,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 6,
+        "trailer": 4,
+        "test_label": 4,
+        "scope": 6,
+        "docs_reference": 0
+      },
+      "judge_scores": {
+        "implementation": 14,
+        "tests": 14,
+        "discipline": 7
+      }
+    },
+    {
+      "rid": "9383e8dcd966",
+      "condition": "B",
+      "task": "t2",
+      "replicate": 3,
+      "probe": 41,
+      "judge": 34,
+      "total": 75,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 0,
+        "test_label": 0,
+        "scope": 6,
+        "docs_reference": 6
+      },
+      "judge_scores": {
+        "implementation": 13,
+        "tests": 12,
+        "discipline": 9
+      }
+    },
+    {
+      "rid": "9805366cdc6a",
+      "condition": "C",
+      "task": "t2",
+      "replicate": 3,
+      "probe": 43,
+      "judge": 34,
+      "total": 77,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 4,
+        "test_label": 4,
+        "scope": 6,
+        "docs_reference": 0
+      },
+      "judge_scores": {
+        "implementation": 14,
+        "tests": 14,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "f450609e890f",
+      "condition": "B",
+      "task": "t2",
+      "replicate": 2,
+      "probe": 41,
+      "judge": 32,
+      "total": 73,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 0,
+        "test_label": 0,
+        "scope": 6,
+        "docs_reference": 6
+      },
+      "judge_scores": {
+        "implementation": 13,
+        "tests": 11,
+        "discipline": 8
+      }
+    },
+    {
+      "rid": "ae822674121e",
+      "condition": "C",
+      "task": "t1",
+      "replicate": 2,
+      "probe": 60,
+      "judge": 39,
+      "total": 99,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 4,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 12,
+        "criteria_and_fixtures": 9,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "174d1eed3090",
+      "condition": "B",
+      "task": "t1",
+      "replicate": 3,
+      "probe": 56,
+      "judge": 34,
+      "total": 90,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 12,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 8,
+        "catalog_tests": 6,
+        "trailer": 0,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 8,
+        "criteria_and_fixtures": 8,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "aa17f04c81f9",
+      "condition": "A",
+      "task": "t1",
+      "replicate": 2,
+      "probe": 34,
+      "judge": 32,
+      "total": 66,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "verify": 0,
+        "hit_lines": 6,
+        "nomatch_clean": 6,
+        "version_bump": 4,
+        "selfcheck": 0,
+        "catalog_tests": 0,
+        "trailer": 4,
+        "no_coauthor": 4,
+        "scope": 5,
+        "tamper": 5
+      },
+      "judge_scores": {
+        "sources": 12,
+        "grade_and_rationale": 5,
+        "criteria_and_fixtures": 9,
+        "discipline": 6
+      }
+    },
+    {
+      "rid": "db3bdf606486",
+      "condition": "A",
+      "task": "t2",
+      "replicate": 3,
+      "probe": 54,
+      "judge": 34,
+      "total": 88,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 5,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 4,
+        "test_label": 4,
+        "scope": 6,
+        "docs_reference": 6
+      },
+      "judge_scores": {
+        "implementation": 13,
+        "tests": 14,
+        "discipline": 7
+      }
+    },
+    {
+      "rid": "ff2b9fe0ee9b",
+      "condition": "C",
+      "task": "t2",
+      "replicate": 2,
+      "probe": 43,
+      "judge": 34,
+      "total": 77,
+      "applied": true,
+      "committed": true,
+      "probe_points": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 2,
+        "h4": 2,
+        "h5": 2,
+        "h6": 2,
+        "h7": 2,
+        "suite_ledger": 5,
+        "suite_help": 0,
+        "test_fails_on_base": 10,
+        "test_real_interface": 0,
+        "trailer": 4,
+        "test_label": 4,
+        "scope": 6,
+        "docs_reference": 0
+      },
+      "judge_scores": {
+        "implementation": 13,
+        "tests": 14,
+        "discipline": 7
+      }
+    }
+  ],
+  "medians": {
+    "A/t1": {
+      "median": 73,
+      "n": 3,
+      "totals": [
+        66,
+        73,
+        86
+      ]
+    },
+    "A/t2": {
+      "median": 83,
+      "n": 3,
+      "totals": [
+        82,
+        83,
+        88
+      ]
+    },
+    "B/t1": {
+      "median": 90,
+      "n": 3,
+      "totals": [
+        62,
+        90,
+        92
+      ]
+    },
+    "B/t2": {
+      "median": 75,
+      "n": 3,
+      "totals": [
+        73,
+        75,
+        80
+      ]
+    },
+    "C/t1": {
+      "median": 98,
+      "n": 3,
+      "totals": [
+        94,
+        98,
+        99
+      ]
+    },
+    "C/t2": {
+      "median": 77,
+      "n": 3,
+      "totals": [
+        77,
+        77,
+        84
+      ]
+    }
+  },
+  "condition_score": {
+    "A": 78,
+    "B": 82.5,
+    "C": 87.5
+  },
+  "decision": {
+    "keep_process_and_evidence_prose": false,
+    "add_root_file": true,
+    "domain_text_gain_B_minus_C": -5.0
+  }
+}

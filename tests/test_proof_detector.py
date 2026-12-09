@@ -1,4 +1,4 @@
-"""tests/proof_detector.py, the command docs/detector-proof.md tells a reader to run, on throwaway repositories.
+"""tests/proof_detector.py, the detector-count command, on throwaway repositories.
 
 The proof compares what detect.py reports with a direct run of each tool. It once knew only ruff, eslint and ast-grep, so a
 vulture entry (no rule file) crashed it with a TypeError and a Node check script (.mjs) was handed to ast-grep. These run the

@@ -217,8 +217,8 @@ What exists:
   [testing page](docs/TESTING.md) lists the planted changes of its last recorded run, including the ones no test caught;
   every planted change is defined in `scripts/mutants.json`.
 - **A detector count.** On two public repositories the detector reported the same number of findings as running
-  each tool directly. The reports were not reviewed for false positives
-  ([details](docs/detector-proof.md)).
+  each tool directly. The reports were not reviewed for false positives.
+  No recorded counts are kept; run `tests/proof_detector.py` to reproduce.
 
 What does not exist:
 
@@ -237,7 +237,6 @@ What does not exist:
 - [Reference](docs/REFERENCE.md): every script, check and file format.
 - [Vision](VISION.md): what is taken, what is refused, and why.
 - [Testing](docs/TESTING.md): what is tested, how to reproduce it, and what is not proven.
-- [Ideas](docs/IDEAS.md): the thinking behind the approach, with public sources.
 - [Brand](docs/BRAND.md): the mark, palette and type.
 - [Contributing](CONTRIBUTING.md): sign-off, labelling agent-written work, tests that can fail.
 

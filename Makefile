@@ -47,7 +47,7 @@ testing-page:
 	python3 scripts/gen_testing.py
 
 links:
-	python3 scripts/check_links.py README.md docs/REFERENCE.md docs/BRAND.md docs/IDEAS.md docs/TESTING.md site/index.html
+	python3 scripts/check_links.py README.md docs/REFERENCE.md docs/BRAND.md docs/TESTING.md site/index.html
 
 # Rebuild site/ from README.md and the brand files. Run it after any README edit; `make check` fails if you forgot.
 site:
