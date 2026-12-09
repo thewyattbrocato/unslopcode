@@ -46,7 +46,10 @@ class Labels(ScratchCase):
     def test_a_co_author_trailer_for_an_agent_fails_and_one_for_a_person_passes(self):
         for trailer, verdict in (("Co-authored-by: Claude <noreply@anthropic.example>", 1),
                                  ("Co-authored-by: copilot-swe-agent[bot] <bot@example.test>", 1),
-                                 ("Co-authored-by: Dana Dev <dana@example.test>", 0)):
+                                 ("Co-authored-by: Dana Dev <dana@example.test>", 0),
+                                 ("Co-authored-by: Devin Smith <devin@corp.example>", 0),
+                                 ("Co-authored-by: Ai Tran <ai@x.example>", 0),
+                                 ("Co-authored-by: Sam Lee <sam@ai.example>", 0)):
             with self.subTest(trailer=trailer):
                 pull = self.pull(f"pr-{verdict}-{abs(hash(trailer)) % 1000}")
                 pull.commit(f"a change\n\n{trailer}")

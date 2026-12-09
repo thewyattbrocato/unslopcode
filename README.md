@@ -214,7 +214,7 @@ What exists:
   [testing page](docs/TESTING.md) lists the planted changes of its last recorded run, including the ones no test caught;
   every planted change is defined in `scripts/mutants.json`.
 - **A detector count.** On two public repositories the detector reported the same number of findings as running
-  each tool directly. The reports were not reviewed for false positives
+  each tool directly. The reports were not reviewed for false positives.
   No recorded counts are kept; run `tests/proof_detector.py` to reproduce.
 
 What does not exist:

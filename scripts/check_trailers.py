@@ -7,7 +7,7 @@
 This is CONTRIBUTING.md's labelling rule as a command, so the prose does not have to be remembered. For the commits on HEAD that
 are not on BASE (merge commits left out) it fails a commit when
 - a line starting `Assisted-by:` is not `Assisted-by: <tool name>, approved by <approver>`, or
-- a `Co-authored-by:` trailer names a coding agent or a bot (an agent gets the `Assisted-by` trailer instead).
+- a `Co-authored-by:` trailer is a bot identity (a `[bot]` name, or an agent's name on a noreply address; an agent gets the `Assisted-by` trailer instead).
 It fails a file under tests/ when a line the pull request adds there starts `# Assisted-by:` and is not
 `# Assisted-by: <tool name>, approved by <approver>`.
 
@@ -29,8 +29,17 @@ from guard_git import GuardError, resolve_commit, run_git
 
 LABEL = re.compile(r"^Assisted-by: [^,\n]+, approved by \S[^\n]*$")
 COMMENT_LABEL = re.compile(r"^# Assisted-by: [^,\n]+, approved by \S[^\n]*$")
-AGENT_WORDS = re.compile(r"claude|anthropic|copilot|codex|openai|chatgpt|gpt-?\d|gemini|cursor|devin|aider|\[bot\]|\bbot\b|\bagent\b|\bai\b",
-                         re.IGNORECASE)
+AGENT_NAMES = {"claude", "copilot", "codex", "chatgpt", "gemini", "devin"}
+TRAILER_IDENTITY = re.compile(r"^co-authored-by:\s*(?P<name>[^<]*?)\s*(?:<(?P<address>[^>]*)>)?\s*$", re.IGNORECASE)
+
+
+def names_an_agent(line: str) -> bool:
+    found = TRAILER_IDENTITY.match(line)
+    name, address = (found.group("name"), found.group("address") or "") if found else ("", "")
+    if "[bot]" in line.lower() or "copilot-swe-agent" in line.lower():
+        return True
+    local = address.split("@", 1)[0].lower()
+    return local in ("noreply", "no-reply") and any(word in AGENT_NAMES for word in re.findall(r"[a-z]+", name.lower()))
 
 
 def message_problems(message: str) -> List[str]:
@@ -38,7 +47,7 @@ def message_problems(message: str) -> List[str]:
     for line in message.splitlines():
         if line.lower().startswith("assisted-by:") and not LABEL.match(line):
             problems.append("an Assisted-by trailer is not `Assisted-by: <tool name>, approved by <approver>`")
-        if line.lower().startswith("co-authored-by:") and AGENT_WORDS.search(line):
+        if line.lower().startswith("co-authored-by:") and names_an_agent(line):
             problems.append("a Co-authored-by trailer names a coding agent; use the Assisted-by trailer")
     return problems
 
