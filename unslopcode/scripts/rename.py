@@ -31,10 +31,12 @@ TARGETS = (
 
 # The public pages: the landing page, the brand pages and the brand images, which have to say the product's name,
 # the one-page site built from them, and the release scan's allowlist, which names a fixture path inside the skill folder
-# (a path relative to the repository root, as a glob). The name may appear anywhere in them, each use is rewritten
+# (a path relative to the repository root, as a glob), and the recorded evaluation under evals/, whose tasks and
+# frozen pre-registration say what the product is called. The name may appear anywhere in them, each use is rewritten
 # here, and selfcheck.py tolerates the current name in them and nowhere else outside TARGETS.
 PUBLIC_FILES = ("README.md", "docs/BRAND.md", "release/scan-allowlist.txt", "assets/*.svg",
-                "assets/brand/*.svg", "site/*.html", "site/*.txt", "site/*.xml", "site/assets/*.svg")
+                "assets/brand/*.svg", "site/*.html", "site/*.txt", "site/*.xml", "site/assets/*.svg",
+                "evals/*", "evals/*/*", "evals/*/*/*")
 
 
 def is_public(relative: Path) -> bool:

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from helpers import TempTree
 
-PAGES = ("TESTING.md", "IDEAS.md")
+PAGES = ("TESTING.md",)
 TWELVE = " ".join(["word"] * 12)
 THIRTEEN = " ".join(["word"] * 13)
 
@@ -48,7 +48,7 @@ class PublicPages(TempTree):
 
     # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_a_block_quote_over_the_limit_is_caught(self):
-        self.plant("IDEAS.md", "\n> " + THIRTEEN + "\n")
+        self.plant("TESTING.md", "\n> " + THIRTEEN + "\n")
         done = self.selfcheck()
         self.assertEqual(done.returncode, 1)
         self.assertIn("block quote", done.stderr)
@@ -83,7 +83,7 @@ class PublicPages(TempTree):
     # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_the_product_name_may_not_appear_in_the_pages(self):
         from helpers import SKILL
-        self.plant("IDEAS.md", f"\nUse {SKILL.name} for this.\n")
+        self.plant("TESTING.md", f"\nUse {SKILL.name} for this.\n")
         done = self.selfcheck()
         self.assertEqual(done.returncode, 1)
-        self.assertIn("docs/IDEAS.md", done.stderr)
+        self.assertIn("docs/TESTING.md", done.stderr)

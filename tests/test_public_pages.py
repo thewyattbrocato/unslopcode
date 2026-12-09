@@ -63,7 +63,8 @@ class WhereTheNameMayAppear(TempTree):
 
     def test_the_list_of_public_files_is_what_is_documented(self):
         self.assertEqual(set(PUBLIC_FILES), {"README.md", "docs/BRAND.md", "release/scan-allowlist.txt", "assets/*.svg",
-                                           "assets/brand/*.svg", "site/*.html", "site/*.txt", "site/*.xml", "site/assets/*.svg"})
+                                           "assets/brand/*.svg", "site/*.html", "site/*.txt", "site/*.xml", "site/assets/*.svg",
+                                           "evals/*", "evals/*/*", "evals/*/*/*"})
         self.assertFalse(is_public(Path("docs/REFERENCE.md")))
 
 

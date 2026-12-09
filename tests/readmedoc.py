@@ -7,7 +7,7 @@ from pathlib import Path
 from helpers import ROOT
 
 README = ROOT / "README.md"
-PAGES = ("README.md", "docs/REFERENCE.md", "docs/BRAND.md", "docs/IDEAS.md", "docs/TESTING.md")
+PAGES = ("README.md", "docs/REFERENCE.md", "docs/BRAND.md", "docs/TESTING.md")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 

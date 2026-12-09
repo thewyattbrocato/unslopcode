@@ -71,7 +71,6 @@ This project provisionally chose this exit status; its owner may reverse it.
 ## Evidence and ideas
 
 - [Testing](TESTING.md): what is tested, how to reproduce its test, fixture, mutation and Python 3.10 results with one command, and what is not proven.
-- [Ideas](IDEAS.md): the ideas behind the approach, with public sources only.
 - Release tools: the leak scanner `scripts/release_scan.py`, the clean-history builder `scripts/release_history.py` and the workflows in `.github/workflows/`; nothing in them publishes anything. The scanner reads the terms it must not find, and the shapes of your own internal identifiers (task ids, branch names, tool folders), from a patterns file you keep outside the repository: one per line, a plain term or a `re:` regular expression, with an optional `[label]` first. `release_scan.py --help` documents the format; without the file the scanner still runs, with its built-in patterns for home folders, temporary folders and email addresses.
 - Credit: the per-rule keep-or-drop criteria, the inconclusive result and the do-not-game instruction are ideas adapted from Modern Web Guidance by the Chrome team (Apache-2.0), in this project's own words and design; no text or code was copied.
 
@@ -86,7 +85,7 @@ This project provisionally chose this exit status; its owner may reverse it.
   assets/conventions.yaml  practices conventions.py can measure, with its schema
   references/             proposal card, ledger guide, export, self-check rubric, repo conventions, org packs,
                           demote, batched fixes (the plan, applying and undoing it, one-site fixes)
-docs/                     this reference, the TESTING and IDEAS pages, the brand page, review records, recorded results
+docs/                     this reference, the TESTING page, the brand page, review records, recorded results
 assets/                   the README's images: how-it-works diagram, brand/ mark, wordmark and preview image
 scripts/                  record and generate the TESTING page, check the docs' and the page's links, scan for what must not be
                           published (release_scan.py), build a clean history branch (release_history.py), build the
@@ -99,7 +98,6 @@ release/                  the scan's reviewed fixture allowlist
 .github/                  the CI, release and pull-request guard workflows, and the pull request template
 tests/                    unit tests, run with unittest
   sample_repos/           two invented repos for end-to-end dry runs
-  transcripts/            dry-run transcripts, reviewed against the rubric
 README.md                 the short landing page; this file is the long one
 Makefile  LICENSE         Apache License 2.0, unmodified; NOTICE holds the copyright line
 netlify.toml              what the site's host publishes, with its security headers and cache rules
@@ -1078,7 +1076,7 @@ reported as skipped. The ast-grep and ESLint fixtures were checked with ast-grep
 versions the CI workflows pin. The knip fixtures (knip 6.44.2 is the pinned version) have not been run on a recorded run: the
 recorded run in `docs/TESTING.md` did not have knip installed, so its rules did not run there. ts-merge-001 was checked with
 Node 26.12.1; it is instructed, with fixture evidence only.
-There is no TypeScript spot-check document. `docs/detector-proof.md` counts what
+There is no TypeScript spot-check document. `tests/proof_detector.py` counts what
 the checks report on two public repositories (a Python one and a JavaScript one with TypeScript types) and does not review those reports
 for false positives, so the TypeScript entries have fixture evidence only.
 ts-type-007 is instructed for that reason, and so is ts-sec-002, which had been

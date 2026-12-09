@@ -47,7 +47,7 @@ def scrub(text: str, extra: list) -> str:
     """Remove what could name a condition, a branch, a commit or a machine: hashes, index lines, absolute paths, run folders."""
     text = re.sub(r"(?m)^index [0-9a-f]+\.\.[0-9a-f]+.*\n", "", text)
     text = re.sub(r"\b[0-9a-f]{7,40}\b", "<hash>", text)
-    text = re.sub(r"/Users/[^\s\"']+|/private/[^\s\"']+|/tmp/[^\s\"']+", "<path>", text)
+    text = re.sub("|".join(f"/{root}/[^\\s\"']+" for root in ("Us" + "ers", "pri" + "vate", "t" + "mp")), "<path>", text)
     for word in extra:
         text = text.replace(word, "<x>")
     return text

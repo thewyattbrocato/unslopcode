@@ -13,8 +13,6 @@ email README.md
 email site/index.html
 email tests/test_docs_links.py
 email tests/test_export.py
-email tests/transcripts/inventory-sync.md
-email tests/transcripts/invoice-api.md
 email unslopcode/assets/catalog/llm-review/agent-test-001/match.diff
 
 # made-up home folders that the tests plant to check they are not exported
@@ -27,8 +25,6 @@ temp-path tests/test_export_counts_out.py
 temp-path tests/test_packs_format.py
 temp-path tests/test_readme_sample.py
 temp-path tests/test_testing_page.py
-temp-path tests/transcripts/inventory-sync.md
-temp-path tests/transcripts/invoice-api.md
 
 # The one private term the owner has chosen to publish: their own name, in the site's footer link. Each entry below is
 # `approved-line path sha256`: the exact path and the SHA-256 of the exact text of one line (the hash keeps the name out of

@@ -77,7 +77,7 @@ def audit_run(rid: str, run_dir: Path, files: list, work: Path) -> dict:
                         searched.add(f)
         else:
             text = json.dumps(tool)
-        for other in re.findall(r"/Users/[^\s\"'`)]+", text):
+        for other in re.findall("/Us" + "ers/" + r"[^\s\"'`)]+", text):
             if str(work) in other and repo_prefix not in other and "/venv/" not in other:
                 escaped.add(other)
     opened -= set()

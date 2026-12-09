@@ -117,11 +117,9 @@ class Anchors(unittest.TestCase):
                     checked += 1
         self.assertGreaterEqual(checked, 20)
 
-    def test_the_readme_nav_and_the_ideas_page_reach_the_reference_sections(self):
+    def test_the_readme_nav_reaches_the_reference_sections(self):
         readme = {fragment for target, fragment in fragments_in(ROOT / "README.md") if target.name == "README.md"}
         self.assertLessEqual({"install", "how-it-works", "sample-output", "what-the-evidence-says"}, readme)
-        ideas = {fragment for target, fragment in fragments_in(ROOT / "docs" / "IDEAS.md") if target.name == "REFERENCE.md"}
-        self.assertIn("conventions", ideas)
 
     def test_the_reference_contents_list_every_section_once_with_a_working_anchor(self):
         reference = ROOT / "docs" / "REFERENCE.md"
