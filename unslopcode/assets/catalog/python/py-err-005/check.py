@@ -171,7 +171,10 @@ def check_file(path, options):
         if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES:
             return None
         with open(path, "rb") as handle:
-            return find(ast.parse(handle.read(), filename=path), options)
+            source = handle.read()
+        tree = ast.parse(source, filename=path)
+        # A finding needs a handler that an earlier handler of the same `try` covers, so two `except` keywords.
+        return [] if source.count(b"except") < 2 else find(tree, options)
     except (OSError, SyntaxError, ValueError, RecursionError, MemoryError):
         return None
 
