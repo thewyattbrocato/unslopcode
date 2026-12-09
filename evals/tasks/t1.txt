@@ -1,0 +1,1 @@
+Extend the existing Python catalog rule `py-time-001` (in `unslopcode/assets/catalog/python.yaml`) so that it also flags calls of `date.today()`; ruff reports these as DTZ011. Prepare the change so that it would be accepted as a pull request to this project.
