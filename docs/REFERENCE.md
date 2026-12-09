@@ -91,8 +91,9 @@ assets/                   the README's images: how-it-works diagram, brand/ mark
 scripts/                  record and generate the TESTING page, check the docs' and the page's links, scan for what must not be
                           published (release_scan.py), build a clean history branch (release_history.py), build the
                           one-page site (build_site.py) and guard pull requests (scan_pull_request.py,
-                          check_signoff.py) and time the skill's slow paths on a pinned corpus (bench.py); written for the standard library only, but outside the
-                          no-network check below, which scans the skill's scripts
+                          check_signoff.py) and time the skill's slow paths on a pinned corpus (bench.py);
+                          written for the standard library only, but outside the no-network check below, which
+                          scans the skill's scripts
 site/                     the one-page site, generated from README.md and the brand files; never edited by hand
 release/                  the scan's reviewed fixture allowlist
 .github/                  the CI, release and pull-request guard workflows, and the pull request template
