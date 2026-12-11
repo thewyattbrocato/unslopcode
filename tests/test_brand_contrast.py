@@ -8,13 +8,14 @@ checked against this implementation and not against themselves. The SVG side is 
 # Assisted-by: Claude Code (agent worker), approved by the project owner
 from __future__ import annotations
 
+import json
 import re
 import tempfile
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from helpers import ROOT
+from helpers import ROOT, needs_docs
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
 AA_TEXT = 4.5
@@ -40,7 +41,20 @@ def brand_page() -> str:
     return (ROOT / "docs" / "BRAND.md").read_text(encoding="utf-8")
 
 
+PALETTE_FILE = ROOT / "assets" / "brand" / "palette.json"
+
+
 def palette() -> dict:
+    """Name -> upper-case hex, from assets/brand/palette.json."""
+    return json.loads(PALETTE_FILE.read_text(encoding="utf-8"))["palette"]
+
+
+def documented_pairs() -> list:
+    """(use, foreground name, foreground hex, background name, background hex, ratio) from assets/brand/palette.json."""
+    return [tuple(pair) for pair in json.loads(PALETTE_FILE.read_text(encoding="utf-8"))["contrast"]]
+
+
+def page_palette() -> dict:
     """Name -> upper-case hex, from the palette table of docs/BRAND.md."""
     section = brand_page().split("## Palette", 1)[1].split("###", 1)[0]
     found = {}
@@ -51,8 +65,8 @@ def palette() -> dict:
     return found
 
 
-def documented_pairs() -> list:
-    """(use, foreground name, foreground hex, background name, background hex, ratio) from the contrast table."""
+def page_pairs() -> list:
+    """(use, foreground name, foreground hex, background name, background hex, ratio) from the contrast table of docs/BRAND.md."""
     section = brand_page().split("### Contrast", 1)[1].split("\n## ", 1)[0]
     pair = re.compile(r"^\|\s*(.+?)\s*\|\s*([A-Za-z ]+?)\s+(#[0-9A-Fa-f]{6})\s*\|\s*([A-Za-z ]+?)\s+(#[0-9A-Fa-f]{6})\s*\|\s*(\d+\.\d):1\s*\|$")
     return [(m[1], m[2].lower(), m[3].upper(), m[4].lower(), m[5].upper(), float(m[6]))
@@ -179,6 +193,17 @@ class ThePaletteOfTheBrandPage(unittest.TestCase):
         self.assertAlmostEqual(ratio("#000000", "#FFFFFF"), 21.0, places=6)
         self.assertAlmostEqual(ratio("#767676", "#FFFFFF"), 4.54, places=2)  # the usual AA grey on white
         self.assertLess(ratio("#777777", "#FFFFFF"), ratio("#767676", "#FFFFFF"))
+
+
+@needs_docs("docs/BRAND.md")
+class TheBrandPagePrintsThePaletteFile(unittest.TestCase):
+    # Assisted-by: Claude Code (agent worker), approved by the project owner
+    def test_the_palette_table_is_the_palette_file(self):
+        self.assertEqual(page_palette(), palette())
+
+    # Assisted-by: Claude Code (agent worker), approved by the project owner
+    def test_the_contrast_table_is_the_palette_file(self):
+        self.assertEqual(page_pairs(), documented_pairs())
 
 
 class TheFillsOfTheSvgFiles(unittest.TestCase):

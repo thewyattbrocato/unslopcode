@@ -1,0 +1,20 @@
+{
+ "spot_checked": [
+  "py-args-001",
+  "py-cplx-001",
+  "py-cplx-002",
+  "py-cplx-003",
+  "py-dead-001",
+  "py-dead-002",
+  "py-debug-001",
+  "py-debug-002",
+  "py-err-001",
+  "py-err-002",
+  "py-err-003",
+  "py-err-004",
+  "py-err-005",
+  "py-init-001",
+  "py-sql-001",
+  "py-test-001"
+ ]
+}

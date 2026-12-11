@@ -53,7 +53,7 @@ def shards_wanted(args: list):
                 del args[at]
             where = "--shards"
             break
-    if given == "":
+    if given == "" and where == SHARDS_ENV:
         return 1
     if not given.isascii() or not given.isdigit() or int(given) < 1:
         return f"run_suite: the number of shards must be a whole number of 1 or more; {where} was {given!r}"

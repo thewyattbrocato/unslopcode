@@ -1,0 +1,128 @@
+{
+ "palette": {
+  "ink": "#14212B",
+  "paper": "#FAFAF7",
+  "card": "#FFFFFF",
+  "night": "#1C2B36",
+  "slate": "#52606D",
+  "mist": "#A9B8C4",
+  "teal": "#0F766E",
+  "mint": "#5EEAD4",
+  "line": "#D3DAE0",
+  "night line": "#3A4C59"
+ },
+ "contrast": [
+  [
+   "Body text, light",
+   "ink",
+   "#14212B",
+   "paper",
+   "#FAFAF7",
+   15.7
+  ],
+  [
+   "Body text on a card, light",
+   "ink",
+   "#14212B",
+   "card",
+   "#FFFFFF",
+   16.4
+  ],
+  [
+   "Secondary text, light",
+   "slate",
+   "#52606D",
+   "paper",
+   "#FAFAF7",
+   6.2
+  ],
+  [
+   "Secondary text on a card, light",
+   "slate",
+   "#52606D",
+   "card",
+   "#FFFFFF",
+   6.5
+  ],
+  [
+   "Accent text, light",
+   "teal",
+   "#0F766E",
+   "paper",
+   "#FAFAF7",
+   5.2
+  ],
+  [
+   "Accent text on a card, light",
+   "teal",
+   "#0F766E",
+   "card",
+   "#FFFFFF",
+   5.5
+  ],
+  [
+   "Number on a badge, light",
+   "paper",
+   "#FAFAF7",
+   "teal",
+   "#0F766E",
+   5.2
+  ],
+  [
+   "Body text, dark",
+   "paper",
+   "#FAFAF7",
+   "ink",
+   "#14212B",
+   15.7
+  ],
+  [
+   "Body text on a card, dark",
+   "paper",
+   "#FAFAF7",
+   "night",
+   "#1C2B36",
+   13.9
+  ],
+  [
+   "Secondary text, dark",
+   "mist",
+   "#A9B8C4",
+   "ink",
+   "#14212B",
+   8.1
+  ],
+  [
+   "Secondary text on a card, dark",
+   "mist",
+   "#A9B8C4",
+   "night",
+   "#1C2B36",
+   7.1
+  ],
+  [
+   "Accent text, dark",
+   "mint",
+   "#5EEAD4",
+   "ink",
+   "#14212B",
+   11.1
+  ],
+  [
+   "Accent text on a card, dark",
+   "mint",
+   "#5EEAD4",
+   "night",
+   "#1C2B36",
+   9.8
+  ],
+  [
+   "Number on a badge, dark",
+   "ink",
+   "#14212B",
+   "mint",
+   "#5EEAD4",
+   11.1
+  ]
+ ]
+}

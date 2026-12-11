@@ -201,7 +201,7 @@ read every session, and the one-line import that lets Claude Code see it.
 
 ## What the evidence says
 
-The test, fixture, planted-change and floor-run numbers below come from the recorded run on the [testing page](docs/TESTING.md). The citation audit and the detector count were recorded by hand; see that page and `docs/detector-proof.md`. To produce a run of your own, use
+The test, fixture, planted-change and floor-run numbers below come from the recorded run on the [testing page](docs/TESTING.md). The citation audit and the detector count were recorded by hand; see that page. To produce a run of your own, use
 `python3 scripts/record_testing.py`; it needs `make`, `git` and Python 3.10 or newer, and takes an hour or more.
 
 What exists:

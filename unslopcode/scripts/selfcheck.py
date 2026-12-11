@@ -37,8 +37,8 @@ FILLER_PHRASES or start a sentence with an entry of PADDED_OPENERS. Fenced code
 blocks and inline code are not checked.
 Open-source files: LICENSE must be the Apache License 2.0 text (standard header and
 appendix) without the word placeholder; VISION.md and CONTRIBUTING.md must exist and not be empty.
-Spot checks: every Python catalog entry whose tier is enforced must head a row of the
-results table in docs/python-catalog-spotcheck.md. Without one it is instructed.
+Spot checks: every Python catalog entry whose tier is enforced must be listed in
+docs/results/spotcheck.json. Without one it is instructed.
 Adoption: a repository that runs the skill on itself holds the ledger directory
 (`.<name>/` at the top level) and, in AGENTS.md or CLAUDE.md at the top level, one
 managed block between the current markers. Those two places are the user's own
@@ -641,8 +641,7 @@ def check_open_source_files(root: Path) -> list:
     return errors
 
 
-SPOTCHECK_DOC = Path("docs") / "python-catalog-spotcheck.md"
-SPOTCHECK_ROW = re.compile(r"^\|\s*([\w-]+)\s*\|", re.MULTILINE)
+SPOTCHECK_DOC = Path("docs") / "results" / "spotcheck.json"  # {"spot_checked": [rule ids]}
 
 
 def check_enforced_spot_checks(root: Path) -> list:
@@ -655,10 +654,13 @@ def check_enforced_spot_checks(root: Path) -> list:
     if not enforced:
         return []
     doc = _read(root / SPOTCHECK_DOC)
-    if doc is None:
+    try:
+        checked = set(json.loads(doc)["spot_checked"]) if doc is not None else None
+    except (ValueError, KeyError, TypeError):
+        checked = None
+    if checked is None:
         return [f"{SPOTCHECK_DOC}: missing or unreadable, but {len(enforced)} Python entries are enforced"]
-    checked = set(SPOTCHECK_ROW.findall(doc))
-    return [f"{path.relative_to(root)}: {rule_id} is enforced but has no row in {SPOTCHECK_DOC}; run a spot check or make it instructed"
+    return [f"{path.relative_to(root)}: {rule_id} is enforced but is not listed in {SPOTCHECK_DOC}; run a spot check or make it instructed"
             for rule_id in enforced if rule_id not in checked]
 
 

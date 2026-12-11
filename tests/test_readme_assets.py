@@ -11,7 +11,7 @@ import struct
 import unittest
 import xml.etree.ElementTree as ET
 
-from helpers import ROOT
+from helpers import ROOT, needs_docs, present
 from readmedoc import PAGES, images_in
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -39,7 +39,8 @@ class ReferencedImages(unittest.TestCase):
                     self.assertTrue(path.is_file(), f"{name} references {target}, which is not a file")
                     self.assertGreater(path.stat().st_size, 0)
                     seen += 1
-        self.assertGreaterEqual(seen, 4, "the README, the brand page and the diagram reference images")
+        floor = 4 if (ROOT / "docs" / "BRAND.md").exists() else 2
+        self.assertGreaterEqual(seen, floor, "the README, the brand page (when present) and the diagram reference images")
 
     def test_the_readme_shows_the_mark_and_the_diagram(self):
         targets = [target for _, target in images_in(ROOT / "README.md")]
@@ -47,13 +48,14 @@ class ReferencedImages(unittest.TestCase):
         self.assertIn("assets/how-it-works.svg", targets)
 
     def test_every_image_with_an_alt_attribute_or_markdown_text_has_a_description(self):
-        for name in ("README.md", "docs/BRAND.md"):
+        for name in present("README.md", "docs/BRAND.md"):
             for alt, target in images_in(ROOT / name):
                 if alt is None:  # a <source> in a <picture> has no alt of its own
                     continue
                 with self.subTest(page=name, image=target):
                     self.assertGreaterEqual(len(alt.split()), 2, "alt text of at least two words")
 
+    @needs_docs("docs/BRAND.md")
     def test_every_asset_is_referenced_by_a_page(self):
         referenced = set()
         for name in PAGES:

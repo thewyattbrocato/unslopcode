@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Set, Tuple
 import _instrhealth
 import _packages
 import _safegit
+from _text import whole_number
 from _config import LEDGER_DIR
 
 MAX_BYTES = 2 * 1024 * 1024
@@ -361,10 +362,7 @@ def scope_problem(root: str, scope: str) -> Optional[str]:
 
 def positive_int(value: str) -> int:
     """An argparse type: a whole number of at least 1."""
-    try:
-        number = int(value)
-    except ValueError:
-        number = 0
+    number = whole_number(value) or 0
     if number < 1:
         raise argparse.ArgumentTypeError(f"{value!r} is not a positive whole number")
     return number

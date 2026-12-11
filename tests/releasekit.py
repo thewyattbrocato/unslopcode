@@ -26,9 +26,6 @@ ACTIVE = ROOT / ".github" / "workflows"
 WORKFLOWS = ACTIVE if ACTIVE.is_dir() and not STAGED.is_dir() else STAGED
 MAKEFILE = ROOT / "Makefile"
 
-ZERO_DATE = "2026-01-01T00:00:00+0000"
-
-
 # The public commit identity of the clean branch: the one name and the one address the repository publishes. Written in
 # fragments, so no file of the tree holds the name or the address as one piece.
 PUBLIC_NAME = " ".join(("Wyatt", "Brocato"))

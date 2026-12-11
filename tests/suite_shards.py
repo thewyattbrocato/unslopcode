@@ -13,7 +13,7 @@ scripts/record_testing.py reads both alike.
 Each child must run as many tests as discovery found in its module; if one does not, `run()` refuses (exit 2 in
 run_suite.py), because a count that does not match proves nothing. The one exception is a module whose own setUpClass or
 setUpModule failed or skipped, whose tests a serial run does not count either. A child that ends without a report (a signal, an
-`os._exit`, DSLOP_SHARD_TIMEOUT seconds, default 3600, without finishing) is an error that shows how it ended and what it
+`os._exit`, SUITE_SHARD_TIMEOUT seconds, default 3600, without finishing) is an error that shows how it ended and what it
 printed. A failing test prints the serial command that reruns its module alone; nothing is rerun automatically, and a failure
 is a failure until it is reproduced or explained.
 
@@ -39,7 +39,7 @@ COSTS_FILE = "suite_costs.json"
 SECONDS_PER_TEST = 0.7  # the weight of a module the cost file does not name, per test
 
 ENV_VAR = "SUITE_SHARDS"
-TIMEOUT_ENV = "DSLOP_SHARD_TIMEOUT"
+TIMEOUT_ENV = "SUITE_SHARD_TIMEOUT"
 DEFAULT_TIMEOUT = 3600.0
 RULE_1, RULE_2 = "=" * 70, "-" * 70
 
