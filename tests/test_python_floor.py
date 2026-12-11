@@ -17,12 +17,12 @@ import unittest
 from pathlib import Path
 
 import miniworkflow
-from helpers import ROOT, SKILL
+from helpers import ROOT, SKILL, present
 from releasekit import WORKFLOWS
 
 # "Python 3.10 or newer", "on Python 3.10 and the latest 3.x", and the heading of the page that records the floor run.
 CLAIM = re.compile(r"Python (\d+\.\d+)(?= or newer| and the latest)|^## Python (\d+\.\d+) floor run$", re.MULTILINE)
-PAGES = ("README.md", "CONTRIBUTING.md", "docs/REFERENCE.md", "docs/TESTING.md",
+PAGES = present("README.md", "CONTRIBUTING.md", "docs/REFERENCE.md", "docs/TESTING.md",
          f"{SKILL.name}/SKILL.md", "site/index.html")
 
 # What a git checkout does not hold: caches, build output, environments and the folders the repository's .gitignore names.

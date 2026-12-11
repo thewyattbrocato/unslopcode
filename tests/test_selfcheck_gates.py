@@ -2,14 +2,15 @@
 
 Both run the selfcheck command on a copy of this repository.
 """
+import json
 import re
 
-from helpers import TempTree
+from helpers import OPTIONAL_DOCS, TempTree
 import _config
 import ledger
 from samples import ledger as make_ledger, rule
 
-SPOTCHECK = "docs/python-catalog-spotcheck.md"
+SPOTCHECK = "docs/results/spotcheck.json"
 
 
 class EnforcedNeedsASpotCheck(TempTree):
@@ -35,16 +36,16 @@ class EnforcedNeedsASpotCheck(TempTree):
     # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_naming_the_entry_in_prose_is_not_a_spot_check(self):
         self.enforce("py-time-001")
-        doc = self.root / SPOTCHECK
-        doc.write_text(doc.read_text(encoding="utf-8") + "\n- Not yet checked: py-time-001.\n", encoding="utf-8")
+        doc = self.root / "docs" / "python-catalog-spotcheck.md"
+        doc.write_text("| py-time-001 | DTZ | 0 | 0 | - | - |\n", encoding="utf-8")
         self.assertIn("py-time-001", self.run_script("selfcheck.py").stderr)
 
     # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_a_results_row_for_the_entry_satisfies_the_check(self):
         self.enforce("py-time-001")
         doc = self.root / SPOTCHECK
-        doc.write_text(doc.read_text(encoding="utf-8").replace(
-            "| py-args-001 |", "| py-time-001 | DTZ | 0 | 0 | - | - |\n| py-args-001 |", 1), encoding="utf-8")
+        data = json.loads(doc.read_text(encoding="utf-8"))
+        doc.write_text(json.dumps({"spot_checked": data["spot_checked"] + ["py-time-001"]}), encoding="utf-8")
         done = self.run_script("selfcheck.py")
         self.assertEqual(done.returncode, 0, done.stderr)
 
@@ -87,6 +88,8 @@ class AdoptingTheSkill(TempTree):
             "a script": (f"{self.skill.name}/scripts/detect.py", lambda text: text + f"\n# {name}\n"),
         }
         for label, (relative, change) in plants.items():
+            if relative in OPTIONAL_DOCS and not (self.root / relative).exists():
+                continue  # a contributor document this tree leaves out
             with self.subTest(label):
                 self.adopt()
                 path = self.root / relative

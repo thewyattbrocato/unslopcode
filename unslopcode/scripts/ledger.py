@@ -45,7 +45,7 @@ import miniyaml
 import schemalite
 from _config import LEDGER_DIR, SCHEMA_FORMAT
 from _grades import REPO_CONVENTION_GRADE
-from _text import blank
+from _text import blank, whole_number
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "assets" / "rules.schema.json"
 DEFAULT_FILE = Path(LEDGER_DIR) / "rules.yaml"
@@ -920,11 +920,8 @@ def _migrate_file(args, path: Path) -> int:
 
 def hit_count(text: str) -> int:
     """An argparse type for a detect hit count: a whole number from 0 to MAX_BASELINE."""
-    try:
-        number = int(text)
-    except ValueError:
-        number = -1
-    if not 0 <= number <= MAX_BASELINE:
+    number = whole_number(text)
+    if number is None or not 0 <= number <= MAX_BASELINE:
         raise argparse.ArgumentTypeError(f"{text!r} is not a hit count: a whole number from 0 to {MAX_BASELINE}")
     return number
 

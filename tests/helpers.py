@@ -10,6 +10,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = next(ROOT.glob("*/SKILL.md")).parent
+# Contributor documents a tree may leave out. A test of one of them skips when it is absent.
+OPTIONAL_DOCS = ("CONTRIBUTING.md", "VISION.md", "SECURITY.md", "docs/REFERENCE.md", "docs/IDEAS.md", "docs/BRAND.md",
+                 "docs/detector-proof.md", "docs/python-catalog-spotcheck.md", "release/pull_request_template.md")
+
+
+def present(*relatives: str) -> tuple:
+    """The given paths, relative to ROOT, that exist in this tree."""
+    return tuple(relative for relative in relatives if (ROOT / relative).exists())
+
+
+def needs_docs(*relatives: str):
+    """Skip a test of an optional document that this tree leaves out."""
+    missing = [relative for relative in relatives if not (ROOT / relative).exists()]
+    return unittest.skipIf(missing, f"not in this tree: {', '.join(missing)}")
 SCRIPTS = SKILL / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 

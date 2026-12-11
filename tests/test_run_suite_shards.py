@@ -442,7 +442,7 @@ class Schedule(Sample):
     # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_a_module_that_runs_past_the_time_limit_is_ended_and_is_a_failure(self):
         files = dict(PASSING, **{"test_hangs.py": module(("hangs", "import time\ntime.sleep(60)"))})
-        done = self.run_runner(self.folder(files), "--shards", "3", DSLOP_SHARD_TIMEOUT="3")
+        done = self.run_runner(self.folder(files), "--shards", "3", SUITE_SHARD_TIMEOUT="3")
         self.assertEqual(done.returncode, 1, done.stderr)
         self.assertIn("test_hangs: its child process did not finish", done.stderr)
         self.assertIn("without finishing and was ended", done.stderr)

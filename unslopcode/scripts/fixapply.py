@@ -44,6 +44,7 @@ import _fixsites
 import fixplan
 import inventory
 import ledger
+from _text import whole_number
 from _applygit import GitError
 from _applyrepo import EXIT_NO_TOOL, EXIT_REFUSED, EXIT_STOPPED, EXIT_UNVERIFIED, Refusal, listed
 from _applyunit import Run, Unit, UnitResult, say
@@ -593,10 +594,9 @@ def cmd_undo(args: argparse.Namespace, original_env: Dict[str, str]) -> int:
 
 def bounded(low: int, high: int):
     def parse(value: str) -> int:
-        try:
-            number = int(value)
-        except ValueError:
-            raise argparse.ArgumentTypeError(f"{value!r} is not a whole number") from None
+        number = whole_number(value)
+        if number is None:
+            raise argparse.ArgumentTypeError(f"{value!r} is not a whole number")
         if not low <= number <= high:
             raise argparse.ArgumentTypeError(f"must be from {low} to {high}")
         return number

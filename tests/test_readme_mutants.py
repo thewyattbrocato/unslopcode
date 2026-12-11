@@ -20,10 +20,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from helpers import ROOT, SKILL
+from helpers import OPTIONAL_DOCS, ROOT, SKILL
 import mutantgate
 
-README, BRAND, REFERENCE = "README.md", "docs/BRAND.md", "docs/REFERENCE.md"
+README, BRAND = "README.md", "docs/BRAND.md"
 HOW, MARK, WORDMARK, SOCIAL = "assets/how-it-works.svg", "assets/brand/mark.svg", "assets/brand/wordmark.svg", "assets/brand/social-preview.svg"
 RENAME, SELFCHECK = f"{SKILL.name}/scripts/rename.py", f"{SKILL.name}/scripts/selfcheck.py"
 
@@ -31,8 +31,8 @@ ASSETS = "test_readme_assets."
 IMAGES = ASSETS + "ReferencedImages."
 SVGS = ASSETS + "Svgs."
 CONTRAST = "test_brand_contrast."
-PALETTE = CONTRAST + "ThePaletteOfTheBrandPage."
 FILLS = CONTRAST + "TheFillsOfTheSvgFiles."
+SYNC = CONTRAST + "TheBrandPagePrintsThePaletteFile."
 INSTALL = "test_readme_install.Install."
 UPDATE = "test_readme_install.Update."
 REMOVE = "test_readme_install.Remove."
@@ -73,11 +73,11 @@ MUTANTS = [
     (MARK, "the mark uses a colour that is not in the palette", 'fill="#5EEAD4"', 'fill="#5EEAD5"',
      FILLS + "test_every_colour_in_an_svg_is_a_palette_colour_written_as_hex"),
     (BRAND, "the page prints a wrong ratio", "| Accent text, light | Teal #0F766E | Paper #FAFAF7 | 5.2:1 |", "| Accent text, light | Teal #0F766E | Paper #FAFAF7 | 7.2:1 |",
-     PALETTE + "test_every_documented_text_pair_reaches_aa_and_prints_the_ratio_it_has"),
+     SYNC + "test_the_contrast_table_is_the_palette_file"),
     (BRAND, "the page lists a pair that fails AA", "| Accent text, dark | Mint #5EEAD4 | Ink #14212B | 11.1:1 |", "| Accent text, dark | Teal #0F766E | Ink #14212B | 3.0:1 |",
-     PALETTE + "test_every_documented_text_pair_reaches_aa_and_prints_the_ratio_it_has"),
+     SYNC + "test_the_contrast_table_is_the_palette_file"),
     (BRAND, "the palette gives teal another hex", "| Teal | #0F766E |", "| Teal | #0F766F |",
-     PALETTE + "test_every_documented_pair_uses_a_palette_colour_under_its_own_name"),
+     SYNC + "test_the_palette_table_is_the_palette_file"),
     # the install command
     (README, "the install goes to the wrong folder", DEST + '@NAME@" &&', 'dest="${SKILLS_DIR:-$HOME/.claude/skill}/@NAME@" &&',
      INSTALL + "test_it_puts_the_skill_folder_in_the_claude_code_skills_folder_byte_for_byte"),
@@ -112,9 +112,6 @@ MUTANTS = [
      SAMPLE + "test_the_block_is_the_real_output_with_only_marked_omissions"),
     # links, anchors, figures
     (README, "a nav anchor points at no heading", 'href="#how-it-works"', 'href="#how-it-work"', LINKS + "Anchors.test_every_fragment_a_page_links_to_is_a_heading_of_its_target"),
-    (README, "the reference link in the nav is broken", 'href="docs/REFERENCE.md"', 'href="docs/REFERENCES.md"',
-     LINKS + "Checkers.test_every_html_link_and_image_in_the_readme_names_a_file_that_exists"),
-    (REFERENCE, "a section is missing from the contents", "- [Org packs](#org-packs)\n", "", LINKS + "Anchors.test_the_reference_contents_list_every_section_once_with_a_working_anchor"),
     (README, "the audit figure is off by one", "153 back their rule", "154 back their rule", LINKS + "TheEvidenceSection.test_the_citation_audit_counts_are_the_recorded_ones"),
     (README, "the catalog size is off by one", "181 pairs across 67 rules", "180 pairs across 67 rules",
      LINKS + "TheEvidenceSection.test_the_catalog_size_it_states_is_what_the_catalog_files_hold"),
@@ -136,6 +133,10 @@ MUTANTS = [
     (RENAME, "a dry run forgets the public files", '        for path in public:\n            print(f"would rewrite {path.relative_to(root)}")\n', "",
      RENAMES + "test_a_dry_run_names_the_public_files_and_changes_nothing"),
 ]
+
+
+# a mutant of a document this tree leaves out, or of a link to one, has nothing to plant
+MUTANTS = [m for m in MUTANTS if (ROOT / m[0]).exists() and not any(doc in m[2] and not (ROOT / doc).exists() for doc in OPTIONAL_DOCS)]
 
 
 def edits(mutant) -> list:

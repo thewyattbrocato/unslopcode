@@ -41,6 +41,7 @@ import _safegit
 import detect
 import inventory
 import ledger
+from _text import whole_number
 
 PLAN_VERSION = 1
 DEFAULT_MAX_SITES, DEFAULT_MAX_LINES = 20, 200
@@ -65,10 +66,9 @@ def show(text: object) -> str:
 
 
 def cap(value: str) -> int:
-    try:
-        number = int(value)
-    except ValueError:
-        raise argparse.ArgumentTypeError(f"{value!r} is not a whole number") from None
+    number = whole_number(value)
+    if number is None:
+        raise argparse.ArgumentTypeError(f"{value!r} is not a whole number")
     return number
 
 

@@ -42,6 +42,7 @@ class ReviewCatalog(unittest.TestCase):
 class AdvisoryEntries(unittest.TestCase):
     """Agent-written: the ledger can record every advisory entry the way SKILL.md says to record a new id."""
 
+    # Assisted-by: Claude Code (agent worker), approved by the project owner
     def test_every_entry_is_found_and_recorded_as_advisory(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
