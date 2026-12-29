@@ -1,0 +1,11 @@
+# Local files that git ignores and a new worktree still needs. A tool that creates worktrees copies the ignored files
+# matching these patterns from the main checkout. The syntax is the same as .gitignore.
+#
+# notes/ and books/ are the owner's private store. They are left out on purpose and must never be listed here.
+
+# Local environment settings, when a checkout has them.
+.env
+.env.*
+
+# The local Netlify link (site id and state), so `netlify` commands work in a worktree.
+.netlify/
